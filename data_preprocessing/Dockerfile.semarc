@@ -1,0 +1,37 @@
+FROM python:3.9.25-slim-bookworm
+
+ENV HOME=/tmp \
+    MPLBACKEND=Agg \
+    NLTK_DATA=/usr/local/share/nltk_data \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends default-jre-headless \
+       libmagic1 libjansson4 libseccomp2 libxml2 libyaml-0-2 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python -m pip install --no-cache-dir --no-deps torch==2.5.1 \
+       --index-url https://download.pytorch.org/whl/cpu \
+    && python -m pip install --no-cache-dir \
+       numpy==1.23.5 scipy==1.10.1 scikit-learn==1.0.1 \
+       gensim==4.1.2 igraph==0.9.8 nltk==3.6.5 matplotlib==3.5.0 \
+       comment-parser==1.2.3 python-magic==0.4.18 networkx==2.8.8 \
+       graphviz==0.20.3 pydot==2.0.0 transformers==4.46.3 sentence-transformers==3.3.1 \
+    && python -m nltk.downloader -d "$NLTK_DATA" punkt wordnet averaged_perceptron_tagger \
+    && python -c 'from nltk import pos_tag, word_tokenize; from nltk.corpus import wordnet; pos_tag(word_tokenize("Testing.")); wordnet.synsets("test")'
+
+WORKDIR /semarc
+COPY SemArc.py cluster_project.py settings.py ./
+COPY algorithm/ algorithm/
+COPY utils/ utils/
+COPY stopwords/ stopwords/
+COPY experiment/sentence2matrix.py experiment/
+COPY ext_tools/depends-0.9.7.jar ext_tools/mojo.jar ext_tools/
+COPY ext_tools/ctags_linux/ctags ext_tools/ctags_linux/
+COPY ext_tools/enre/bash/bash_out_depends.json ext_tools/enre/bash/
+RUN chmod 1777 /semarc \
+    && chmod +x ext_tools/ctags_linux/ctags \
+    && ext_tools/ctags_linux/ctags --version \
+    && python SemArc.py --help
