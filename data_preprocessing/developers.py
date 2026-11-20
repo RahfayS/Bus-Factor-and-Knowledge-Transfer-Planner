@@ -3,11 +3,7 @@ from collections import defaultdict
 import json
 from pathlib import Path
 import re
-
-
-DATASET_DIR = Path(__file__).resolve().parents[1] / "dataset"
-
-
+from config import DATASET_DIR
 def normalize_email(value):
     return (value or "").strip().lower()
 
