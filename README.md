@@ -28,6 +28,94 @@ the supplied export; absent PR/issue data produces zero counts.
 python -m unittest discover -s tests -p 'test_developers.py'
 ```
 
+## Enrich historical pull requests with GitHub GraphQL
+
+The enrichment command reads `dataset/truck_factors.json` and existing
+`dataset/output/<project>.json` files. It writes separate sidecars to
+`dataset/enrichment/<project>.json`; original exports are never rewritten.
+
+Cutoffs are inclusive and come only from the project's `extension_target`:
+
+| extension_target | Cutoff |
+| --- | --- |
+| `false` | `2015-08-25T23:59:59+00:00` |
+| `true` | `2017-01-22T23:59:59+00:00` |
+
+Preview the repositories, cutoffs, source hashes, and eligible record counts
+without authentication or API calls (writes `dataset/enrichment/manifest.json`):
+
+```sh
+uv run python -m data_preprocessing.enrich_prs --plan
+```
+
+Configure `GITHUB_TOKEN` or `GH_TOKEN` in your environment. A project-root `.env`
+is also loaded when `python-dotenv` is installed. To load `.env` explicitly with uv:
+
+```sh
+uv run --with python-dotenv python -m data_preprocessing.enrich_prs \
+  --repo ReactiveX-RxJava
+```
+
+Omit `--repo` to enrich all projects. `--dataset`, `--input`, and `--output`
+override the metadata file, source directory, and sidecar directory. For renamed
+repositories, use an explicit current GitHub name, for example
+`--repo kennethreitz-requests --github-repo psf/requests`. Records are matched by
+repository and PR/issue number, then verified against their global database IDs.
+PR exports can store the underlying issue ID instead of the PR ID returned by
+GraphQL. One REST issue lookup per PR verifies this identity pair. The exported
+`id` is preserved; `github_pr_id` and `github_issue_id` store the two API IDs.
+Issue references are joined using `github_pr_id`, then attached to the original
+exported record. Unrelated IDs still fail validation. Schema version 2 uses a new
+cache generation automatically, so no manual cache deletion is needed.
+
+Each sidecar contains metadata (`cutoff`, `extension_target`, `source_sha256`,
+`enriched_at`, coverage notes, and counts) and a `prs` array keyed by the original
+`id` and `number`. Each PR includes:
+
+- `github_pr_id` and `github_issue_id`: verified API identities, separate from the
+  original exported `id`.
+- `state`: `OPEN`, `CLOSED`, or `MERGED` at the cutoff.
+- `closed_at` and `closed_by`: the active closure at the cutoff; reopening clears
+  these. Merging closes the PR and uses the merge actor for `closed_by` as well.
+- `merged`, `merged_at`, and `merged_by`: derived from pre-cutoff merge events.
+- `timeline_events`: surviving GraphQL events dated on or before the cutoff.
+- `referenced_issues`: unique issue IDs with repository, issue number,
+  `linked_at_cutoff`, and dated `evidence` entries. Evidence types are `mention`,
+  `connected`, `disconnected`, and `closed_issue`. `linked_at_cutoff` is `null`
+  when connection history supplies no evidence, otherwise it follows the last
+  connection/disconnection event. A historical mention remains evidence even if
+  the link was later disconnected.
+
+Closure actors contain `id`, `username`, and `type`, or are `null` when unavailable.
+General references are gathered from the exported issues' timelines, selecting
+events whose **source is the PR and target is the issue**. Connections in exported
+PR timelines can additionally identify issues outside the export. General
+mentions to unexported issues are not exhaustively collected. `closed_issue`
+records evidence that the PR triggered an issue closure; an issue may subsequently
+have reopened.
+
+Current `closingIssuesReferences` and `willCloseTarget` values are deliberately
+not treated as historical facts: they cannot establish when a closing link
+existed. Historical reconstruction uses the surviving dated events, not today's
+PR state or text. Deleted/inaccessible events may be missing, and returned actor
+logins and repository names are current. The command does not retroactively
+filter comments or commits in the original exports.
+
+Every API page is checkpointed under `dataset/enrichment/.cache/`, retaining only
+events within the cutoff. Rerun the same
+command to resume. Cache identity includes source hash, cutoff, repository, and
+schema version. `--refresh` starts a separate fresh cache generation for that
+invocation. Completed sidecars are written atomically only after all eligible
+PRs and issues for that repository succeed. Failed repositories preserve any
+previous sidecar and report a nonzero exit code; inspect its source hash before
+using an older sidecar. Run one writer per repository/output directory at a time.
+
+Run the offline enrichment tests:
+
+```sh
+uv run python -m unittest discover -s tests -p 'test_enrich_prs.py'
+```
+
 ## Generate clusters
 
 Cluster generation requires Docker and the `final-project-semarc` image.
@@ -124,3 +212,83 @@ Run the recovery tests with no API calls or Docker services:
 ```sh
 uv run --extra groq --extra genai python -m unittest discover -s tests
 ```
+
+## Developer comments on pull requests
+
+Graph construction creates `(Developer)-[:COMMENTS]->(PR)` once per developer–PR
+pair, matching existing nodes by GitHub ID. Its `comments` property is a list of
+that developer's comment body texts in export order, including repeated texts
+from separate comments. Missing bodies become empty strings. Comments without
+an author ID or a matching Developer node are skipped. Review bodies are excluded.
+The integer `n_comments` property counts the entries in that list. Rerunning the
+import updates both properties on the existing relationship.
+
+## Developer comments on issues
+
+Graph construction creates `(Developer)-[:COMMENT]->(Issue)` once per
+developer–issue pair, matching existing nodes by GitHub ID. The `comments`
+property contains that developer's comment body texts in export order, including
+repeated texts from separate comments; missing bodies become empty strings.
+The integer `n_comments` property counts entries in that list. Comments without
+an author ID or a matching Developer node are skipped. Rerunning the import
+replaces both properties on the existing relationship.
+
+## Developer commits to files
+
+Graph construction creates `(Developer)-[:COMMIT]->(File)` for each resolved
+developer and historical snapshot file. Repository commits and PR commits are
+combined and deduplicated by `commit_hash`. Normalized author emails must map to
+one GitHub ID in the author records; multiple emails for that ID are combined.
+Unresolved or ambiguous authors and files outside the snapshot are skipped.
+File paths match exactly first, then use the same unambiguous historical RxJava
+layout fallback as PR-to-component relationships. Relationships retain the
+snapshot File node ID; ambiguous aliases and test-to-main-source matches are
+skipped. This fallback does not establish Git rename ancestry.
+
+Each relationship stores `n_commits` as an integer count of distinct commits,
+`average_addition` and `average_deletion` as the average per-file
+`addition_count` and `deletion_count` across those commits, and `subjects` as a
+list containing one subject per commit. Missing line counts are treated as zero;
+missing subjects become empty strings. Subjects preserve repository-then-PR
+export order, including repeated subjects from distinct commits. Both nodes must
+already exist; reruns replace the properties without duplicating relationships.
+
+File nodes are created or refreshed from every historical snapshot path before
+relationships are imported. Their `n_commits` and `n_contributors` totals use
+the same path resolver. File contributors count distinct normalized author
+emails, including authors without resolved GitHub IDs; COMMIT relationships
+require a resolved GitHub ID, so their totals need not sum to the File totals.
+
+## Developer closure of pull requests
+
+Graph construction uses `closed_by.id` from `dataset/enrichment/<project>.json`
+to create `(Developer)-[:CLOSED]->(PR)`, matching existing Developer and PR nodes
+by ID. Each relationship stores `closed_at`, `state`, and `closed_by.username`
+as `username`. Missing closure actors or actor IDs are skipped. Merged PRs also
+receive this relationship because enrichment records the merge actor as
+`closed_by`. Reruns update the properties without duplicating the relationship.
+
+## PR-to-issue references
+
+Graph construction reads `dataset/enrichment/<project>.json` and creates
+`(PR)-[:REFERENCES]->(Issue)` for each enriched PR's `referenced_issues` entry.
+The PR is matched using its original exported `id`; issues are matched using
+their global `id`, never their repository-local issue number. Both nodes must
+already exist. Duplicate references and reruns do not create duplicate edges.
+Every listed reference is included, even when `linked_at_cutoff` is false or
+null, because historical mentions and disconnected links remain evidence of a
+reference. Generate the enrichment file before running graph construction.
+
+## PR-to-component relationships
+
+Graph construction matches PR commit file paths to cluster membership before
+creating `(PR)-[:MODIFIES]->(Component)` edges. Each edge counts distinct commit
+hashes touching that component and stores the resolved contributor GitHub IDs.
+
+Exact file paths take precedence. For older RxJava layouts, a compatibility
+fallback removes the module prefix before `src/main/java/` and treats the package
+roots `rx/`, `org/rx/reactive/`, and `io/reactivex/` as aliases. Subpackages and
+filenames must still agree, and ambiguous aliases are skipped. Test-source paths
+are not matched to main-source paths. This infers layout compatibility, not Git
+rename ancestry; moved subpackages, renamed files, and files absent from the
+clustered snapshot remain unmatched.
