@@ -187,17 +187,235 @@ def create_opens(driver,pr):
     return records
 
 
+def create_comments(driver,pr):
+    """Store one Developer-to-PR edge with all of that author's comment bodies.
+
+    Match existing nodes by GitHub ID. Preserve export order and repeated bodies
+    from separate comments; a missing body is represented by an empty string.
+    Replace the list on import so reruns do not append duplicate comments.
+    """
+    comments_by_author = {}
+    for comment in pr.get("comments") or []:
+        github_id = (comment.get("author") or {}).get("id")
+        if github_id is not None:
+            comments_by_author.setdefault(github_id, []).append(comment.get("body") or "")
+    if not comments_by_author:
+        return []
+    query = """
+    MATCH (pr:PR {id: $pr_id})
+    UNWIND $authors AS author
+    MATCH (developer:Developer {id: author.github_id})
+    MERGE (developer)-[relationship:COMMENTS]->(pr)
+    SET relationship.comments = author.comments,
+        relationship.n_comments = size(author.comments)
+    RETURN relationship
+    """
+    records, summary, keys = driver.execute_query(
+        query,
+        pr_id=pr["id"],
+        authors=[{"github_id": github_id, "comments": comments}
+                 for github_id, comments in comments_by_author.items()]
+    )
+    return records
+
+
+def create_issue_comments(driver,issue):
+    """Store one COMMENT edge per developer–issue pair, replacing on reruns.
+
+    Preserve export order and repeated bodies from separate comments. Missing
+    bodies become empty strings; authors without GitHub IDs are skipped.
+    """
+    comments_by_author = {}
+    for comment in issue.get("comments") or []:
+        github_id = (comment.get("author") or {}).get("id")
+        if github_id is not None:
+            comments_by_author.setdefault(github_id, []).append(comment.get("body") or "")
+    if not comments_by_author:
+        return []
+    query = """
+    MATCH (issue:Issue {id: $issue_id})
+    UNWIND $authors AS author
+    MATCH (developer:Developer {id: author.github_id})
+    MERGE (developer)-[relationship:ISSUE_COMMENT]->(issue)
+    SET relationship.comments = author.comments,
+        relationship.n_comments = size(author.comments)
+    RETURN relationship
+    """
+    records, summary, keys = driver.execute_query(
+        query,
+        issue_id=issue["id"],
+        authors=[{"github_id": github_id, "comments": comments}
+                 for github_id, comments in comments_by_author.items()]
+    )
+    return records
+
+
+def create_closed(driver,pr):
+    """Link an enriched PR's closure actor to existing nodes by GitHub ID."""
+    actor = pr.get("closed_by") or {}
+    github_id = actor.get("id")
+    if github_id is None:
+        return []
+    query = """
+    MATCH (developer:Developer {id: $github_id})
+    MATCH (pr:PR {id: $pr_id})
+    MERGE (developer)-[relationship:CLOSED]->(pr)
+    SET relationship.closed_at = $closed_at,
+        relationship.state = $state,
+        relationship.username = $username
+    RETURN relationship
+    """
+    records, summary, keys = driver.execute_query(
+        query,
+        github_id=github_id,
+        pr_id=pr["id"],
+        closed_at=pr.get("closed_at"),
+        state=pr["state"],
+        username=actor.get("username")
+    )
+    return records
+
+
+def create_references(driver,pr):
+    """Link an enriched PR to existing issues by their exported/global IDs."""
+    issue_ids = sorted({issue["id"] for issue in pr.get("referenced_issues") or []
+                        if issue.get("id") is not None})
+    if not issue_ids:
+        return []
+    query = """
+    MATCH (pr:PR {id: $pr_id})
+    UNWIND $issue_ids AS issue_id
+    MATCH (issue:Issue {id: issue_id})
+    MERGE (pr)-[relationship:REFERENCES]->(issue)
+    RETURN relationship
+    """
+    records, summary, keys = driver.execute_query(
+        query,
+        pr_id=pr["id"],
+        issue_ids=issue_ids
+    )
+    return records
+
+
+def rxjava_path_key(path):
+    """Map historical RxJava main-source layouts to a common package path.
+
+    This is a layout compatibility rule, not proof of Git rename ancestry.
+    Preserve subpackages and filenames; never match test files or by basename.
+    """
+    if not isinstance(path, str):
+        return None
+    marker = "src/main/java/"
+    if path.startswith(marker):
+        package_path = path[len(marker):]
+    elif f"/{marker}" in path:
+        package_path = path.split(f"/{marker}", 1)[1]
+    else:
+        return None
+    for package in ("io/reactivex/", "org/rx/reactive/", "rx/"):
+        if package_path.startswith(package):
+            return package_path[len(package):]
+    return None
+
+
+def build_file_path_aliases(paths):
+    """Index only unambiguous RxJava layout aliases for snapshot file paths."""
+    candidates = {}
+    for path in paths:
+        key = rxjava_path_key(path)
+        if key is not None:
+            candidates.setdefault(key, set()).add(path)
+    return {key: next(iter(matches)) for key, matches in candidates.items() if len(matches) == 1}
+
+
+def resolve_file_path(path,paths,aliases):
+    """Prefer exact paths, then a unique historical RxJava layout alias."""
+    if path in paths:
+        return path
+    return aliases.get(rxjava_path_key(path))
+
+
+def gather_pr_component_changes(pr,components,authors):
+    """Aggregate PR commits by cluster file path and resolve author IDs.
+
+    A commit touching multiple files in one component counts once there. A commit
+    touching multiple components counts once in each. Unknown author GitHub IDs
+    are omitted from contributors without dropping their commits from the count.
+    Historical RxJava package/module layouts may match via unambiguous aliases.
+    """
+    all_paths = {item["name"] for component in components for item in component["nested"]}
+    aliases = build_file_path_aliases(all_paths)
+    ids_by_email = {}
+
+    # Gather all emails for every github author
+    for author in authors:
+        email = (author.get("email") or "").strip().lower()
+        github_id = author.get("github_id")
+        if email and github_id is not None:
+            ids_by_email.setdefault(email, set()).add(github_id)
+
+    changes = []
+    for component in components:
+        paths = {item["name"] for item in component["nested"]}
+        commit_hashes = set()
+        contributors = set()
+        for commit in pr.get("commits") or []:
+            commit_hash = commit.get("commit_hash")
+            if not commit_hash or not any(
+                resolve_file_path(change.get("file"),all_paths,aliases) in paths
+                for change in commit.get("changes") or []
+            ):
+                continue
+            commit_hashes.add(commit_hash)
+            email = (commit.get("author_email") or "").strip().lower()
+            github_ids = ids_by_email.get(email, set())
+            if len(github_ids) == 1:
+                contributors.update(github_ids)
+        if commit_hashes:
+            changes.append({
+                "component_name": component["label"],
+                "total_files": len(component["nested"]),
+                "n_commits": len(commit_hashes),
+                "contributors": sorted(contributors)
+            })
+    return changes
+
+
+def create_modifies(driver,pr,components,authors):
+    """Create or update PR-to-component MODIFIES relationships."""
+    changes = gather_pr_component_changes(pr,components,authors)
+    if not changes:
+        return []
+    query = """
+    MATCH (pr:PR {id: $pr_id})
+    UNWIND $changes AS change
+    MATCH (component:Component {name: change.component_name, total_files: change.total_files})
+    MERGE (pr)-[relationship:MODIFIES]->(component)
+    SET relationship.n_commits = change.n_commits,
+        relationship.contributors = change.contributors
+    RETURN relationship
+    """
+    records, summary, keys = driver.execute_query(
+        query,
+        pr_id=pr["id"],
+        changes=changes
+    )
+    return records
+
+
 def gather_files(repo,repo_data,structure):
     """Count unique commits and author emails for historical snapshot paths only.
 
     Authors without an email do not contribute to n_contributors, but their
     commits still count. Paths in the historical structure start with zero counts
-    even when they have no recorded history.
+    even when they have no recorded history. Match exact paths first, then use
+    the same unambiguous historical layout aliases as COMMIT relationships.
     """
     files = {
         name: {"contributors": set(), "commits": set()}
         for paths in structure.values() for name in paths
     }
+    aliases = build_file_path_aliases(files)
     commits = list(repo_data.get("commits") or [])
     for pr in repo_data.get("prs") or []:
         commits.extend(pr.get("commits") or [])
@@ -209,7 +427,7 @@ def gather_files(repo,repo_data,structure):
         seen_commits.add(commit_hash)
         email = (commit.get("author_email") or "").strip().lower()
         for change in commit.get("changes") or []:
-            name = change.get("file")
+            name = resolve_file_path(change.get("file"),files,aliases)
             if name not in files:
                 continue
             stats = files[name]
@@ -221,6 +439,76 @@ def gather_files(repo,repo_data,structure):
          "n_contributors": len(stats["contributors"]), "n_commits": len(stats["commits"])}
         for name, stats in sorted(files.items())
     ]
+
+
+def gather_developer_file_commits(repo,repo_data,structure,authors):
+    """Aggregate unique commits per resolved developer and snapshot file."""
+    paths = {name for files in structure.values() for name in files}
+    aliases = build_file_path_aliases(paths)
+    ids_by_email = {}
+    for author in authors:
+        email = (author.get("email") or "").strip().lower()
+        github_id = author.get("github_id")
+        if email and github_id is not None:
+            ids_by_email.setdefault(email, set()).add(github_id)
+
+    commits = list(repo_data.get("commits") or [])
+    for pr in repo_data.get("prs") or []:
+        commits.extend(pr.get("commits") or [])
+    seen_commits = set()
+    groups = {}
+    for commit in commits:
+        commit_hash = commit.get("commit_hash")
+        if not commit_hash or commit_hash in seen_commits:
+            continue
+        seen_commits.add(commit_hash)
+        email = (commit.get("author_email") or "").strip().lower()
+        github_ids = ids_by_email.get(email, set())
+        if len(github_ids) != 1:
+            continue
+        github_id = next(iter(github_ids))
+        seen_files = set()
+        for change in commit.get("changes") or []:
+            name = resolve_file_path(change.get("file"),paths,aliases)
+            if name not in paths or name in seen_files:
+                continue
+            seen_files.add(name)
+            stats = groups.setdefault((github_id, name), {
+                "github_id": github_id, "file_id": f"{repo}:{name}",
+                "n_commits": 0, "additions": 0, "deletions": 0, "subjects": []})
+            stats["n_commits"] += 1
+            stats["additions"] += change.get("addition_count") or 0
+            stats["deletions"] += change.get("deletion_count") or 0
+            stats["subjects"].append(commit.get("subject") or "")
+
+    return [
+        {"github_id": stats["github_id"], "file_id": stats["file_id"],
+         "n_commits": stats["n_commits"],
+         "average_addition": stats["additions"] / stats["n_commits"],
+         "average_deletion": stats["deletions"] / stats["n_commits"],
+         "subjects": stats["subjects"]}
+        for _, stats in sorted(groups.items())
+    ]
+
+
+def create_commit(driver,repo,repo_data,structure,authors):
+    """Create one COMMIT relationship per existing developer and file pair."""
+    contributions = gather_developer_file_commits(repo,repo_data,structure,authors)
+    if not contributions:
+        return []
+    query = """
+    UNWIND $contributions AS contribution
+    MATCH (developer:Developer {id: contribution.github_id})
+    MATCH (file:File {id: contribution.file_id})
+    MERGE (developer)-[relationship:COMMIT]->(file)
+    SET relationship.n_commits = contribution.n_commits,
+        relationship.average_addition = contribution.average_addition,
+        relationship.average_deletion = contribution.average_deletion,
+        relationship.subjects = contribution.subjects
+    RETURN relationship
+    """
+    records, summary, keys = driver.execute_query(query, contributions=contributions)
+    return records
 
 
 def build_knowledge_graph(repo:str):
@@ -244,6 +532,10 @@ def build_knowledge_graph(repo:str):
     with open(repo_data_path,"r",encoding="utf-8") as f:
         repo_data = json.load(f)
 
+    enrichment_path = os.path.join(DATASET_DIR,"enrichment",f"{repo}.json")
+    with open(enrichment_path,"r",encoding="utf-8") as f:
+        enrichment = json.load(f)
+
     structure_path = os.path.join(DATASET_DIR,"historical_structures","structures",f"{repo}.json")
     with open(structure_path,"r",encoding="utf-8") as f:
         structure = json.load(f)
@@ -261,8 +553,8 @@ def build_knowledge_graph(repo:str):
     #for component in components["structure"]:
     #    create_component(driver,component)
 
-    #for file in gather_files(repo,repo_data,structure):
-    #    create_file(driver,file)
+    for file in gather_files(repo,repo_data,structure):
+        create_file(driver,file)
 
     # Create PRs
     #for pr in prs:
@@ -272,11 +564,22 @@ def build_knowledge_graph(repo:str):
     #    create_issue(driver,issue)
 
     # --- Create Edges ---
+    create_commit(driver,repo,repo_data,structure,authors)
+
     for component in components["structure"]:
         create_has(driver,repo,component)
     
     for pr in prs:
         create_opens(driver,pr)
+        create_comments(driver,pr)
+        create_modifies(driver,pr,components["structure"],authors)
+
+    for issue in issues or []:
+        create_issue_comments(driver,issue)
+
+    for pr in enrichment.get("prs") or []:
+        create_references(driver,pr)
+        create_closed(driver,pr)
 
 
 if __name__ == "__main__":
