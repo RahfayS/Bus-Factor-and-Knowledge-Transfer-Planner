@@ -1,52 +1,55 @@
 from config import AUTHOR_DIR,COMPONENTS_DIR,DATASET_DIR, OUTPUT_DIR
-from neo4j import GraphDatabase
-from dotenv import load_dotenv
+from utils import connect_to_db
 import json
 import os
+import re
 
 
 # python -m graph_construction.build_graph
+# Relationships are created only in their original direction.
 
-def connect_to_db():
-    """
-    Makes connection to Neo4J graph database
-    """
-    load_dotenv()
+def valid_developer_email(value):
+    """Normalize an email with a local part and a dotted domain; reject malformed values."""
+    if not isinstance(value, str):
+        return None
+    email = value.strip().lower()
+    if len(email) > 254 or not re.fullmatch(
+        r"[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@"
+        r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}", email
+    ):
+        return None
+    local = email.split('@', 1)[0]
+    if len(local) > 64 or local.startswith('.') or local.endswith('.') or '..' in local:
+        return None
+    return email
 
-    # Get configuration values
-    URI = os.getenv("NEO4J_URI")
-    USERNAME = os.getenv("NEO4J_USERNAME")
-    PASSWORD = os.getenv("NEO4J_PASSWORD")
-    try:
-        driver = GraphDatabase.driver(URI,auth=(USERNAME,PASSWORD))
-        driver.verify_connectivity()
-        print("Connection succeeded")
-        return driver
-    except Exception as e:
-        print("Connection failed")
-        raise e
 
-def create_developer(driver,authors:dict):
-    query = """
-    MERGE (d:Developer {
-        name: $name,
-        id: $id,
-        total_commits: $total_commits,
-        total_prs_opened: $total_prs_opened,
-        total_pr_comments: $total_pr_comments,
-        files_touched: $files_touched,
-        total_issue_comments: $total_issue_comments
-    })
+def create_developer(driver,authors:dict,min_contributions:int = 10):
+    """Use GitHub ID when available, otherwise a valid normalized email as identity."""
+    email = valid_developer_email(authors.get("email"))
+    if email is None:
+        return []
+    github_id = authors.get("github_id")
+    identity = "id: $id" if github_id is not None else "email: $email"
+    query = "MERGE (d:Developer {" + identity + "})\n" + """
+    SET d.name = $name,
+        d.email = $email,
+        d.total_commits = $total_commits,
+        d.total_prs_opened = $total_prs_opened,
+        d.total_pr_comments = $total_pr_comments,
+        d.files_touched = $files_touched,
+        d.total_issue_comments = $total_issue_comments
     RETURN d
     """
 
-    if authors["github_id"] is None:
-        return
+    if (authors["total_commits"] + authors["total_prs_opened"]+authors["total_pr_comments"]) < min_contributions:
+        print(f"{authors["name"]} does not have enough contribution, skipping")
 
     records, summary, keys = driver.execute_query(
         query,
         name=authors["name"],
-        id=authors["github_id"],
+        id=github_id,
+        email=email,
         total_commits=authors["total_commits"],
         total_prs_opened=authors["total_prs_opened"],
         total_pr_comments=authors["total_pr_comments"],
@@ -220,7 +223,7 @@ def create_comments(driver,pr):
 
 
 def create_issue_comments(driver,issue):
-    """Store one COMMENT edge per developer–issue pair, replacing on reruns.
+    """Store one ISSUE_COMMENT edge per developer–issue pair, replacing on reruns.
 
     Preserve export order and repeated bodies from separate comments. Missing
     bodies become empty strings; authors without GitHub IDs are skipped.
@@ -442,14 +445,14 @@ def gather_files(repo,repo_data,structure):
 
 
 def gather_developer_file_commits(repo,repo_data,structure,authors):
-    """Aggregate unique commits per resolved developer and snapshot file."""
+    """Aggregate commits by GitHub ID, falling back to a valid author email."""
     paths = {name for files in structure.values() for name in files}
     aliases = build_file_path_aliases(paths)
     ids_by_email = {}
     for author in authors:
-        email = (author.get("email") or "").strip().lower()
+        email = valid_developer_email(author.get("email"))
         github_id = author.get("github_id")
-        if email and github_id is not None:
+        if email:
             ids_by_email.setdefault(email, set()).add(github_id)
 
     commits = list(repo_data.get("commits") or [])
@@ -462,19 +465,21 @@ def gather_developer_file_commits(repo,repo_data,structure,authors):
         if not commit_hash or commit_hash in seen_commits:
             continue
         seen_commits.add(commit_hash)
-        email = (commit.get("author_email") or "").strip().lower()
+        email = valid_developer_email(commit.get("author_email"))
         github_ids = ids_by_email.get(email, set())
         if len(github_ids) != 1:
             continue
         github_id = next(iter(github_ids))
+        identity = ("github", str(github_id)) if github_id is not None else ("email", email)
         seen_files = set()
         for change in commit.get("changes") or []:
             name = resolve_file_path(change.get("file"),paths,aliases)
             if name not in paths or name in seen_files:
                 continue
             seen_files.add(name)
-            stats = groups.setdefault((github_id, name), {
-                "github_id": github_id, "file_id": f"{repo}:{name}",
+            stats = groups.setdefault((identity, name), {
+                "github_id": github_id, "email": email if github_id is None else None,
+                "file_id": f"{repo}:{name}",
                 "n_commits": 0, "additions": 0, "deletions": 0, "subjects": []})
             stats["n_commits"] += 1
             stats["additions"] += change.get("addition_count") or 0
@@ -482,7 +487,7 @@ def gather_developer_file_commits(repo,repo_data,structure,authors):
             stats["subjects"].append(commit.get("subject") or "")
 
     return [
-        {"github_id": stats["github_id"], "file_id": stats["file_id"],
+        {"github_id": stats["github_id"], "email": stats["email"], "file_id": stats["file_id"],
          "n_commits": stats["n_commits"],
          "average_addition": stats["additions"] / stats["n_commits"],
          "average_deletion": stats["deletions"] / stats["n_commits"],
@@ -498,7 +503,9 @@ def create_commit(driver,repo,repo_data,structure,authors):
         return []
     query = """
     UNWIND $contributions AS contribution
-    MATCH (developer:Developer {id: contribution.github_id})
+    MATCH (developer:Developer)
+    WHERE (contribution.github_id IS NOT NULL AND developer.id = contribution.github_id)
+       OR (contribution.github_id IS NULL AND developer.email = contribution.email)
     MATCH (file:File {id: contribution.file_id})
     MERGE (developer)-[relationship:COMMIT]->(file)
     SET relationship.n_commits = contribution.n_commits,
@@ -511,7 +518,7 @@ def create_commit(driver,repo,repo_data,structure,authors):
     return records
 
 
-def build_knowledge_graph(repo:str):
+def build_knowledge_graph(repo:str,min_contributions:int=10):
 
     driver = connect_to_db()
 
@@ -546,22 +553,22 @@ def build_knowledge_graph(repo:str):
 
     # --- Create Nodes ---
     # Create authors nodes
-    #for author in authors:
-    #    create_developer(driver,author)
+    for author in authors:
+        create_developer(driver,author,min_contributions=10)
 
     # Create Component Nodes
-    #for component in components["structure"]:
-    #    create_component(driver,component)
+    for component in components["structure"]:
+       create_component(driver,component)
 
     for file in gather_files(repo,repo_data,structure):
         create_file(driver,file)
 
     # Create PRs
-    #for pr in prs:
-    #    create_pr(driver,pr)
+    for pr in prs:
+        create_pr(driver,pr)
 
-    #for issue in issues:
-    #    create_issue(driver,issue)
+    for issue in issues:
+        create_issue(driver,issue)
 
     # --- Create Edges ---
     create_commit(driver,repo,repo_data,structure,authors)
@@ -581,6 +588,7 @@ def build_knowledge_graph(repo:str):
         create_references(driver,pr)
         create_closed(driver,pr)
 
+    driver.close()
 
 if __name__ == "__main__":
     build_knowledge_graph("ReactiveX-RxJava")
