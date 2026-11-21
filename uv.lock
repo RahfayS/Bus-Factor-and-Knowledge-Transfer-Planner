@@ -356,6 +356,7 @@ dependencies = [
     { name = "neo4j" },
     { name = "numpy" },
     { name = "pandas" },
+    { name = "python-dotenv" },
     { name = "scikit-learn" },
 ]
 
@@ -381,6 +382,7 @@ requires-dist = [
     { name = "neo4j", specifier = ">=6.4.1" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pandas", specifier = ">=3.1.1" },
+    { name = "python-dotenv", specifier = ">=1.0,<2" },
     { name = "python-dotenv", marker = "extra == 'genai'", specifier = ">=1.0,<2" },
     { name = "python-dotenv", marker = "extra == 'groq'", specifier = ">=1.0,<2" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
