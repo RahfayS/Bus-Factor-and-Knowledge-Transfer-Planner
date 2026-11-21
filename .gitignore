@@ -11,3 +11,8 @@ wheels/
 .env
 dataset
 results
+
+# Frontend dependencies and generated output
+node_modules/
+*.tsbuildinfo
+output/playwright/
