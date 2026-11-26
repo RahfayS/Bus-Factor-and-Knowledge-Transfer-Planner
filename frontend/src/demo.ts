@@ -1,4 +1,4 @@
-import {defaultWeights, type ContributionWeights, type AnalysisData, type GraphData, type GraphNode, type GraphEdge, type NodeType} from "./types";
+import {defaultWeights, type ComponentImpactData, type FileImpact, type ImpactContributor, type ContributionWeights, type AnalysisData, type GraphData, type GraphNode, type GraphEdge, type NodeType} from "./types";
 // An explicitly labeled, reproducible sample for exploring the interface offline.
 let seed = 173;
 const random = () => {seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646;};
@@ -38,13 +38,36 @@ export function demoAnalysis(p: number, weights: ContributionWeights = defaultWe
       const counts = [Math.round(share * 200), (i + offset) % 4 * 5,
         (i * 3 + offset) % 5 * 4, (i * 7 + offset) % 8 * 9, (i * 5 + offset) % 7 * 12];
       const values = [weights.commit_weight, weights.pr_weight_open, weights.pr_weight_close, weights.comment_weight, weights.issue_weight];
-      return {name: people[(i + offset) % people.length], score: counts.reduce((sum, count, index) => sum + count * values[index], 0)};
+      return {developer_id: `d${(i + offset) % people.length}`, name: people[(i + offset) % people.length], score: counts.reduce((sum, count, index) => sum + count * values[index], 0)};
     });
     const total = entries.reduce((sum, e) => sum + e.score, 0);
-    const ranked = entries.filter(e => e.score > 0).map(e => ({name: e.name, contribution: e.score / total})).sort((a, b) => b.contribution - a.contribution);
+    const ranked = entries.filter(e => e.score > 0).map(e => ({developer_id: e.developer_id, name: e.name, weighted_score: e.score, contribution: e.score / total})).sort((a, b) => b.contribution - a.contribution);
     let sum = 0; const selected = [];
     for (const entry of ranked) {sum += entry.contribution; selected.push(entry); if (sum > p) break;}
-    return {bus_factor: selected.length, developers: selected, contribution_loss: sum, contributors: ranked.length, source: "Illustrative sample"};
+    return {bus_factor: selected.length, developers: selected, contribution_loss: sum, contributors: ranked.length, all_developers: ranked, source: "Illustrative sample"};
   }
   return {repo: "Sample repository", p, weights: {...weights}, project: score([.24, .19, .15, .13, .10, .08, .06, .05]), components: names.map((name, i) => ({id: `c${i}`, name, files: nodes.filter(n => n.id.startsWith(`f${i}-`)).length, ...score(i % 3 === 0 ? [.68, .20, .12] : i % 3 === 1 ? [.39, .31, .18, .12] : [.24, .22, .19, .16, .11, .08], i)})), notes: []};
+}
+
+export function demoComponentImpact(componentId: string, p: number, weights: ContributionWeights): ComponentImpactData {
+  const component = demoAnalysis(p, weights).components.find(c => c.id === componentId)!;
+  const contributors: ImpactContributor[] = component.all_developers || [];
+  const removed = component.developers as ImpactContributor[];
+  const removedIds = new Set(removed.map(d => d.developer_id));
+  const peopleIds = new Set(contributors.map(d => d.developer_id));
+  const hasEdges = demoGraph.edges.filter(e => e.type === "HAS" && e.source === componentId);
+  const fileIds = new Set(hasEdges.map(e => e.target));
+  const commitEdges = demoGraph.edges.filter(e => e.type === "COMMIT" && fileIds.has(e.target) && peopleIds.has(e.source));
+  const graphNodes = demoGraph.nodes.filter(n => n.id === componentId || fileIds.has(n.id) || peopleIds.has(n.id));
+  const files: FileImpact[] = graphNodes.filter(n => n.type === "File").map(n => {
+    const edges = commitEdges.filter(e => e.target === n.id), after = edges.filter(e => !removedIds.has(e.source));
+    return {id:n.id, name:n.label, status: !edges.length ? "unmapped" : !after.length ? "uncovered" : after.length < edges.length ? "reduced" : "retained", before_authors:new Set(edges.map(e => e.source)).size, after_authors:new Set(after.map(e => e.source)).size, before_commits:edges.reduce((sum,e) => sum + Number(e.properties.n_commits || 0),0), after_commits:after.reduce((sum,e) => sum + Number(e.properties.n_commits || 0),0)};
+  });
+  const total = contributors.reduce((sum,d) => sum + d.weighted_score,0);
+  const lost = removed.reduce((sum,d) => sum + d.weighted_score,0);
+  return {component:{id:componentId,name:component.name}, repo:"Sample repository", p, weights, removed_ids:[...removedIds], removed_developers:removed, contributors:contributors.map(d => ({...d,removed:removedIds.has(d.developer_id)})), contribution_loss:component.contribution_loss,
+    before:{weighted_score:total,contributors:contributors.length,covered_files:files.filter(f => f.before_authors > 0).length},
+    after:{weighted_score:total-lost,contributors:contributors.length-removed.length,covered_files:files.filter(f => f.after_authors > 0).length},
+    file_count:files.length,newly_uncovered:files.filter(f => f.status === "uncovered").length,reduced_files:files.filter(f => f.status === "reduced").length,unmapped_files:files.filter(f => f.status === "unmapped").length,files,
+    graph:{nodes:graphNodes,edges:[...hasEdges,...commitEdges,...contributors.map(d => ({id:`impact:${d.developer_id}`,source:d.developer_id,target:componentId,type:"WEIGHTED_CONTRIBUTION",properties:{contribution:d.contribution}}))]}};
 }
