@@ -1,4 +1,4 @@
-"""Local, read-only bridge between the Vite frontend and the existing Neo4j graph.
+"""Local graph explorer and explicit repository processing bridge between the Vite frontend and the existing Neo4j graph.
 Run from the project root: .venv/bin/python -m api.server
 """
 from __future__ import annotations
@@ -275,6 +275,97 @@ def analysis(repo, p, weights=None):
     return {"repo": repo, "p": p, "weights": weights, "project": project, "components": sorted(components, key=lambda c: c["bus_factor"]), "notes": notes}
 
 
+def summarize_component_impact(graph_data, entries, p):
+    """Simulate identity-based removal; preserve original score denominators."""
+    selected = bus_factor(entries, p)
+    removed_ids = {entry["developer_id"] for entry in selected["developers"]}
+    contributors = [{**entry, "id": entry["developer_id"], "removed": entry["developer_id"] in removed_ids} for entry in entries]
+    files = {node["id"]: {"id": node["id"], "name": node["label"], "authors": {}}
+             for node in graph_data["nodes"] if node["type"] == "File"}
+    # Multiple records for one relationship must not count the same commit twice.
+    seen = set()
+    for edge in graph_data["edges"]:
+        if edge["type"] != "COMMIT" or edge["target"] not in files or edge["id"] in seen:
+            continue
+        seen.add(edge["id"])
+        commits = edge["properties"].get("n_commits") or 0
+        if commits > 0:
+            authors = files[edge["target"]]["authors"]
+            authors[edge["source"]] = authors.get(edge["source"], 0) + commits
+    coverage = []
+    for file in files.values():
+        before = file["authors"]
+        after = {key: value for key, value in before.items() if key not in removed_ids}
+        status = "unmapped" if not before else "uncovered" if not after else "reduced" if len(after) < len(before) else "retained"
+        coverage.append({"id": file["id"], "name": file["name"], "status": status,
+                         "before_authors": len(before), "after_authors": len(after),
+                         "before_commits": sum(before.values()), "after_commits": sum(after.values())})
+    total = math.fsum(entry["weighted_score"] for entry in entries)
+    lost = math.fsum(entry["weighted_score"] for entry in selected["developers"])
+    before_covered = sum(file["before_authors"] > 0 for file in coverage)
+    after_covered = sum(file["after_authors"] > 0 for file in coverage)
+    coverage.sort(key=lambda f: ({"uncovered": 0, "reduced": 1, "unmapped": 2, "retained": 3}[f["status"]], f["name"]))
+    # Only the drawing is bounded; all counts above use the full component data.
+    visible_nodes = graph_data["nodes"][:NODE_LIMIT]
+    visible_ids = {node["id"] for node in visible_nodes}
+    visible_edges = [edge for edge in graph_data["edges"] if edge["source"] in visible_ids and edge["target"] in visible_ids][:EDGE_LIMIT]
+    return {"removed_ids": sorted(removed_ids), "removed_developers": selected["developers"],
+            "contributors": contributors, "contribution_loss": selected["contribution_loss"],
+            "before": {"weighted_score": total, "contributors": sum(entry["weighted_score"] > 0 for entry in entries), "covered_files": before_covered},
+            "after": {"weighted_score": total - lost, "contributors": sum(entry["weighted_score"] > 0 and entry["developer_id"] not in removed_ids for entry in entries), "covered_files": after_covered},
+            "file_count": len(coverage), "newly_uncovered": sum(file["status"] == "uncovered" for file in coverage),
+            "reduced_files": sum(file["status"] == "reduced" for file in coverage),
+            "unmapped_files": sum(file["status"] == "unmapped" for file in coverage), "files": coverage,
+            "graph": {"nodes": visible_nodes, "edges": visible_edges,
+                      "truncated": len(visible_nodes) < len(graph_data["nodes"]) or len(visible_edges) < len(graph_data["edges"])}}
+
+
+def component_impact(repo, component_id, p, weights=None):
+    if not component_id or len(component_id) > 250:
+        raise ValueError("Select a valid component to simulate.")
+    if not math.isfinite(p) or not 0 <= p < 1:
+        raise ValueError("The contribution threshold must be between 0 and 1 (exclusive of 1).")
+    weights = validate_weights(weights)
+    with driver() as db:
+        metadata, _, _ = db.execute_query(Query("""
+            MATCH (c:Component) WHERE elementId(c) = $id
+            AND EXISTS { MATCH (c)-[:HAS]->(f:File) WHERE f.id STARTS WITH $prefix }
+            RETURN c
+        """, timeout=20), id=component_id, prefix=repo + ":", routing_="r")
+        if not metadata:
+            raise ValueError("Component not found in the selected repository. Reconnect to Neo4j and refresh analysis.")
+        component = metadata[0]["c"]
+        activity_query = COMPONENT_ACTIVITIES.replace("WHERE EXISTS {", "WHERE elementId(c) = $component_id AND EXISTS {", 1)
+        activities, _, _ = db.execute_query(Query(activity_query, timeout=30), component_id=component_id, prefix=repo + ":", routing_="r")
+        entries = weighted_entries([dict(record) for record in activities], weights)
+        records, _, _ = db.execute_query(Query("""
+            MATCH (c:Component)-[h:HAS]->(f:File)
+            WHERE elementId(c) = $id AND f.id STARTS WITH $prefix
+            OPTIONAL MATCH (d:Developer)-[r:COMMIT]->(f)
+            RETURN f, h, d, r
+        """, timeout=30), id=component_id, prefix=repo + ":", routing_="r")
+        nodes = {component_id: {"id": component_id, "type": "Component", "label": component["name"], "properties": serialize(component)}}
+        edges = {}
+        for record in records:
+            file, developer, relationship = record["f"], record["d"], record["r"]
+            nodes[file.element_id] = {"id": file.element_id, "type": "File", "label": file["name"], "properties": serialize(file)}
+            has_id = record["h"].element_id
+            edges[has_id] = {"id": has_id, "type": "HAS", "source": component_id, "target": file.element_id, "properties": {}}
+            if developer is not None:
+                nodes[developer.element_id] = {"id": developer.element_id, "type": "Developer", "label": str(developer.get("name") or developer.get("email") or developer.get("username") or developer.element_id), "properties": serialize(developer)}
+                edges[relationship.element_id] = {"id": relationship.element_id, "type": "COMMIT", "source": developer.element_id, "target": file.element_id, "properties": {"n_commits": relationship.get("n_commits", 0)}}
+        for entry in entries:
+            dev_id = entry["developer_id"]
+            nodes.setdefault(dev_id, {"id": dev_id, "type": "Developer", "label": str(entry["name"] or entry["email"] or dev_id), "properties": {}})
+            # Derived links represent the active weights, not stored centrality.
+            if entry["weighted_score"] > 0:
+                edge_id = "impact:" + dev_id
+                edges[edge_id] = {"id": edge_id, "type": "WEIGHTED_CONTRIBUTION", "source": dev_id, "target": component_id, "properties": {"contribution": entry["contribution"]}}
+        graph_data = {"nodes": list(nodes.values()), "edges": list(edges.values())}
+        result = summarize_component_impact(graph_data, entries, p)
+        return {**result, "component": {"id": component_id, "name": component["name"]}, "repo": repo, "p": p, "weights": weights}
+
+
 def query_graph(query, repo):
     query = query.strip().rstrip(";")
     if not query or len(query) > 12000:
@@ -313,10 +404,30 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         args = parse_qs(url.query)
         try:
+            if url.path == "/api/github/search":
+                from api.github import search_repositories
+                return self.reply(200, search_repositories(args.get("q", [""])[0]))
+            if url.path == "/api/github/validate":
+                from api.pipeline import validate_selection
+                return self.reply(200, validate_selection(args.get("repository", [""])[0], args.get("provider", ["ollama"])[0]))
+            if url.path == "/api/pipeline/jobs":
+                from api.pipeline import list_jobs
+                return self.reply(200, {"jobs": list_jobs()})
+            if url.path.startswith("/api/pipeline/jobs/"):
+                from api.pipeline import read_job, public_job
+                return self.reply(200, public_job(read_job(url.path.rsplit("/", 1)[-1])))
             if url.path == "/api/repositories":
                 with driver() as db:
                     records, _, _ = db.execute_query(Query("MATCH (f:File) WHERE f.id CONTAINS $separator RETURN DISTINCT split(f.id, $separator)[0] AS name ORDER BY name", timeout=15), separator=":", routing_="r")
-                return self.reply(200, {"repositories": [r["name"] for r in records]})
+                names = [r["name"] for r in records]
+                labels = {}
+                for path in (ROOT / "dataset" / "historical_structures" / "metadata").glob("*.json"):
+                    if path.stem in names:
+                        try:
+                            labels[path.stem] = json.loads(path.read_text()).get("github_repository") or path.stem
+                        except (OSError, ValueError):
+                            pass
+                return self.reply(200, {"repositories": names, "labels": labels})
             if url.path == "/api/neighbors":
                 node_id = args.get("id", [""])[0]
                 if not node_id or len(node_id) > 250:
@@ -325,6 +436,8 @@ class Handler(BaseHTTPRequestHandler):
             repo = valid_repo(args.get("repo", [""])[0])
             if url.path == "/api/graph":
                 return self.reply(200, graph(repo))
+            if url.path == "/api/component-impact":
+                return self.reply(200, component_impact(repo, args.get("component_id", [""])[0], float(args.get("p", ["0.5"])[0]), {key: float(args.get(key, [str(default)])[0]) for key, default in DEFAULT_WEIGHTS.items()}))
             if url.path == "/api/analysis":
                 return self.reply(200, analysis(repo, float(args.get("p", ["0.5"])[0]), {key: float(args.get(key, [str(default)])[0]) for key, default in DEFAULT_WEIGHTS.items()}))
             self.reply(404, {"error": "Endpoint not found."})
@@ -334,7 +447,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(503, {"error": "Cannot read Neo4j. Check the server .env settings and database availability, then retry."})
 
     def do_POST(self):
-        if self.path != "/api/query":
+        if self.path not in {"/api/query", "/api/pipeline"}:
             return self.reply(404, {"error": "Endpoint not found."})
         # The API is local-only. Block cross-site browser requests to its query endpoint.
         if self.headers.get("Sec-Fetch-Site") == "cross-site":
@@ -344,13 +457,16 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < size <= 16000:
                 raise ValueError("Query request is empty or too large.")
             body = json.loads(self.rfile.read(size))
+            if self.path == "/api/pipeline":
+                from api.pipeline import start_job
+                return self.reply(202, start_job(body.get("repository", ""), body.get("provider", "ollama"), body.get("snapshot")))
             self.reply(200, query_graph(body.get("query", ""), valid_repo(body.get("repo", ""))))
         except ValueError as exc:
             self.reply(400, {"error": str(exc)})
         except Exception as exc:
             # Neo4j messages contain useful syntax locations, but not connection details.
             from neo4j.exceptions import CypherSyntaxError
-            message = str(exc.message) if isinstance(exc, CypherSyntaxError) else "Query failed. Check the database connection and Cypher query."
+            message = ("Repository processing could not start. Check the local API terminal and retry." if self.path == "/api/pipeline" else str(exc.message) if isinstance(exc, CypherSyntaxError) else "Query failed. Check the database connection and Cypher query.")
             self.reply(400, {"error": message})
 
 
@@ -360,4 +476,6 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     print(f"Repo Atlas API running at http://127.0.0.1:{args.port}", flush=True)
+    from api.pipeline import recover_jobs
+    recover_jobs()
     ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
