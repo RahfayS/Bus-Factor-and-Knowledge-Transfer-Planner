@@ -437,31 +437,6 @@ loads repositories identified by existing `File.id` prefixes. If the API or grap
 is unavailable, an explicitly labeled illustrative sample is shown. Use
 **Refresh graph** to reconnect. The repository selector also opens the sample.
 
-### Explore and query
-
-- Zoom with the mouse wheel or toolbar, drag to pan, and drag individual nodes.
-- Search by node name, select a match, and inspect properties and directed
-  relationships. Neighbor entries also show relationship properties.
-- Toggle node types and individual relationship types. **Highlight neighbors**
-  dims unrelated nodes when a node is selected.
-- **Expand all relationships** loads additional neighbors of the selected node,
-  including neighbors absent from the initial overview. Reset restores the
-  repository overview. Export the visible canvas as a PNG from its toolbar.
-- The Cypher workspace provides four repository-scoped examples and custom
-  read-only queries, with graph and table result views. Cmd/Ctrl+Enter runs a
-  query. `$repo` and `$repoPrefix` (for example, `ReactiveX-RxJava:`) are provided
-  automatically. Custom Cypher can read the entire connected database; add an
-  explicit repository predicate when needed. Sample mode only runs the examples.
-
-The overview follows existing component `HAS` file membership, PR `MODIFIES`
-component edges, developers linked to those files or PRs, and referenced issues.
-It shows up to 2,500 nodes and 12,000 relationships, with a visible limitation
-notice when capped. Expansion returns up to 1,000 relationships; custom queries
-return up to 1,000 records, 2,500 nodes, 12,000 relationships, and the first 100
-table rows. These limits keep browser exploration usable. Queries have a
-15-second timeout. The server checks an `EXPLAIN` plan before execution, rejects
-write query types and procedures/imports, and uses Neo4j read sessions. For
-additional enforcement, use a Neo4j account granted only read permissions.
 
 ### Bus factor analysis
 
@@ -502,3 +477,10 @@ uv run python -m unittest api.test_server
 The API is intended for local development and binds to `127.0.0.1`. A production
 hosting setup would need a Python API deployment and a frontend `/api` reverse
 proxy; `vite preview` alone does not run the API.
+
+
+## AI Disclosure
+
+---
+
+Generate AI coding tool was used for the implementation of *repoAtlas*, specifically the use of GPT-6.1.
