@@ -13,9 +13,10 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from data_preprocessing.extract_repos import REPO_OVERRIDES
+from data_preprocessing.reviews import normalize_reviews
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 ACTOR = """actor { __typename login ... on User { databaseId }
     ... on Bot { databaseId } }"""
 SUBJECT = """__typename ... on Issue {
@@ -113,6 +114,13 @@ class GraphQLClient:
                                    "User-Agent": "cois3060-enrichment"})
         return self._request(request, graphql=False)
 
+    def review_page(self, repository, number, page):
+        request = Request(
+            f"https://api.github.com/repos/{quote(repository, safe='/')}/pulls/{number}/reviews?per_page=100&page={page}",
+            headers={"Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "cois3060-enrichment"})
+        return self._request(request, graphql=False)
+
     def _request(self, request, graphql):
         for attempt in range(6):
             try:
@@ -195,6 +203,23 @@ def fetch_timeline(client, repository, kind, record, cache_dir, cutoff):
         atomic_json(path, cache)
         if cache["complete"]:
             return cache["item"], cache["events"]
+
+
+def fetch_reviews(client, repository, record, cache_dir, cutoff):
+    """Checkpoint each REST page; incomplete review collections never reach sidecars."""
+    path = cache_dir / f"reviews-{record['id']}.json"
+    cache = json.loads(path.read_text()) if path.exists() else {
+        "complete": False, "next_page": 1, "reviews": []}
+    while not cache["complete"]:
+        reviews = client.review_page(repository, record["number"], cache["next_page"])
+        if not isinstance(reviews, list):
+            raise ValueError("GitHub returned an unexpected reviews response")
+        cache["reviews"] = normalize_reviews(cache["reviews"] + reviews, cutoff)
+        cache["next_page"] += 1
+        cache["complete"] = len(reviews) < 100
+        cache["fetched_at"] = datetime.now(timezone.utc).isoformat()
+        atomic_json(path, cache)
+    return normalize_reviews(cache["reviews"], cutoff)
 
 
 def historical_events(events, cutoff):
@@ -338,16 +363,20 @@ def enrich_repository(client, metadata, eligible, output_dir, refresh=False):
             item, events = fetch_timeline(client, metadata["github_repository"], kind, record, cache_dir, cutoff)
             if key == "prs":
                 prs[record["id"]] = reconstruct_pr(record, item, events, cutoff)
+                prs[record["id"]]["reviews"] = fetch_reviews(
+                    client, metadata["github_repository"], record, cache_dir, cutoff)
             elif timestamp(item["createdAt"]) <= cutoff:
                 issue_timelines.append((item, events))
             else:
                 raise ValueError(f"API creation time is after cutoff for issue #{record['number']}")
     attach_references(prs, issue_timelines, cutoff)
     destination = output_dir / f"{metadata['dataset_name']}.json"
-    result = {**metadata, "status": "complete", "enriched_at": datetime.now(timezone.utc).isoformat(),
+    result = {**metadata, "reviews_collected": True, "status": "complete", "enriched_at": datetime.now(timezone.utc).isoformat(),
               "coverage": {
                   "general_references": "Outgoing PR mentions in exported issue timelines only",
                   "additional_links": "Issue connections in exported PR and issue timelines",
+                  "reviews": "Submitted reviews at or before cutoff; pending reviews excluded. "
+                      "Review state and body are observed at collection time; later dismissals/edits are not reconstructed.",
                   "historical_limitations": "Only surviving API events; actor logins and repository names are current. "
                       "Current closingIssuesReferences and willCloseTarget are not used as historical evidence. "
                       "closed_issue evidence records a closure event, not proof the issue remained closed. "
