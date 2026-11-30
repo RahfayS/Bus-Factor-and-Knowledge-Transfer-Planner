@@ -26,7 +26,7 @@ def project_kg(driver, graph: str):
 
 def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 4.0,
                     pr_weight_close: float = 4.0, comment_weight: float = 2.0,
-                    issue_comment_weight: float = 1.0):
+                    issue_comment_weight: float = 1.0, review_weight: float = 3.0):
     """
     Calculate component-specific developer contribution centrality.
 
@@ -35,6 +35,7 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
         Developer -OPENS-> PR -MODIFIES-> Component
         Developer -CLOSED-> PR -MODIFIES-> Component
         Developer -COMMENTS-> PR -MODIFIES-> Component
+        Developer -REVIEW-> PR -MODIFIES-> Component
         Developer -ISSUE_COMMENT-> Issue <-REFERENCES- PR-MODIFIES-> Component
 
     Stores normalized scores as component-named Developer properties.
@@ -56,7 +57,8 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
                0 AS prs_open,
                0 AS prs_close,
                0 AS comments,
-               0 AS issue_comments
+               0 AS issue_comments,
+               0 AS reviews
 
         UNION ALL
 
@@ -71,7 +73,8 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
                n AS prs_open,
                0 AS prs_close,
                0 AS comments,
-               0 AS issue_comments
+               0 AS issue_comments,
+               0 AS reviews
 
         UNION ALL
 
@@ -86,7 +89,8 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
                0 AS prs_open,
                n AS prs_close,
                0 AS comments,
-               0 AS issue_comments
+               0 AS issue_comments,
+               0 AS reviews
 
         UNION ALL
 
@@ -102,7 +106,8 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
                0 AS prs_open,
                0 AS prs_close,
                n AS comments,
-               0 AS issue_comments
+               0 AS issue_comments,
+               0 AS reviews
 
         UNION ALL
 
@@ -121,7 +126,15 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
                0 AS prs_open,
                0 AS prs_close,
                0 AS comments,
-               n AS issue_comments
+               n AS issue_comments,
+               0 AS reviews
+        UNION ALL
+
+        // Each submitted review counts once in each component modified by its PR.
+        MATCH (d:Developer)-[r:REVIEW]->(:PR)-[:MODIFIES]->(c:Component)
+        WITH d, c, count(DISTINCT r) AS n
+        RETURN d, c, 0 AS commits, 0 AS prs_open, 0 AS prs_close,
+               0 AS comments, 0 AS issue_comments, n AS reviews
     }
 
     // Aggregate per developer-component pair
@@ -131,7 +144,9 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
         sum(prs_open) AS n_prs_open,
         sum(prs_close) AS n_prs_close,
         sum(comments) AS n_comments,
-        sum(issue_comments) AS n_issue_comments
+        sum(issue_comments) AS n_issue_comments,
+        sum(reviews) AS n_reviews
+    WHERE c.reviews_collected = true
 
     // Calculate weighted contribution score
     WITH
@@ -141,12 +156,14 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
         n_prs_close,
         n_comments,
         n_issue_comments,
+        n_reviews,
         (
             n_commits * $commit_weight +
             n_prs_open * $pr_weight_open +
             n_prs_close * $pr_weight_close +
             n_comments * $comment_weight +
-            n_issue_comments * $issue_comment_weight
+            n_issue_comments * $issue_comment_weight +
+            n_reviews * $review_weight
         ) AS weighted_score
 
     // Total score for each component
@@ -160,6 +177,7 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
             prs_close: n_prs_close,
             comments: n_comments,
             issue_comments: n_issue_comments,
+            reviews: n_reviews,
             score: weighted_score
         }) AS contributions,
         sum(weighted_score) AS component_total
@@ -176,6 +194,7 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
         entry.prs_close AS n_prs_close,
         entry.comments AS n_comments,
         entry.issue_comments AS n_issue_comments,
+        entry.reviews AS n_reviews,
         entry.score AS weighted_score,
         CASE
             WHEN component_total > 0
@@ -192,7 +211,8 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
         pr_weight_open=pr_weight_open,
         pr_weight_close=pr_weight_close,
         comment_weight=comment_weight,
-        issue_comment_weight=issue_comment_weight
+        issue_comment_weight=issue_comment_weight,
+        review_weight=review_weight
     )
 
     developer_scores = defaultdict(list)
@@ -212,7 +232,8 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
             "n_prs_open": record["n_prs_open"],
             "n_prs_close": record["n_prs_close"],
             "n_comments": record["n_comments"],
-            "n_issue_comments": record["n_issue_comments"]
+            "n_issue_comments": record["n_issue_comments"],
+            "n_reviews": record["n_reviews"]
         }
 
         developer_scores[developer_id].append(component_data)
@@ -275,10 +296,16 @@ def weighted_degree(driver, commit_weight: float = 5.0, pr_weight_open: float = 
                 r.n_prs_close = entry.n_prs_close,
                 r.n_comments = entry.n_comments,
                 r.n_issue_comments = entry.n_issue_comments,
+                r.n_reviews = entry.n_reviews,
                 r.weighted_score = entry.weighted_score,
                 r.normalized_score = entry.normalized_score,
                 r.weight = entry.weighted_score
         """, entries=relationship_scores).consume()
+        tx.run("""
+            MATCH (c:Component) WHERE c.reviews_collected = true
+            SET c.reviews_scored = true,
+                c.review_scored_repositories = coalesce(c.review_repositories, [])
+        """).consume()
 
   
     with driver.session() as session:
