@@ -4,6 +4,7 @@ from pathlib import Path
 
 from config import DATASET_DIR, OUTPUT_DIR, ROOT
 from data_preprocessing.developers import gather_authors, normalize_email
+from data_preprocessing.reviews import require_review_coverage
 from utils import connect_to_db
 
 # python -m coverage.coverage
@@ -43,6 +44,14 @@ def component_bus_factor(repo: str, component: str,p: float = 0.5) -> tuple[int,
 
     driver = connect_to_db()
     try:
+        metadata, _, _ = driver.execute_query("""
+            MATCH (c:Component {name: $component})
+            WHERE EXISTS { MATCH (c)-[:HAS]->(f:File) WHERE f.id STARTS WITH $repo_prefix }
+            RETURN $repo IN coalesce(c.review_repositories, []) AS collected,
+                   $repo IN coalesce(c.review_scored_repositories, []) AS scored
+        """, component=component, repo=repo, repo_prefix=f"{repo}:")
+        if not metadata or any(not row["collected"] or not row["scored"] for row in metadata):
+            raise ValueError("Review-aware component scores unavailable; re-enrich, rebuild the graph, and recompute centrality.")
         records, _, _ = driver.execute_query("""
             MATCH (d:Developer)-[r:CONTRIBUTES_TO]->(c:Component {name: $component})
             WHERE EXISTS {
@@ -102,6 +111,7 @@ def component_bus_factor(repo: str, component: str,p: float = 0.5) -> tuple[int,
         "truck_factor_contributors": contributors,
         "developers": developers,
         "contribution_loss": math.fsum(scores),
+        "reviews_collected": True,
     }
     destination = Path(ROOT) / "results" / repo / "component" / f"{component}.json"
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -125,11 +135,12 @@ def project_contribution_scores(repo: str) -> list[dict]:
         data = json.load(source)
     with (Path(DATASET_DIR) / "enrichment" / f"{repo}.json").open(encoding="utf-8") as source:
         enrichment = json.load(source)
+    require_review_coverage(enrichment)
 
     authors, _ = gather_authors(data)
     ids_by_email = {author["email"]: author["github_id"] for author in authors}
     developers = {}
-    fields = ("n_commits", "n_prs_open", "n_prs_close", "n_comments", "n_issue_comments")
+    fields = ("n_commits", "n_prs_open", "n_prs_close", "n_comments", "n_issue_comments", "n_reviews")
 
     def developer(profile):
         profile = profile or {}
@@ -202,11 +213,20 @@ def project_contribution_scores(repo: str) -> list[dict]:
             seen_closures.add(pr_id)
             developer(pr["closed_by"])["n_prs_close"] += 1
 
+    seen_reviews = set()
+    for pr in enrichment.get("prs") or []:
+        if pr["id"] not in pr_ids:
+            continue
+        for review in pr["reviews"]:
+            if review["review_id"] not in seen_reviews:
+                seen_reviews.add(review["review_id"])
+                developer(review["user"])["n_reviews"] += 1
+
     entries = []
     for entry in developers.values():
         entry["weighted_score"] = (5 * entry["n_commits"] + 4 * entry["n_prs_open"]
                                    + 4 * entry["n_prs_close"] + 2 * entry["n_comments"]
-                                   + entry["n_issue_comments"])
+                                   + entry["n_issue_comments"] + 3 * entry["n_reviews"])
         if entry["weighted_score"] > 0:
             entries.append(entry)
     total = sum(entry["weighted_score"] for entry in entries)
@@ -235,7 +255,8 @@ def project_bus_factor(repo: str, p: float = 0.5) -> tuple[int, list[str]]:
         "truck_factor_contributors": contributors, "developers": selected,
         "contribution_loss": math.fsum(entry["contribution"] for entry in selected),
         "weights": {"commits": 5, "prs_open": 4, "prs_close": 4,
-                    "comments": 2, "issue_comments": 1},
+                    "comments": 2, "issue_comments": 1, "reviews": 3},
+        "reviews_collected": True,
         "project_contribution_scores": entries,
     }
     destination = Path(ROOT) / "results" / repo / "project.json"
