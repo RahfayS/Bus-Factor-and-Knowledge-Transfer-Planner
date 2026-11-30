@@ -155,12 +155,12 @@ def bus_factor(entries, p):
 
 DEFAULT_WEIGHTS = {
     "commit_weight": 5.0, "pr_weight_open": 4.0, "pr_weight_close": 4.0,
-    "comment_weight": 2.0, "issue_weight": 1.0,
+    "review_weight": 3.0, "comment_weight": 2.0, "issue_weight": 1.0,
 }
 ACTIVITY_FIELDS = {
     "commit_weight": "n_commits", "pr_weight_open": "n_prs_open",
     "pr_weight_close": "n_prs_close", "comment_weight": "n_comments",
-    "issue_weight": "n_issue_comments",
+    "issue_weight": "n_issue_comments", "review_weight": "n_reviews",
 }
 
 
@@ -197,31 +197,35 @@ WHERE EXISTS { MATCH (c)-[:HAS]->(f:File) WHERE f.id STARTS WITH $prefix }
 CALL (c) {
     MATCH (d:Developer)-[r:COMMIT]->(f:File)<-[:HAS]-(c)
     WITH d, sum(coalesce(r.n_commits, 0)) AS n
-    RETURN d, n AS commits, 0 AS prs_open, 0 AS prs_close, 0 AS comments, 0 AS issue_comments
+    RETURN d, n AS commits, 0 AS prs_open, 0 AS prs_close, 0 AS comments, 0 AS issue_comments, 0 AS reviews
     UNION ALL
     MATCH (d:Developer)-[:OPENS]->(pr:PR)-[:MODIFIES]->(c)
     WITH d, count(DISTINCT pr) AS n
-    RETURN d, 0 AS commits, n AS prs_open, 0 AS prs_close, 0 AS comments, 0 AS issue_comments
+    RETURN d, 0 AS commits, n AS prs_open, 0 AS prs_close, 0 AS comments, 0 AS issue_comments, 0 AS reviews
     UNION ALL
     MATCH (d:Developer)-[:CLOSED]->(pr:PR)-[:MODIFIES]->(c)
     WITH d, count(DISTINCT pr) AS n
-    RETURN d, 0 AS commits, 0 AS prs_open, n AS prs_close, 0 AS comments, 0 AS issue_comments
+    RETURN d, 0 AS commits, 0 AS prs_open, n AS prs_close, 0 AS comments, 0 AS issue_comments, 0 AS reviews
     UNION ALL
     MATCH (d:Developer)-[r:COMMENTS]->(:PR)-[:MODIFIES]->(c)
     WITH DISTINCT d, r
     WITH d, sum(coalesce(r.n_comments, 0)) AS n
-    RETURN d, 0 AS commits, 0 AS prs_open, 0 AS prs_close, n AS comments, 0 AS issue_comments
+    RETURN d, 0 AS commits, 0 AS prs_open, 0 AS prs_close, n AS comments, 0 AS issue_comments, 0 AS reviews
     UNION ALL
     MATCH (d:Developer)-[r:ISSUE_COMMENT]->(:Issue)<-[:REFERENCES]-(:PR)-[:MODIFIES]->(c)
     WITH DISTINCT d, r
     WITH d, sum(coalesce(r.n_comments, 0)) AS n
-    RETURN d, 0 AS commits, 0 AS prs_open, 0 AS prs_close, 0 AS comments, n AS issue_comments
+    RETURN d, 0 AS commits, 0 AS prs_open, 0 AS prs_close, 0 AS comments, n AS issue_comments, 0 AS reviews
+    UNION ALL
+    MATCH (d:Developer)-[r:REVIEW]->(:PR)-[:MODIFIES]->(c)
+    WITH d, count(DISTINCT r) AS n
+    RETURN d, 0 AS commits, 0 AS prs_open, 0 AS prs_close, 0 AS comments, 0 AS issue_comments, n AS reviews
 }
 RETURN elementId(c) AS component_id, elementId(d) AS developer_id,
        d.id AS github_id, coalesce(d.name, d.email, d.username) AS name, d.email AS email,
        sum(commits) AS n_commits, sum(prs_open) AS n_prs_open,
        sum(prs_close) AS n_prs_close, sum(comments) AS n_comments,
-       sum(issue_comments) AS n_issue_comments
+       sum(issue_comments) AS n_issue_comments, sum(reviews) AS n_reviews
 """
 
 
@@ -237,14 +241,14 @@ def analysis(repo, p, weights=None):
     saved = directory / "project.json"
     if saved.exists():
         data = json.loads(saved.read_text())
-        if "project_contribution_scores" in data:
+        if data.get("reviews_collected") is not True:
+            notes.append("Project scores predate review collection. Re-enrich reviews, rebuild the graph, and regenerate project scores.")
+        elif "project_contribution_scores" in data:
             try:
                 entries = weighted_entries(data["project_contribution_scores"], weights)
                 project = {**bus_factor(entries, p), "source": "Reweighted project activity counts"}
             except ValueError as exc:
                 notes.append(str(exc))
-        elif data.get("p") == p and weights == DEFAULT_WEIGHTS:
-            project = {**data, "source": "Saved project result"}
     if project is None:
         notes.append(f"Project scores unavailable for these weights. Run: python -m coverage.coverage {repo}")
     components = []
@@ -252,16 +256,23 @@ def analysis(repo, p, weights=None):
         with driver() as db:
             metadata, _, _ = db.execute_query(Query("""
                 MATCH (c:Component) WHERE EXISTS { MATCH (c)-[:HAS]->(f:File) WHERE f.id STARTS WITH $prefix }
-                RETURN elementId(c) AS id, c.name AS name, c.total_files AS files
-            """, timeout=30), prefix=repo + ":", routing_="r")
+                RETURN elementId(c) AS id, c.name AS name, c.total_files AS files,
+                       (c.reviews_collected = true AND $repo IN coalesce(c.review_repositories, [])) AS reviews_collected
+            """, timeout=30), prefix=repo + ":", repo=repo, routing_="r")
             records, _, _ = db.execute_query(Query(COMPONENT_ACTIVITIES, timeout=30), prefix=repo + ":", routing_="r")
             by_component = {}
             for record in records:
                 entry = dict(record)
                 by_component.setdefault(entry.pop("component_id"), []).append(entry)
+            missing_reviews = False
             for component in metadata:
+                if component.get("reviews_collected") is not True:
+                    missing_reviews = True
+                    continue
                 entries = weighted_entries(by_component.get(component["id"], []), weights)
                 components.append({**dict(component), **bus_factor(entries, p), "source": "Reweighted Neo4j activity counts"})
+            if missing_reviews:
+                notes.append("Some components lack review collection. Re-enrich reviews and rebuild the graph before calculating their scores.")
     except Exception:
         components = []
         notes.append("Live component activity unavailable. Reconnect to Neo4j to recalculate component weights.")
@@ -270,7 +281,7 @@ def analysis(repo, p, weights=None):
         if weights == DEFAULT_WEIGHTS:
             for path in sorted((directory / "component").glob("*.json")):
                 data = json.loads(path.read_text())
-                if data.get("p") == p:
+                if data.get("reviews_collected") is True and data.get("p") == p:
                     components.append({"id": data["component"], "name": data["component"], "files": None, "contributors": None, **data, "source": "Saved component result (default weights)"})
     return {"repo": repo, "p": p, "weights": weights, "project": project, "components": sorted(components, key=lambda c: c["bus_factor"]), "notes": notes}
 
@@ -335,6 +346,8 @@ def component_impact(repo, component_id, p, weights=None):
         if not metadata:
             raise ValueError("Component not found in the selected repository. Reconnect to Neo4j and refresh analysis.")
         component = metadata[0]["c"]
+        if component.get("reviews_collected") is not True or repo not in (component.get("review_repositories") or []):
+            raise ValueError("This component lacks review collection. Re-enrich reviews and rebuild the graph before simulating developer loss.")
         activity_query = COMPONENT_ACTIVITIES.replace("WHERE EXISTS {", "WHERE elementId(c) = $component_id AND EXISTS {", 1)
         activities, _, _ = db.execute_query(Query(activity_query, timeout=30), component_id=component_id, prefix=repo + ":", routing_="r")
         entries = weighted_entries([dict(record) for record in activities], weights)
@@ -404,6 +417,8 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         args = parse_qs(url.query)
         try:
+            if url.path == "/api/health":
+                return self.reply(200, {"status": "ok"})
             if url.path == "/api/github/search":
                 from api.github import search_repositories
                 return self.reply(200, search_repositories(args.get("q", [""])[0]))
@@ -473,9 +488,10 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
+    parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
-    print(f"Repo Atlas API running at http://127.0.0.1:{args.port}", flush=True)
+    print(f"Repo Atlas API running at http://{args.host}:{args.port}", flush=True)
     from api.pipeline import recover_jobs
     recover_jobs()
-    ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
+    ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()
