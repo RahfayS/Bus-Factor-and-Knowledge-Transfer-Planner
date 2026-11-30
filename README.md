@@ -2,6 +2,77 @@
 
 Data collection and historical source clustering for the final project.
 
+## Start the backend stack with Docker Compose
+
+The root `compose.yaml` starts Neo4j, the SemArc worker, and `api.server`:
+
+```sh
+# First-time setup only: copy this template if .env does not already exist.
+cp -n .env.example .env
+# Edit .env and set NEO4J_PASSWORD to at least eight characters.
+docker compose up --build -d --wait
+```
+
+Docker Desktop (or Docker Engine with Compose v2.24+) must be running. The
+SemArc source must be present at `TSE2025SemArc/SemArc`; the initial build
+downloads its Python/Java dependencies. SemArc runs as `linux/amd64`, including
+on Apple Silicon. Stop a separately running host API or Neo4j first if it uses
+the same ports, or set `API_PORT`, `NEO4J_HTTP_PORT`, and `NEO4J_BOLT_PORT` in
+`.env` to unused host ports. If `API_PORT` changes, update the Vite proxy target
+in `frontend/vite.config.ts` to match. Internal service ports stay unchanged.
+
+| Service | Address | Storage |
+| --- | --- | --- |
+| API | `http://127.0.0.1:8000/api/health` | Host `dataset/` and `results/` |
+| Neo4j Browser | `http://127.0.0.1:7474` | Named Docker volumes |
+| Neo4j Bolt | `bolt://127.0.0.1:7687` | Same Neo4j database |
+| SemArc | Internal worker; no published port | Shared host `dataset/` |
+
+Log in to Neo4j Browser as `neo4j`, using `NEO4J_PASSWORD`. The API waits for
+Neo4j and SemArc health checks before starting. Neo4j installs Graph Data
+Science on first startup; its plugin is retained in a volume. The containerized
+API uses `bolt://neo4j:7687`, overriding a host URI in `.env`. Database files
+from a separately installed Neo4j instance are not imported automatically.
+
+Run the frontend on the host in a separate terminal:
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+Vite's existing `/api` proxy reaches the published API port. Add `GITHUB_TOKEN`
+to `.env` for repository collection, then select a configured Groq or Gemini
+provider in the app. For local summaries, run Ollama on the host, pull
+`qwen2.5:0.5b`, and make its listener reachable from Docker. Compose defaults to
+`http://host.docker.internal:11434`; override `COMPOSE_OLLAMA_BASE_URL` if needed.
+The API image includes both cloud provider dependencies. Restart it after
+changing credentials with `docker compose up -d --force-recreate api`.
+
+```sh
+docker compose ps
+docker compose logs -f api semarc neo4j
+docker compose down
+```
+
+`down` retains database volumes; `down -v` deletes them. Startup launches the
+services and does not automatically collect repositories or construct graphs.
+Existing historical imports still need their prepared exports, author records,
+enrichment, and clusters. To run a CLI tool with Compose networking and paths:
+
+```sh
+docker compose exec api python -m data_preprocessing.enrich_prs --repo ReactiveX-RxJava
+docker compose exec api python -c 'from graph_construction.build_graph import build_knowledge_graph; build_knowledge_graph("ReactiveX-RxJava")'
+docker compose exec api python -m graph_construction.graph_centrality
+docker compose exec api python -m coverage.coverage ReactiveX-RxJava
+```
+
+In Compose, `SEMARC_URL` routes clustering to the internal worker, which shares
+the API's dataset paths. No Docker socket is mounted in either container. Custom
+clustering output paths must stay inside `/app/dataset` so both containers can
+access them. Without `SEMARC_URL`, host CLI tools keep using `docker run`.
+
 ## Extract developers
 
 ```sh
@@ -65,7 +136,7 @@ PR exports can store the underlying issue ID instead of the PR ID returned by
 GraphQL. One REST issue lookup per PR verifies this identity pair. The exported
 `id` is preserved; `github_pr_id` and `github_issue_id` store the two API IDs.
 Issue references are joined using `github_pr_id`, then attached to the original
-exported record. Unrelated IDs still fail validation. Schema version 2 uses a new
+exported record. Unrelated IDs still fail validation. Schema version 3 uses a new
 cache generation automatically, so no manual cache deletion is needed.
 
 Each sidecar contains metadata (`cutoff`, `extension_target`, `source_sha256`,
@@ -223,6 +294,47 @@ an author ID or a matching Developer node are skipped. Review bodies are exclude
 The integer `n_comments` property counts the entries in that list. Rerunning the
 import updates both properties on the existing relationship.
 
+## Pull request reviews
+
+Enrichment fetches every page of `GET /repos/{owner}/{repo}/pulls/{number}/reviews`
+and stores a `reviews` array on each enriched PR. Both historical enrichment and
+new repository imports include submitted reviews dated on or before the selected
+cutoff. Pending drafts and reviews without a submission timestamp are excluded;
+dismissed reviews and reviews with empty bodies count. Review pages are cached
+so interrupted collections can resume. State, body, and repository association
+reflect the API observation and may have changed since the historical cutoff.
+Inline code review comments require a separate endpoint and are not collected.
+
+Graph construction creates `(Developer)-[:REVIEW]->(PR)` once per review ID,
+preserving multiple submissions from one reviewer. Properties are `review_id`,
+`state`, `body`, `submitted_at`, `commit_id`, `author_association`, and `html_url`.
+The `repository` property records import provenance for stale-review cleanup.
+Reviewer-only Developer nodes are created by GitHub ID without requiring an
+email or commit history. Reruns update matching reviews and remove stale review
+edges for the imported PR. Unresolvable submitted reviewer identities fail
+enrichment instead of silently understating contributions.
+
+Each review has default weight **3**. Project scoring counts a review once;
+component scoring counts it once for each component modified by its PR. The
+dashboard's **PR reviews** slider adjusts this weight independently. Reviews
+affect contribution-loss simulations, while file author coverage uses commits.
+
+Old enrichment, graph data, and saved scores must be regenerated to include
+reviews. Missing collection is reported as unavailable rather than zero reviews.
+For an existing repository, run these commands in order from the project root:
+
+```sh
+uv run python -m data_preprocessing.enrich_prs --repo ReactiveX-RxJava
+uv run python -c 'from graph_construction.build_graph import build_knowledge_graph; build_knowledge_graph("ReactiveX-RxJava")'
+uv run python -m graph_construction.graph_centrality
+uv run python -m coverage.coverage ReactiveX-RxJava
+```
+
+The new cache generation preserves earlier enrichment checkpoints. Existing
+source exports and clustering results can be reused. Refresh the dashboard after
+regenerating scores. Offline review tests run with
+`python -m unittest discover -s tests -p 'test_review*.py'`.
+
 ## Developer comments on issues
 
 Graph construction creates `(Developer)-[:COMMENT]->(Issue)` once per
@@ -364,10 +476,10 @@ The project result must include `project_contribution_scores` to support changin
 the contribution-loss threshold. Component analysis reads raw activities through the same graph paths and
 deduplication rules as `graph_construction.graph_centrality.weighted_degree`.
 Activity-weight sliders independently control commits, PRs opened, PRs closed,
-PR comments, and issue comments from 0 to 20 in steps of 0.5. Changing a weight
+PR reviews, PR comments, and issue comments from 0 to 20 in steps of 0.5. Changing a weight
 automatically recalculates weighted activity, normalizes shares within each
 project/component, reorders contributors, and recalculates bus factors after a
-250 ms debounce. **Reset weights** restores 5, 4, 4, 2, 1. All-zero weights
+250 ms debounce. **Reset weights** restores 5, 4, 4, 3, 2, 1. All-zero weights
 produce zero bus factors with an explanatory notice. Graph data is never modified.
 If Neo4j is unavailable, saved component JSON results are used only at the default
 weights and matching saved threshold. Missing results are reported in the UI.
@@ -375,7 +487,7 @@ weights and matching saved threshold. Missing results are reported in the UI.
 The threshold slider recomputes the smallest descending set of contributors
 whose cumulative original contribution fractions **strictly exceed** the chosen
 threshold, without renormalizing. Default weights are commits 5, PRs opened 4,
-PRs closed 4, PR comments 2, and issue comments 1. The active weights are included
+PRs closed 4, PR reviews 3, PR comments 2, and issue comments 1. The active weights are included
 in exported analysis JSON. Bots and separate author
 identities are preserved. Expand a component row to see its contributors or
 return to its node in the graph. Export analysis as JSON.
