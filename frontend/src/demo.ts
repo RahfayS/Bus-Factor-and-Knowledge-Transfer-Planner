@@ -23,6 +23,7 @@ names.forEach((_, c) => {
     edge(id, `c${c}`, "MODIFIES");
     edge(`d${Math.floor(random() * people.length)}`, id, "OPENS");
     edge(`d${Math.floor(random() * people.length)}`, id, "COMMENTS", {n_comments: i + 1});
+    edge(`d${(c + i + 1) % people.length}`, id, "REVIEW", {review_id: 1000 + c * 20 + i, state: i % 3 === 0 ? "CHANGES_REQUESTED" : "APPROVED", body: "Illustrative review", submitted_at: "2015-08-20T12:00:00Z", commit_id: "illustrative"});
     if (i % 2 === 0) {
       node(`i${c}-${i}`, "Issue", `Investigate ${names[c].toLowerCase()} #${50 + c * 10 + i}`, {n_comments: i + 2});
       edge(id, `i${c}-${i}`, "REFERENCES");
@@ -36,8 +37,8 @@ export function demoAnalysis(p: number, weights: ContributionWeights = defaultWe
     const entries = shares.map((share, i) => {
       // Illustrative activity mixes vary by contributor so each slider affects shares.
       const counts = [Math.round(share * 200), (i + offset) % 4 * 5,
-        (i * 3 + offset) % 5 * 4, (i * 7 + offset) % 8 * 9, (i * 5 + offset) % 7 * 12];
-      const values = [weights.commit_weight, weights.pr_weight_open, weights.pr_weight_close, weights.comment_weight, weights.issue_weight];
+        (i * 3 + offset) % 5 * 4, (i * 2 + offset + 1) % 6 * 3, (i * 7 + offset) % 8 * 9, (i * 5 + offset) % 7 * 12];
+      const values = [weights.commit_weight, weights.pr_weight_open, weights.pr_weight_close, weights.review_weight, weights.comment_weight, weights.issue_weight];
       return {developer_id: `d${(i + offset) % people.length}`, name: people[(i + offset) % people.length], score: counts.reduce((sum, count, index) => sum + count * values[index], 0)};
     });
     const total = entries.reduce((sum, e) => sum + e.score, 0);
