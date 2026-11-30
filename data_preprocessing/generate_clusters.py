@@ -18,6 +18,7 @@ import tempfile
 import time
 from typing import TYPE_CHECKING
 from urllib.request import ProxyHandler, Request, build_opener
+from urllib.error import HTTPError, URLError
 if TYPE_CHECKING:
     from langchain_core.language_models.chat_models import BaseChatModel
 
@@ -26,7 +27,8 @@ OLLAMA_MODEL = "qwen2.5:0.5b"
 GROQ_MODEL = "openai/gpt-oss-20b"
 GENAI_MODEL = "gemini-3.1-flash-lite"
 #GROQ_MODEL="llama-3.1-8b-instant"
-OLLAMA_BASE_URL = "http://127.0.0.1:11434"
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+SEMARC_URL = os.getenv("SEMARC_URL", "").rstrip("/")
 SEMARC_IMAGE = "final-project-semarc"
 SOURCE_CHUNK_SIZE = 6000
 CACHE_FORMAT_VERSION = 1
@@ -90,9 +92,9 @@ def primary_language(structure):
     return min(counts, key=lambda language: (-counts[language], language), default=None)
 
 
-def run_command(args, *, capture=False):
+def run_command(args, *, capture=False, timeout=None):
     pipes = subprocess.PIPE if capture else None
-    result = subprocess.run(args, stdout=pipes, stderr=pipes, check=False)
+    result = subprocess.run(args, stdout=pipes, stderr=pipes, check=False, timeout=timeout)
     if result.returncode:
         error = f": {result.stderr.decode(errors='replace').strip()}" if capture else ""
         raise RuntimeError(f"{' '.join(args[:2])} exited with status {result.returncode}{error}")
@@ -413,7 +415,45 @@ def run_container(work, *args):
     ])
 
 
+def check_semarc():
+    """Check the Compose worker when configured, otherwise the local Docker image."""
+    if not SEMARC_URL:
+        try:
+            run_command(["docker", "image", "inspect", SEMARC_IMAGE], capture=True, timeout=10)
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError("Docker did not respond. Start Docker and check the SemArc image.") from exc
+        return
+    try:
+        with build_opener(ProxyHandler({})).open(SEMARC_URL + "/health", timeout=5) as response:
+            if json.load(response).get("status") != "ok":
+                raise ValueError("Unexpected SemArc health response")
+    except (OSError, ValueError) as exc:
+        raise RuntimeError("SemArc worker is unavailable. Check docker compose logs semarc.") from exc
+
+
+def run_semarc_service(work, project, language):
+    request = Request(SEMARC_URL + "/cluster", method="POST",
+                      data=json.dumps({"work": str(work.resolve()), "project": project,
+                                       "language": language}).encode(),
+                      headers={"Content-Type": "application/json"})
+    try:
+        with build_opener(ProxyHandler({})).open(request, timeout=14460) as response:
+            if json.load(response).get("status") != "completed":
+                raise RuntimeError("SemArc worker did not finish clustering")
+    except HTTPError as exc:
+        detail = exc.read(16000).decode(errors="replace")
+        raise RuntimeError(f"SemArc worker failed: {detail}") from None
+    except (URLError, TimeoutError) as exc:
+        raise RuntimeError("Cannot reach the SemArc worker. Check docker compose logs semarc.") from exc
+
+
 def run_semarc(work, project, language):
+    if SEMARC_URL:
+        run_semarc_service(work, project, language)
+        result = work / "results" / project / "cluster_result.json"
+        if not result.is_file():
+            raise RuntimeError("SemArc result is missing. API and worker must share the same dataset path.")
+        return read_json(result)
     source = f"/run-data/source/{project}"
     (work / "deps").mkdir()
     include_args = ["--auto-include"] if language == "C/C++" else []
@@ -525,7 +565,7 @@ def main():
                 outcome.update(status="skipped", reason=f"Unsupported primary language: {language or 'unknown'}")
             else:
                 if not ready:
-                    run_command(["docker", "image", "inspect", SEMARC_IMAGE], capture=True)
+                    check_semarc()
                     summarizer.check_model()
                     ready = True
                 outcome = process_repo(project, metadata, language, output, summarizer)
