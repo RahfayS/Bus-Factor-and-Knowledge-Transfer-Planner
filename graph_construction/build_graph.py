@@ -1,12 +1,12 @@
 from config import AUTHOR_DIR,COMPONENTS_DIR,DATASET_DIR, OUTPUT_DIR
 from utils import connect_to_db
+from data_preprocessing.reviews import require_review_coverage
 import json
 import os
 import re
 
 
 # python -m graph_construction.build_graph
-# Relationships are created only in their original direction.
 
 def valid_developer_email(value):
     """Normalize an email with a local part and a dotted domain; reject malformed values."""
@@ -300,6 +300,34 @@ def create_references(driver,pr):
     return records
 
 
+def create_reviews(driver, pr, repo):
+    """Keep one edge per submission and retain reviewers without commit history."""
+    reviews = pr.get("reviews") or []
+    driver.execute_query("""
+        MATCH (:Developer)-[r:REVIEW]->(:PR {id: $pr_id})
+        WHERE NOT r.review_id IN $review_ids
+        DELETE r
+    """, pr_id=pr["id"], review_ids=[review["review_id"] for review in reviews])
+    if not reviews:
+        return []
+    records, _, _ = driver.execute_query("""
+        MATCH (pr:PR {id: $pr_id})
+        UNWIND $reviews AS review
+        MERGE (developer:Developer {id: review.user.id})
+        SET developer.username = coalesce(review.user.username, developer.username)
+        MERGE (developer)-[relationship:REVIEW {review_id: review.review_id}]->(pr)
+        SET relationship.state = review.state,
+            relationship.body = review.body,
+            relationship.submitted_at = review.submitted_at,
+            relationship.commit_id = review.commit_id,
+            relationship.author_association = review.author_association,
+            relationship.html_url = review.html_url,
+            relationship.repository = $repo
+        RETURN relationship
+    """, pr_id=pr["id"], reviews=reviews, repo=repo)
+    return records
+
+
 def rxjava_path_key(path):
     """Map historical RxJava main-source layouts to a common package path.
 
@@ -520,8 +548,6 @@ def create_commit(driver,repo,repo_data,structure,authors):
 
 def build_knowledge_graph(repo:str,min_contributions:int=10):
 
-    driver = connect_to_db()
-
     # load the authors from the repo
     authors_path = os.path.join(AUTHOR_DIR,f"{repo}_authors.json")
     with open(authors_path,"r",encoding="utf=8") as f:
@@ -542,6 +568,7 @@ def build_knowledge_graph(repo:str,min_contributions:int=10):
     enrichment_path = os.path.join(DATASET_DIR,"enrichment",f"{repo}.json")
     with open(enrichment_path,"r",encoding="utf-8") as f:
         enrichment = json.load(f)
+    require_review_coverage(enrichment)
 
     structure_path = os.path.join(DATASET_DIR,"historical_structures","structures",f"{repo}.json")
     with open(structure_path,"r",encoding="utf-8") as f:
@@ -551,44 +578,72 @@ def build_knowledge_graph(repo:str,min_contributions:int=10):
     prs = repo_data.get("prs")
     issues = repo_data.get("issues")
 
-    # --- Create Nodes ---
-    # Create authors nodes
-    for author in authors:
-        create_developer(driver,author,min_contributions=10)
+    driver = connect_to_db()
+    try:
+        # --- Create Nodes ---
+        # Create authors nodes
+        for author in authors:
+            create_developer(driver,author,min_contributions=10)
 
-    # Create Component Nodes
-    for component in components["structure"]:
-       create_component(driver,component)
+        # Create Component Nodes
+        for component in components["structure"]:
+            create_component(driver,component)
+            # Do not advertise a partially rebuilt graph as review-aware.
+            driver.execute_query("""
+                MATCH (c:Component {name: $name, total_files: $total_files})
+                SET c.reviews_collected = false, c.reviews_scored = false,
+                    c.review_repositories = [r IN coalesce(c.review_repositories, []) WHERE r <> $repo],
+                    c.review_scored_repositories = [r IN coalesce(c.review_scored_repositories, []) WHERE r <> $repo]
+            """, name=component["label"], total_files=len(component["nested"]), repo=repo)
 
-    for file in gather_files(repo,repo_data,structure):
-        create_file(driver,file)
+        for file in gather_files(repo,repo_data,structure):
+            create_file(driver,file)
 
-    # Create PRs
-    for pr in prs:
-        create_pr(driver,pr)
+        # Create PRs
+        for pr in prs:
+            create_pr(driver,pr)
 
-    for issue in issues:
-        create_issue(driver,issue)
+        for issue in issues:
+            create_issue(driver,issue)
 
-    # --- Create Edges ---
-    create_commit(driver,repo,repo_data,structure,authors)
+        # Resolve review-only developers before matching other activity relationships.
+        # Remove reviews omitted by a refreshed source or an earlier cutoff.
+        driver.execute_query("""
+            MATCH (:Developer)-[r:REVIEW]->(:PR)
+            WHERE r.repository = $repo AND NOT r.review_id IN $review_ids
+            DELETE r
+        """, repo=repo, review_ids=[review["review_id"]
+                                  for pr in enrichment["prs"] for review in pr["reviews"]])
+        for pr in enrichment.get("prs") or []:
+            create_reviews(driver, pr, repo)
 
-    for component in components["structure"]:
-        create_has(driver,repo,component)
+        # --- Create Edges ---
+        create_commit(driver,repo,repo_data,structure,authors)
+
+        for component in components["structure"]:
+            create_has(driver,repo,component)
     
-    for pr in prs:
-        create_opens(driver,pr)
-        create_comments(driver,pr)
-        create_modifies(driver,pr,components["structure"],authors)
+        for pr in prs:
+            create_opens(driver,pr)
+            create_comments(driver,pr)
+            create_modifies(driver,pr,components["structure"],authors)
 
-    for issue in issues or []:
-        create_issue_comments(driver,issue)
+        for issue in issues or []:
+            create_issue_comments(driver,issue)
 
-    for pr in enrichment.get("prs") or []:
-        create_references(driver,pr)
-        create_closed(driver,pr)
+        for pr in enrichment.get("prs") or []:
+            create_references(driver,pr)
+            create_closed(driver,pr)
 
-    driver.close()
+        for component in components["structure"]:
+            driver.execute_query("""
+                MATCH (c:Component {name: $name, total_files: $total_files})
+                SET c.reviews_collected = true,
+                    c.review_repositories = coalesce(c.review_repositories, []) + $repo
+            """, name=component["label"], total_files=len(component["nested"]), repo=repo)
+
+    finally:
+        driver.close()
 
 if __name__ == "__main__":
     build_knowledge_graph("ReactiveX-RxJava")
