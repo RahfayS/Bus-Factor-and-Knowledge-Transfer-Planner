@@ -9,13 +9,11 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
-import subprocess
 import threading
 import uuid
 
 from api.github import ROOT, atomic_json, inspect_repository, public_inspection
-from data_preprocessing.generate_clusters import DEPENDS_LANGUAGES, primary_language, SEMARC_IMAGE
+from data_preprocessing.generate_clusters import DEPENDS_LANGUAGES, primary_language, check_semarc, OLLAMA_BASE_URL
 
 JOBS = ROOT / "results" / ".pipeline" / "jobs"
 EXECUTOR = ThreadPoolExecutor(max_workers=1, thread_name_prefix="repo-pipeline")
@@ -71,15 +69,10 @@ def prerequisites(inspection, provider):
         blockers.append("Set GITHUB_TOKEN or GH_TOKEN on the server to collect repository history. Search and language validation do not require a token.")
     cluster = ROOT / "dataset" / "semarc_clusters" / str(dataset) / str(sha) / "cluster_result.json"
     if not cluster.exists():
-        if not shutil.which("docker"):
-            blockers.append("Install Docker and build the final-project-semarc image to cluster repository source.")
-        else:
-            try:
-                result = subprocess.run(["docker", "image", "inspect", SEMARC_IMAGE], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
-                if result.returncode:
-                    blockers.append("Start Docker and build the final-project-semarc image (see README).")
-            except (OSError, subprocess.TimeoutExpired):
-                blockers.append("Docker is unavailable. Start Docker and verify the final-project-semarc image.")
+        try:
+            check_semarc()
+        except (OSError, RuntimeError) as exc:
+            blockers.append(f"Clustering is unavailable: {exc}")
         if provider == "groq":
             if not os.getenv("GROQ_API_KEY"):
                 blockers.append("Set GROQ_API_KEY for the selected Groq provider.")
@@ -93,7 +86,7 @@ def prerequisites(inspection, provider):
         else:
             from urllib.request import ProxyHandler, build_opener
             try:
-                with build_opener(ProxyHandler({})).open("http://127.0.0.1:11434/api/tags", timeout=3) as response:
+                with build_opener(ProxyHandler({})).open(OLLAMA_BASE_URL.rstrip("/") + "/api/tags", timeout=3) as response:
                     models = json.load(response).get("models", [])
                 if not any(m["name"] == "qwen2.5:0.5b" for m in models):
                     blockers.append("Pull the local model with ollama pull qwen2.5:0.5b.")
