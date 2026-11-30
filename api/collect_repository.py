@@ -2,6 +2,7 @@
 Responses are checkpointed; incomplete exports are never presented as complete.
 """
 from api.github import ROOT, atomic_json, github_get
+from data_preprocessing.reviews import normalize_reviews
 
 
 def pages(path, cache, **params):
@@ -102,7 +103,9 @@ def collect_repository(inspection, progress):
             closer = pr.get("merged_by") if pr.get("merged") else closed.get("closed_by")
             enriched[number] = {"id": pr["id"], "number": number, "github_pr_id": pr["id"], "github_issue_id": item["id"],
                                 "state": "MERGED" if pr.get("merged") else pr["state"].upper(), "closed_at": pr.get("closed_at"),
-                                "closed_by": profile(closer), "referenced_issues": []}
+                                "closed_by": profile(closer), "referenced_issues": [],
+                                "reviews": normalize_reviews(list(pages(base + f"/pulls/{number}/reviews", cache)),
+                                                             inspection["_metadata"]["cutoff"])}
         else:
             issues.append(record)
             # The target issue's timeline identifies the originating PR.
@@ -118,6 +121,7 @@ def collect_repository(inspection, progress):
     output = {"commits": history, "prs": prs, "issues": issues}
     atomic_json(ROOT / "dataset" / "output" / f"{dataset}.json", output)
     atomic_json(ROOT / "dataset" / "enrichment" / f"{dataset}.json", {
-        "metadata": {"cutoff": inspection["_metadata"]["cutoff"], "github_repository": full_name,
-                     "mode": "current-collection", "coverage_notes": ["Discussion and closure state is observed during collection, not reconstructed historically.", "References include surviving PR cross-reference timeline events to exported issues; not a complete audit of every reference type."]},
+        "metadata": {"schema_version": 3, "reviews_collected": True,
+                     "cutoff": inspection["_metadata"]["cutoff"], "github_repository": full_name,
+                     "mode": "current-collection", "coverage_notes": ["Discussion and closure state is observed during collection, not reconstructed historically.", "References include surviving PR cross-reference timeline events to exported issues; not a complete audit of every reference type.", "Reviews include submitted reviews at or before cutoff. Review state and body are observed values; later dismissals and edits are not reconstructed."]},
         "prs": list(enriched.values())})
