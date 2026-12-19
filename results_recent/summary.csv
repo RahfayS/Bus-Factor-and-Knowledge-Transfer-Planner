@@ -1,0 +1,118 @@
+repo,answer_key,method,files,top1_hit_pct,precision_pct,recall_pct,f1_pct,coverage_pct
+astropy/astropy,future_authors,Baseline (DOA),606,26.4,24.8,17.5,19.3,75.9
+astropy/astropy,future_authors,Commits only,606,25.9,26.6,19.5,21.0,75.9
+astropy/astropy,future_authors,Multi-signal,606,32.8,32.1,30.5,28.7,100.0
+astropy/astropy,future_authors (shared files),Baseline (DOA),460,34.8,32.6,23.1,25.4,100.0
+astropy/astropy,future_authors (shared files),Commits only,460,34.1,35.0,25.7,27.6,100.0
+astropy/astropy,future_authors (shared files),Multi-signal,460,32.0,30.3,28.0,26.4,100.0
+astropy/astropy,future_authors (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[-7.2, 1.5]",,,"[-2.3, 4.1]",
+astropy/astropy,future_authors,Multi-signal minus Baseline (DOA): 95% CI,,"[2.3, 10.4]",,,"[6.2, 12.4]",
+astropy/astropy,future_authors,Multi-signal minus Commits only: 95% CI,,"[3.0, 10.9]",,,"[4.5, 10.7]",
+astropy/astropy,future_reviewers,Baseline (DOA),752,23.9,21.3,7.9,10.1,74.6
+astropy/astropy,future_reviewers,Commits only,752,23.4,24.6,10.0,12.2,74.6
+astropy/astropy,future_reviewers,Multi-signal,752,41.6,41.8,20.9,24.4,100.0
+astropy/astropy,future_reviewers (shared files),Baseline (DOA),561,32.1,28.6,10.6,13.5,100.0
+astropy/astropy,future_reviewers (shared files),Commits only,561,31.4,32.9,13.4,16.4,100.0
+astropy/astropy,future_reviewers (shared files),Multi-signal,561,46.7,47.2,22.9,27.3,100.0
+astropy/astropy,future_reviewers (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[10.5, 18.9]",,,"[11.3, 16.3]",
+astropy/astropy,future_reviewers,Multi-signal minus Baseline (DOA): 95% CI,,"[14.5, 21.3]",,,"[12.3, 16.3]",
+astropy/astropy,future_reviewers,Multi-signal minus Commits only: 95% CI,,"[14.9, 21.8]",,,"[10.3, 14.2]",
+astropy/astropy,future_either,Baseline (DOA),759,34.3,30.9,9.2,13.0,74.7
+astropy/astropy,future_either,Commits only,759,33.3,34.6,11.0,15.0,74.7
+astropy/astropy,future_either,Multi-signal,759,56.1,55.4,21.4,27.4,100.0
+astropy/astropy,future_either (shared files),Baseline (DOA),567,45.9,41.4,12.3,17.4,100.0
+astropy/astropy,future_either (shared files),Commits only,567,44.6,46.4,14.7,20.1,100.0
+astropy/astropy,future_either (shared files),Multi-signal,567,58.7,57.5,21.9,28.3,100.0
+astropy/astropy,future_either (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[8.6, 17.1]",,,"[8.8, 13.1]",
+astropy/astropy,future_either,Multi-signal minus Baseline (DOA): 95% CI,,"[18.4, 25.4]",,,"[12.5, 16.2]",
+astropy/astropy,future_either,Multi-signal minus Commits only: 95% CI,,"[19.2, 26.4]",,,"[10.5, 14.1]",
+astropy/astropy,codeowners,Baseline (DOA),438,13.9,14.0,11.5,12.2,71.2
+astropy/astropy,codeowners,Commits only,438,13.5,14.2,12.6,12.7,71.2
+astropy/astropy,codeowners,Multi-signal,438,21.0,22.9,27.1,23.0,100.0
+astropy/astropy,codeowners (shared files),Baseline (DOA),312,19.6,19.7,16.1,17.1,100.0
+astropy/astropy,codeowners (shared files),Commits only,312,18.9,19.9,17.7,17.8,100.0
+astropy/astropy,codeowners (shared files),Multi-signal,312,25.0,27.2,33.3,27.6,100.0
+astropy/astropy,codeowners (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[0.3, 10.3]",,,"[6.4, 14.7]",
+astropy/astropy,codeowners,Multi-signal minus Baseline (DOA): 95% CI,,"[3.2, 11.4]",,,"[7.6, 14.0]",
+astropy/astropy,codeowners,Multi-signal minus Commits only: 95% CI,,"[3.4, 11.9]",,,"[7.2, 13.5]",
+pallets/click,future_authors,Baseline (DOA),84,33.3,32.1,22.2,25.2,73.8
+pallets/click,future_authors,Commits only,84,40.5,40.7,25.2,29.7,73.8
+pallets/click,future_authors,Multi-signal,84,56.0,57.9,49.1,48.7,100.0
+pallets/click,future_authors (shared files),Baseline (DOA),62,45.2,43.5,30.1,34.2,100.0
+pallets/click,future_authors (shared files),Commits only,62,54.8,55.1,34.2,40.2,100.0
+pallets/click,future_authors (shared files),Multi-signal,62,71.0,70.7,57.6,58.1,100.0
+pallets/click,future_authors (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[14.5, 38.7]",,,"[15.0, 33.8]",
+pallets/click,future_authors,Multi-signal minus Baseline (DOA): 95% CI,,"[14.3, 32.1]",,,"[15.9, 31.6]",
+pallets/click,future_authors,Multi-signal minus Commits only: 95% CI,,"[6.0, 23.8]",,,"[11.4, 26.5]",
+pallets/click,future_reviewers,Baseline (DOA),82,31.7,28.7,10.0,14.2,73.2
+pallets/click,future_reviewers,Commits only,82,35.4,34.8,11.5,16.6,73.2
+pallets/click,future_reviewers,Multi-signal,82,53.7,52.9,30.9,34.7,100.0
+pallets/click,future_reviewers (shared files),Baseline (DOA),60,43.3,39.2,13.7,19.4,100.0
+pallets/click,future_reviewers (shared files),Commits only,60,48.3,47.5,15.7,22.6,100.0
+pallets/click,future_reviewers (shared files),Multi-signal,60,70.0,68.1,37.2,43.2,100.0
+pallets/click,future_reviewers (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[16.7, 38.3]",,,"[15.8, 32.2]",
+pallets/click,future_reviewers,Multi-signal minus Baseline (DOA): 95% CI,,"[13.4, 31.7]",,,"[13.5, 27.8]",
+pallets/click,future_reviewers,Multi-signal minus Commits only: 95% CI,,"[9.8, 26.8]",,,"[11.8, 24.5]",
+pallets/click,future_either,Baseline (DOA),86,44.2,40.7,13.0,18.9,74.4
+pallets/click,future_either,Commits only,86,50.0,49.0,15.6,22.6,74.4
+pallets/click,future_either,Multi-signal,86,75.6,75.7,36.9,45.3,100.0
+pallets/click,future_either (shared files),Baseline (DOA),64,59.4,54.7,17.5,25.4,100.0
+pallets/click,future_either (shared files),Commits only,64,67.2,65.9,21.0,30.4,100.0
+pallets/click,future_either (shared files),Multi-signal,64,95.3,91.7,42.4,53.0,100.0
+pallets/click,future_either (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[25.0, 46.9]",,,"[19.8, 35.1]",
+pallets/click,future_either,Multi-signal minus Baseline (DOA): 95% CI,,"[22.1, 41.9]",,,"[19.7, 33.5]",
+pallets/click,future_either,Multi-signal minus Commits only: 95% CI,,"[16.3, 34.9]",,,"[16.6, 28.7]",
+tox-dev/tox,future_authors,Baseline (DOA),213,93.4,93.7,44.3,53.0,98.1
+tox-dev/tox,future_authors,Commits only,213,93.0,91.3,44.0,52.2,98.1
+tox-dev/tox,future_authors,Multi-signal,213,98.1,97.4,47.2,55.9,100.0
+tox-dev/tox,future_authors (shared files),Baseline (DOA),209,95.2,95.5,45.1,54.0,100.0
+tox-dev/tox,future_authors (shared files),Commits only,209,94.7,93.1,44.9,53.2,100.0
+tox-dev/tox,future_authors (shared files),Multi-signal,209,98.6,97.8,47.3,56.0,100.0
+tox-dev/tox,future_authors (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[1.0, 6.2]",,,"[0.7, 3.6]",
+tox-dev/tox,future_authors,Multi-signal minus Baseline (DOA): 95% CI,,"[1.9, 7.5]",,,"[1.3, 4.7]",
+tox-dev/tox,future_authors,Multi-signal minus Commits only: 95% CI,,"[2.3, 8.5]",,,"[1.7, 5.6]",
+tox-dev/tox,future_reviewers,Baseline (DOA),182,94.5,94.8,81.1,85.2,98.4
+tox-dev/tox,future_reviewers,Commits only,182,94.0,92.0,80.1,83.5,98.4
+tox-dev/tox,future_reviewers,Multi-signal,182,98.9,97.8,84.1,88.2,100.0
+tox-dev/tox,future_reviewers (shared files),Baseline (DOA),179,96.1,96.4,82.4,86.6,100.0
+tox-dev/tox,future_reviewers (shared files),Commits only,179,95.5,93.6,81.4,84.9,100.0
+tox-dev/tox,future_reviewers (shared files),Multi-signal,179,99.4,98.3,84.4,88.6,100.0
+tox-dev/tox,future_reviewers (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[1.1, 6.1]",,,"[0.5, 3.9]",
+tox-dev/tox,future_reviewers,Multi-signal minus Baseline (DOA): 95% CI,,"[1.6, 7.7]",,,"[0.7, 5.6]",
+tox-dev/tox,future_reviewers,Multi-signal minus Commits only: 95% CI,,"[2.2, 8.2]",,,"[2.2, 7.7]",
+tox-dev/tox,future_either,Baseline (DOA),213,93.4,93.7,43.2,51.6,98.1
+tox-dev/tox,future_either,Commits only,213,93.0,91.3,43.0,51.0,98.1
+tox-dev/tox,future_either,Multi-signal,213,98.1,97.4,46.0,54.5,100.0
+tox-dev/tox,future_either (shared files),Baseline (DOA),209,95.2,95.5,44.0,52.6,100.0
+tox-dev/tox,future_either (shared files),Commits only,209,94.7,93.1,43.8,51.9,100.0
+tox-dev/tox,future_either (shared files),Multi-signal,209,98.6,97.8,46.1,54.6,100.0
+tox-dev/tox,future_either (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[1.0, 6.2]",,,"[0.7, 3.5]",
+tox-dev/tox,future_either,Multi-signal minus Baseline (DOA): 95% CI,,"[1.9, 7.5]",,,"[1.2, 4.7]",
+tox-dev/tox,future_either,Multi-signal minus Commits only: 95% CI,,"[2.3, 8.5]",,,"[1.6, 5.4]",
+urllib3/urllib3,future_authors,Baseline (DOA),72,45.8,36.8,22.9,25.8,86.1
+urllib3/urllib3,future_authors,Commits only,72,48.6,45.6,32.6,34.2,86.1
+urllib3/urllib3,future_authors,Multi-signal,72,69.4,66.8,48.1,49.1,100.0
+urllib3/urllib3,future_authors (shared files),Baseline (DOA),62,53.2,42.7,26.6,30.0,100.0
+urllib3/urllib3,future_authors (shared files),Commits only,62,56.5,52.9,37.9,39.8,100.0
+urllib3/urllib3,future_authors (shared files),Multi-signal,62,74.2,71.1,49.4,50.9,100.0
+urllib3/urllib3,future_authors (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[9.7, 32.3]",,,"[12.5, 30.3]",
+urllib3/urllib3,future_authors,Multi-signal minus Baseline (DOA): 95% CI,,"[12.5, 34.7]",,,"[14.4, 32.6]",
+urllib3/urllib3,future_authors,Multi-signal minus Commits only: 95% CI,,"[9.7, 31.9]",,,"[7.2, 23.5]",
+urllib3/urllib3,future_reviewers,Baseline (DOA),94,42.6,31.4,15.5,18.9,74.5
+urllib3/urllib3,future_reviewers,Commits only,94,43.6,40.2,23.4,26.0,74.5
+urllib3/urllib3,future_reviewers,Multi-signal,94,63.8,61.6,32.6,37.8,100.0
+urllib3/urllib3,future_reviewers (shared files),Baseline (DOA),70,57.1,42.1,20.9,25.3,100.0
+urllib3/urllib3,future_reviewers (shared files),Commits only,70,58.6,54.0,31.4,34.9,100.0
+urllib3/urllib3,future_reviewers (shared files),Multi-signal,70,80.0,77.0,39.2,45.9,100.0
+urllib3/urllib3,future_reviewers (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[12.9, 32.9]",,,"[13.9, 27.5]",
+urllib3/urllib3,future_reviewers,Multi-signal minus Baseline (DOA): 95% CI,,"[13.8, 29.8]",,,"[12.9, 25.4]",
+urllib3/urllib3,future_reviewers,Multi-signal minus Commits only: 95% CI,,"[12.8, 28.7]",,,"[7.1, 16.8]",
+urllib3/urllib3,future_either,Baseline (DOA),96,51.0,38.5,16.5,20.7,75.0
+urllib3/urllib3,future_either,Commits only,96,52.1,48.3,23.6,27.8,75.0
+urllib3/urllib3,future_either,Multi-signal,96,76.0,73.4,34.3,41.2,100.0
+urllib3/urllib3,future_either (shared files),Baseline (DOA),72,68.1,51.4,22.0,27.6,100.0
+urllib3/urllib3,future_either (shared files),Commits only,72,69.4,64.4,31.5,37.1,100.0
+urllib3/urllib3,future_either (shared files),Multi-signal,72,91.7,88.2,39.6,47.8,100.0
+urllib3/urllib3,future_either (shared files),Multi-signal minus Baseline (DOA): 95% CI,,"[12.5, 33.3]",,,"[12.9, 27.2]",
+urllib3/urllib3,future_either,Multi-signal minus Baseline (DOA): 95% CI,,"[15.6, 34.4]",,,"[14.5, 26.3]",
+urllib3/urllib3,future_either,Multi-signal minus Commits only: 95% CI,,"[14.6, 33.3]",,,"[8.0, 18.9]",

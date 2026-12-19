@@ -1,0 +1,13 @@
+repo,method,truck_factor,key_people,key_people_active_in_test
+astropy/astropy,Baseline (DOA),4,"[""astrofrog"", ""pllim"", ""neutrinoceros"", ""eerovaher""]",4
+astropy/astropy,Commits only,4,"[""astrofrog"", ""pllim"", ""neutrinoceros"", ""eerovaher""]",4
+astropy/astropy,Multi-signal,3,"[""pllim"", ""neutrinoceros"", ""astrofrog""]",3
+pallets/click,Baseline (DOA),2,"[""denuoweb"", ""kdeldycke""]",1
+pallets/click,Commits only,2,"[""kdeldycke"", ""denuoweb""]",1
+pallets/click,Multi-signal,2,"[""rowlando13"", ""kdeldycke""]",2
+tox-dev/tox,Baseline (DOA),1,"[""gaborbernat""]",1
+tox-dev/tox,Commits only,1,"[""gaborbernat""]",1
+tox-dev/tox,Multi-signal,1,"[""gaborbernat""]",1
+urllib3/urllib3,Baseline (DOA),1,"[""illia-v""]",1
+urllib3/urllib3,Commits only,2,"[""illia-v"", ""pquentin""]",2
+urllib3/urllib3,Multi-signal,1,"[""illia-v""]",1
