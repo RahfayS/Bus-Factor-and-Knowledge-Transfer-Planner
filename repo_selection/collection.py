@@ -205,10 +205,11 @@ def recover_pr_commits(api, repository, number, initial, checkout):
     return [recovered[oid] for oid in ordered], provenance
 
 
-def collect(record, selection, output):
+def collect(record, selection, output, *, dataset=None):
     repository, snapshot = record["repository"], record["snapshot_sha"]
     cutoff = timestamp(record["cutoff_at"])
-    dataset = "eval-20261201-" + repository.replace("/", "-")
+    fresh = dataset is not None
+    dataset = dataset or "eval-20261201-" + repository.replace("/", "-")
     destination = ROOT / "dataset/output" / f"{dataset}.json"
     sidecar = ROOT / "dataset/enrichment" / f"{dataset}.json"
     if destination.exists() and sidecar.exists():
@@ -220,7 +221,8 @@ def collect(record, selection, output):
             return {"repository": repository, "dataset": dataset, "status": "complete", "reused": True,
                     "snapshot": snapshot, "export": str(destination), "enrichment": str(sidecar)}
     cache_key = hashlib.sha256(cutoff.isoformat().encode()).hexdigest()[:16]
-    api = CohortAPI(ROOT / "dataset/cohort_cache" / cache_key, selection.parent / "cache" / cache_key)
+    collection_cache = output / "collection_cache" if fresh else ROOT / "dataset/cohort_cache"
+    api = CohortAPI(collection_cache / cache_key, selection.parent / "cache" / cache_key)
     base = "/repos/" + repository
     checkout = ROOT / "dataset/cohort_checkouts" / dataset
     checkout.parent.mkdir(parents=True, exist_ok=True)
@@ -369,7 +371,7 @@ def collect(record, selection, output):
     write_json(destination, raw)
     meta = {"dataset_name": dataset, "github_repository": repository, "github_url": f"https://github.com/{repository}.git",
             "selected_commit": snapshot, "cutoff": cutoff.isoformat(), "cutoff_is_approximate": False,
-            "reference_branch": record["reference_branch"], "selection_report": str(selection), "evaluation_cohort": True}
+            "reference_branch": record["reference_branch"], "selection_report": str(selection), "evaluation_cohort": not fresh}
     write_json(ROOT / "dataset/historical_structures/metadata" / f"{dataset}.json", meta)
     write_json(ROOT / "dataset/historical_structures/structures" / f"{dataset}.json", structure)
     result = {"schema_version": 3, "status": "complete", "reviews_collected": True, "dataset_name": dataset,
