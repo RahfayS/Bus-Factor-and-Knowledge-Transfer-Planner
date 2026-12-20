@@ -32,7 +32,7 @@ from evaluation.reference_sources import API, ROOT, digest, read, save, sha
 ARTIFACT_FOLDERS = {
     "tables": {
         "eligibility.csv", "matched_size.csv", "per_repository.csv",
-        "reference_manifest.csv", "review_ablation.csv", "repoAtlas_v_truckFactor.csv",
+        "reference_manifest.csv", "review_ablation.csv",
         "repoAtlas_v_truckFactor_summary.csv", "summary.json",
     },
     "replay": {
@@ -45,6 +45,8 @@ ARTIFACT_FOLDERS = {
 
 def artifact_path(root, name):
     name = Path(name)
+    if name == Path("tables/repoAtlas_v_truckFactor.csv"):
+        return root / name.name
     if len(name.parts) == 1:
         for folder, names in ARTIFACT_FOLDERS.items():
             if name.name in names:
@@ -724,7 +726,7 @@ def report():
     paired_csv = artifact_path(OUTPUT, 'repoAtlas_v_truckFactor.csv')
     paired_summary = artifact_path(OUTPUT, 'repoAtlas_v_truckFactor_summary.csv')
     if paired_csv.is_file() and paired_summary.is_file():
-        text += ['[Paired repository data](tables/repoAtlas_v_truckFactor.csv) · [Paired summary](tables/repoAtlas_v_truckFactor_summary.csv)', '']
+        text += ['[Paired repository data](repoAtlas_v_truckFactor.csv) · [Paired summary](tables/repoAtlas_v_truckFactor_summary.csv)', '']
     text += ['## Paired differences and uncertainty', '']
     for m,d in headline['differences'].items():
         text.append(f"RepoAtlas Coverage versus {LABELS[m]}: mean F1 difference **{fmt(d['f1_delta'])}**, paired repository bootstrap 95% interval **{d['bootstrap_95ci']}**; wins/ties/losses **{d['wins']}/{d['ties']}/{d['losses']}**. Identity uncertainty bounds across {headline['bounded_n']} repositories: {d['identity_uncertainty_delta_bounds']}. These bounds are not confidence intervals.")
@@ -862,7 +864,7 @@ def render(data, output_stem):
 
 def figure_main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--csv", type=Path, default=OUTPUT / "tables/repoAtlas_v_truckFactor.csv")
+    parser.add_argument("--csv", type=Path, default=artifact_path(OUTPUT, "repoAtlas_v_truckFactor.csv"))
     parser.add_argument("--output-stem", type=Path, default=OUTPUT / "figures/repoAtlas_v_truckFactor")
     args = parser.parse_args(argv)
     render(chart_data(args.csv), args.output_stem)
@@ -875,7 +877,7 @@ def main(argv=None):
     for action in ("run", "report", "audit", "reviews"):
         commands.add_parser(action)
     figure = commands.add_parser("figure")
-    figure.add_argument("--csv", type=Path, default=OUTPUT / "tables/repoAtlas_v_truckFactor.csv")
+    figure.add_argument("--csv", type=Path, default=artifact_path(OUTPUT, "repoAtlas_v_truckFactor.csv"))
     figure.add_argument("--output-stem", type=Path, default=OUTPUT / "figures/repoAtlas_v_truckFactor")
     args = parser.parse_args(argv)
     if args.action == "prepare":
