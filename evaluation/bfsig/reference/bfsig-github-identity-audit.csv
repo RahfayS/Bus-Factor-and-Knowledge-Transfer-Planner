@@ -1,0 +1,71 @@
+repository,survey_label,status,matched_name,github_login,github_account_id,profile_url,evidence_url,notes
+apache/flink,-,non_person,,,,,,Response supplies no complete individual identity.
+apache/flink,Apache Flink PMCs … and etc.,incomplete_group,,,,,,Response supplies no complete individual identity.
+apache/flink,Chesnay Schepler,verified,Chesnay Schepler,zentol,5725237,https://github.com/zentol,https://github.com/apache/flink/commit/7fb32dce7807e77c68a003986a38bacb8b89bfc1,
+apache/flink,Chong Wu,candidate,Jark Wu,wuchong,5378924,https://github.com/wuchong,https://github.com/apache/flink/commit/9924c3afe09eb71a9b079d045f3cba116f4006d5,Jark Wu is verified as wuchong. The workbook spelling Chong Wu could not be independently tied to him.
+apache/flink,David Moravek,verified,David Moravek,dmvk,299781,https://github.com/dmvk,https://github.com/dmvk,
+apache/flink,Jark Wu,verified,Jark Wu,wuchong,5378924,https://github.com/wuchong,https://github.com/apache/flink/commit/9924c3afe09eb71a9b079d045f3cba116f4006d5,
+apache/flink,Jingsong Lee,verified,Jingsong Lee,JingsongLi,9601882,https://github.com/JingsongLi,https://github.com/apache/flink/commit/fb256d48e52c490b6a899c17c1225d30f7a6c92f,
+apache/flink,Matthias Pohl,verified,Matthias Pohl,XComp,1101012,https://github.com/XComp,https://github.com/apache/flink/commit/b856047f554856c1d910f34db01343076aa2f7d4,
+apache/flink,Nico Kruber,verified,Nico Kruber,NicoK,213026,https://github.com/NicoK,https://github.com/NicoK,
+apache/flink,"None, since this folder contains only documents.",non_person,,,,,,Response supplies no complete individual identity.
+apache/flink,Piotr Nowojski,verified,Piotr Nowojski,pnowojski,8957547,https://github.com/pnowojski,https://github.com/apache/flink/commit/f84f33ca7eee4e2095d7e7c3f8e66bae673dbc95,
+apache/flink,Robert Metzger,verified,Robert Metzger,rmetzger,89049,https://github.com/rmetzger,https://github.com/apache/flink/commit/f652bb5a6ff3855ccf0038a5c0469896f41df908,
+apache/flink,Rui Fan,verified,Rui Fan,1996fanrui,38427477,https://github.com/1996fanrui,https://github.com/apache/flink/commit/6af92a3eda4d243f765f6ea0c8c548ca70ca423a,
+apache/flink,Stephan Ewen,verified,Stephan Ewen,StephanEwen,1727146,https://github.com/StephanEwen,https://github.com/StephanEwen,
+apache/flink,Till Rohrmann,verified,Till Rohrmann,tillrohrmann,5756858,https://github.com/tillrohrmann,https://github.com/tillrohrmann,
+apache/flink,Xinotng Song,verified,Xintong Song,xintongsong,6509172,https://github.com/xintongsong,https://github.com/apache/flink/commit/c8b93b354d6d72ef3cacc9b0b9adcdb1df26e625,Transposed letters normalized to Xintong Song.
+apache/flink,Xintong Song,verified,Xintong Song,xintongsong,6509172,https://github.com/xintongsong,https://github.com/apache/flink/commit/c8b93b354d6d72ef3cacc9b0b9adcdb1df26e625,
+apache/flink,Yingjie Cao,verified,Yingjie Cao,wsry,5469568,https://github.com/wsry,https://github.com/apache/flink/commit/b3be6bbd9c99fa988129497e13d7ae97de17c264,
+apache/flink,Yun Gao,verified,Yun Gao,gaoyunhaii,1683890,https://github.com/gaoyunhaii,https://github.com/apache/flink/commit/cf884899c72410e8365c2e5637374b82d846eb4e,
+apache/flink,Yuxin Tan,verified,Yuxin Tan,TanYuxin-tyx,20889547,https://github.com/TanYuxin-tyx,https://github.com/apache/flink/commit/481f30539c79e212f8974a07ff261c389bfbdbe2,
+apache/flink,Zhu Zhu,verified,Zhu Zhu,zhuzhurk,5869249,https://github.com/zhuzhurk,https://github.com/apache/flink/commit/07e75de29969503b7feb639771d86ada6f5fbdf0,
+elastic/elasticsearch,Common testing utilities owned by the whole team. So many folks touch this it shouldn't be a problem.,non_person,,,,,,Response supplies no complete individual identity.
+elastic/elasticsearch,Don't know,non_person,,,,,,Response supplies no complete individual identity.
+elastic/elasticsearch,"Losing no single person would be devestating here. Would slow down, but it'd take the loss of maybe 5 folks to really hurt.",non_person,,,,,,Response supplies no complete individual identity.
+elastic/elasticsearch,Newer project. There are two folks that really understand the code quite well. So losing both would be very bad.,non_person,,,,,,Response supplies no complete individual identity.
+elastic/elasticsearch,Same as above.,non_person,,,,,,Response supplies no complete individual identity.
+elastic/elasticsearch,Same as aggs module. Would have to lose 5 folks to be a disaster.,non_person,,,,,,Response supplies no complete individual identity.
+elastic/elasticsearch,There are maybe 5 folks who's loss would be mega distributive. More than losing a friend and colleague. They just have so much background knowledge.,non_person,,,,,,Response supplies no complete individual identity.
+elastic/elasticsearch,This is very big. I'm sure there are parts with low bus factor but don't know them off hand.,non_person,,,,,,Response supplies no complete individual identity.
+JetBrains/compose-multiplatform,Alexander Marinovsky,candidate,Alexander Maryanovsky,m-sasha,5230206,https://github.com/m-sasha,https://github.com/JetBrains/compose-multiplatform/commit/e30379eb79fdf33890b6b5b52b88dd444eb1c5f1,Alexander Maryanovsky is a verified Compose contributor. The workbook surname differs and the attribution remains probable.
+JetBrains/compose-multiplatform,Alexey Tsvetkov,verified,Alexey Tsvetkov,AlexeyTsvetkov,654232,https://github.com/AlexeyTsvetkov,https://github.com/JetBrains/compose-multiplatform/commit/a71e6b637837dc186793f4102d619ed9e99c43c7,Verified contributor account. A historical author address also contains altsvetkov. The account behind that string was unconfirmed.
+JetBrains/compose-multiplatform,Dima Avdeev,verified,dima.avdeev,dima-avdeev-jb,99798741,https://github.com/dima-avdeev-jb,https://github.com/JetBrains/compose-multiplatform/commit/43f129b9f502609d0a34962ccf481d12cbef0588,
+JetBrains/compose-multiplatform,dima.avdeev,verified,dima.avdeev,dima-avdeev-jb,99798741,https://github.com/dima-avdeev-jb,https://github.com/JetBrains/compose-multiplatform/commit/43f129b9f502609d0a34962ccf481d12cbef0588,Same account ID as Dima Avdeev.
+JetBrains/compose-multiplatform,Igor Demin,verified,Igor Demin,igordmn,5963351,https://github.com/igordmn,https://github.com/JetBrains/compose-multiplatform/commit/f00b980bf46024dc102bd1d0ce3a74a2621257ac,
+JetBrains/compose-multiplatform,Ivan Matkov,verified,Ivan Matkov,MatkovIvan,1836384,https://github.com/MatkovIvan,https://github.com/JetBrains/compose-multiplatform/commit/fe7adf56663fc3fa9077f229f1c38998d162de05,
+JetBrains/compose-multiplatform,NA: this module is not so important and rather trivial.,non_person,,,,,,Response supplies no complete individual identity.
+JetBrains/compose-multiplatform,Nikita Lipsky,verified,Nikita Lipsky,pjBooms,2777612,https://github.com/pjBooms,https://github.com/JetBrains/compose-multiplatform/commit/aecf6bb9a1b945f7088f5a8b7b69e150c116d3f9,
+JetBrains/compose-multiplatform,Nikolai Rykunov,verified,Nikolai Rykunov,Walingar,23081446,https://github.com/Walingar,https://github.com/JetBrains/jewel/issues/97,
+JetBrains/compose-multiplatform,Oleksandr Karpovich,verified,Oleksandr Karpovich,eymar,7372778,https://github.com/eymar,https://github.com/JetBrains/compose-multiplatform/commit/e4d34c8250e1b57fc816d2e779b31b6164d2e970,
+JetBrains/compose-multiplatform,Sebastian Aigner,verified,Sebastian Aigner,SebastianAigner,2178959,https://github.com/SebastianAigner,https://github.com/JetBrains/compose-multiplatform/commit/c151746e535ada5b295c2a91ff7a59e913f419aa,
+JetBrains/compose-multiplatform,Vladimir Mazunin,verified,Vladimir Mazunin,mazunin-v-jb,124871594,https://github.com/mazunin-v-jb,https://github.com/JetBrains/compose-multiplatform/commit/b94ae4178e05e04e18e861858c58eef0496e5886,
+mybatis/mybatis-3,100.0,non_person,,,,,,Response supplies no complete individual identity.
+mybatis/mybatis-3,50.0,non_person,,,,,,Response supplies no complete individual identity.
+mybatis/mybatis-3,60.0,non_person,,,,,,Response supplies no complete individual identity.
+mybatis/mybatis-3,80.0,non_person,,,,,,Response supplies no complete individual identity.
+mybatis/mybatis-3,90.0,non_person,,,,,,Response supplies no complete individual identity.
+quarkusio/quarkus,Ales Justin,verified,Aleš Justin,alesj,331896,https://github.com/alesj,https://github.com/quarkusio/quarkus/commit/c2c579c83cd5625f941016e3d6a078ce67feca02,
+quarkusio/quarkus,Andy Damevin,verified,Andy Damevin,ia3andy,2223984,https://github.com/ia3andy,https://github.com/quarkusio/quarkus/commit/d99d846bb186835b1372565cd2828cfaa088ccde,
+quarkusio/quarkus,Bill Burke,verified,Bill Burke,patriot1burke,704239,https://github.com/patriot1burke,https://github.com/quarkusio/quarkus/commit/47527f9ab25b0c6270d1f4406489b870d53ba1c3,
+quarkusio/quarkus,Bruno Baptista,verified,Bruno Baptista,brunobat,2318030,https://github.com/brunobat,https://github.com/quarkusio/quarkus/commit/8982d172303262900fc0aedb5442c5c08ccc2982,
+quarkusio/quarkus,Clement Escoffier,verified,Clement Escoffier,cescoffier,402301,https://github.com/cescoffier,https://github.com/quarkusio/quarkus/commit/aef8af04ef493a86ebd334be035340715bb77112,
+quarkusio/quarkus,Erin,candidate,Erin Schnabel,ebullient,808713,https://github.com/ebullient,https://github.com/quarkusio/quarkusio.github.io/blob/main/_data/authors.yaml,The survey supplied only a first name.
+quarkusio/quarkus,Erin Schnabel,verified,Erin Schnabel,ebullient,808713,https://github.com/ebullient,https://github.com/quarkusio/quarkusio.github.io/blob/main/_data/authors.yaml,
+quarkusio/quarkus,Georgios,candidate,Georgios Andrianakis,geoand,4374975,https://github.com/geoand,https://github.com/quarkusio/quarkus/commit/4af6e254a36c5ec8d805b5d89b71cc789a6916b5,The survey supplied only a first name.
+quarkusio/quarkus,Georgios Adriakanis,verified,Georgios Andrianakis,geoand,4374975,https://github.com/geoand,https://github.com/quarkusio/quarkus/commit/4af6e254a36c5ec8d805b5d89b71cc789a6916b5,Spelling normalized to Georgios Andrianakis.
+quarkusio/quarkus,Guillaume,candidate,Guillaume Smet,gsmet,1279749,https://github.com/gsmet,https://github.com/quarkusio/quarkus/commit/937c2d7c4ae32fecb07249d8713a40cd3d47f0f7,The survey supplied only a first name.
+quarkusio/quarkus,Guillaume Smet,verified,Guillaume Smet,gsmet,1279749,https://github.com/gsmet,https://github.com/quarkusio/quarkus/commit/937c2d7c4ae32fecb07249d8713a40cd3d47f0f7,
+quarkusio/quarkus,Julien Ponge,verified,Julien Ponge,jponge,25961,https://github.com/jponge,https://github.com/quarkusio/quarkus/commit/9c8dbc8db1f793f0cbd638e6ac43907f282cb09b,
+quarkusio/quarkus,Max,candidate,Max Rydahl Andersen,maxandersen,,https://github.com/maxandersen,https://quarkus.io/1000contributors/,The survey supplied only a first name.
+quarkusio/quarkus,No bus factors,non_person,,,,,,Response supplies no complete individual identity.
+quarkusio/quarkus,Philip Kruger,verified,Phillip Kruger,phillip-kruger,6836179,https://github.com/phillip-kruger,https://github.com/quarkusio/quarkus/commit/366632566e87871f569892e6966fedf2bcf8f531,Spelling normalized to Phillip Kruger.
+quarkusio/quarkus,Roberto Cortez,verified,Roberto Cortez,radcortez,5796305,https://github.com/radcortez,https://github.com/quarkusio/quarkus/commit/461564fc043b52a8f47cc5c423477584cb1b1dfe,
+quarkusio/quarkus,Sanne,candidate,Sanne Grinovero,Sanne,,https://github.com/Sanne,https://quarkus.io/1000contributors/,The survey supplied only a first name.
+quarkusio/quarkus,Sergei,unresolved,,,,,https://quarkus.io/1000contributors/,Several Quarkus contributors have similar first names.
+quarkusio/quarkus,"sorry not writing the names, it's 300+ people",non_person,,,,,,Response supplies no complete individual identity.
+quarkusio/quarkus,"sorry not writing the names, it's many people",non_person,,,,,,Response supplies no complete individual identity.
+quarkusio/quarkus,Stephane Epardaud,verified,Stéphane Épardaud,FroMage,179265,https://github.com/FroMage,https://github.com/quarkusio/quarkus/commit/239837277b02df6d4057dae814d892ce10466132,
+quarkusio/quarkus,Stuart,candidate,Stuart Douglas,stuartwdouglas,328571,https://github.com/stuartwdouglas,https://github.com/quarkusio/quarkus/commit/161cfa303b4ea366dbd07e54bf4fe5a67ddec497,The survey supplied only a first name.
+quarkusio/quarkus,Stuart Douglas,verified,Stuart Douglas,stuartwdouglas,328571,https://github.com/stuartwdouglas,https://github.com/quarkusio/quarkus/commit/161cfa303b4ea366dbd07e54bf4fe5a67ddec497,
+quarkusio/quarkus,Yoann,candidate,Yoann Rodière,yrodiere,,https://github.com/yrodiere,https://quarkus.io/1000contributors/,The survey supplied only a first name.
