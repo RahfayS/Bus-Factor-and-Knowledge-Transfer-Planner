@@ -1,0 +1,72 @@
+[
+  {
+    "project": "flink",
+    "sha": "f95db6bbaa1cabf86f624340068b41e7b4018862",
+    "name": "Aljoscha Krettek",
+    "login": "aljoscha",
+    "id": 68551,
+    "source": "https://github.com/apache/flink/commit/f95db6bbaa1cabf86f624340068b41e7b4018862"
+  },
+  {
+    "project": "flink",
+    "sha": "7f092358799100a0df5258a660736688a6302932",
+    "name": "Aljoscha Krettek",
+    "login": "aljoscha",
+    "id": 68551,
+    "source": "https://github.com/apache/flink/commit/7f092358799100a0df5258a660736688a6302932"
+  },
+  {
+    "project": "flink",
+    "sha": "a22cc4341fd9280525a74ccd6c16b0268336f5d3",
+    "name": "Arvid Heise",
+    "source": "https://github.com/apache/flink/commit/a22cc4341fd9280525a74ccd6c16b0268336f5d3",
+    "unresolved": true
+  },
+  {
+    "project": "flink",
+    "sha": "0ffcfb757965ca62f7b4f1b93fd1387a45a50b2c",
+    "name": "Dawid Wysakowicz",
+    "login": "dawidwys",
+    "id": 6242259,
+    "source": "https://github.com/apache/flink/commit/0ffcfb757965ca62f7b4f1b93fd1387a45a50b2c"
+  },
+  {
+    "project": "flink",
+    "sha": "3a647d6bec7d0413bcbc71668ed45be57bb4bfe6",
+    "name": "TsReaper",
+    "login": "tsreaper",
+    "id": 19909549,
+    "source": "https://github.com/apache/flink/commit/3a647d6bec7d0413bcbc71668ed45be57bb4bfe6"
+  },
+  {
+    "project": "compose-jb",
+    "sha": "c5b624713e42fa1e97782d5939c43d3301f6c3a1",
+    "name": "Nikita Lipsky",
+    "login": "pjBooms",
+    "id": 2777612,
+    "source": "https://github.com/JetBrains/compose-multiplatform/commit/c5b624713e42fa1e97782d5939c43d3301f6c3a1"
+  },
+  {
+    "project": "flink",
+    "sha": "9b31810c2290c6f2ef4cbcae0da6bcaa1849f34b",
+    "name": "Arvid Heise",
+    "source": "https://github.com/apache/flink/commit/9b31810c2290c6f2ef4cbcae0da6bcaa1849f34b",
+    "unresolved": true
+  },
+  {
+    "project": "flink",
+    "sha": "7496b68d29f6bed83a5ac6dc21716281717adba0",
+    "name": "Arvid Heise",
+    "source": "https://github.com/apache/flink/commit/7496b68d29f6bed83a5ac6dc21716281717adba0",
+    "unresolved": true
+  },
+  {
+    "project": "flink",
+    "sha": "16393625ed5e01833ec42e66f533a93c00ac4471",
+    "name": "Arvid Heise",
+    "login": "AHeise",
+    "id": 4559103,
+    "source": "https://github.com/apache/flink/pull/17189",
+    "verification": "Identical stable patch ID for an archived commit and a commit in the GitHub-authored PR"
+  }
+]

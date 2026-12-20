@@ -1,0 +1,138 @@
+[
+  {
+    "project": "quarkus",
+    "sha": "68267e2a964ef608307cbacb523fe1db42f91d1b",
+    "name": "Martin Kouba",
+    "login": "mkouba",
+    "id": 913004,
+    "source": "https://github.com/quarkusio/quarkus/commit/68267e2a964ef608307cbacb523fe1db42f91d1b"
+  },
+  {
+    "project": "flink",
+    "sha": "bcaf816dc5313c6c7de1e3436cc87036fd2ea3d0",
+    "name": "Dawid Wysakowicz",
+    "login": "dawidwys",
+    "id": 6242259,
+    "source": "https://github.com/apache/flink/commit/bcaf816dc5313c6c7de1e3436cc87036fd2ea3d0"
+  },
+  {
+    "project": "flink",
+    "sha": "acd9aedd79142e1ee712a0fe9616428cc56c53ce",
+    "name": "dawidwys",
+    "login": "dawidwys",
+    "id": 6242259,
+    "source": "https://github.com/apache/flink/commit/acd9aedd79142e1ee712a0fe9616428cc56c53ce"
+  },
+  {
+    "project": "flink",
+    "sha": "57253c5fc880fff880526a8954446c8189ac7c72",
+    "name": "Stephan Ewen",
+    "login": "StephanEwen",
+    "id": 1727146,
+    "source": "https://github.com/apache/flink/commit/57253c5fc880fff880526a8954446c8189ac7c72"
+  },
+  {
+    "project": "flink",
+    "sha": "f38c2370e85e4560d11d4ece7b8955df8d3356f1",
+    "name": "Piotr Nowojski",
+    "login": "pnowojski",
+    "id": 8957547,
+    "source": "https://github.com/apache/flink/commit/f38c2370e85e4560d11d4ece7b8955df8d3356f1"
+  },
+  {
+    "project": "flink",
+    "sha": "d2ce8b9eb1b9405bf74f4b511e8667c6881d03b5",
+    "name": "Kostas Kloudas",
+    "login": "kl0u",
+    "id": 2405800,
+    "source": "https://github.com/apache/flink/commit/d2ce8b9eb1b9405bf74f4b511e8667c6881d03b5"
+  },
+  {
+    "project": "flink",
+    "sha": "47d02a001e3450f1dcb257c7735a3cf589aa477f",
+    "name": "gyfora",
+    "login": "gyfora",
+    "id": 5880972,
+    "source": "https://github.com/apache/flink/commit/47d02a001e3450f1dcb257c7735a3cf589aa477f"
+  },
+  {
+    "project": "flink",
+    "sha": "de92c698bbba464d15de9b70546f1b1ceee5b48b",
+    "name": "Gyula Fora",
+    "login": "gyfora",
+    "id": 5880972,
+    "source": "https://github.com/apache/flink/commit/de92c698bbba464d15de9b70546f1b1ceee5b48b"
+  },
+  {
+    "project": "flink",
+    "sha": "fb482fe39844efda33a4c05858903f5b64e158a3",
+    "name": "Gyula Fora",
+    "login": "gyfora",
+    "id": 5880972,
+    "source": "https://github.com/apache/flink/commit/fb482fe39844efda33a4c05858903f5b64e158a3"
+  },
+  {
+    "project": "compose-jb",
+    "sha": "cd7691a53fc73ed41abda6de604eb1f9a08af48b",
+    "name": "Shagen Ogandzhanian",
+    "login": "Schahen",
+    "id": 25667761,
+    "source": "https://github.com/JetBrains/compose-multiplatform/commit/cd7691a53fc73ed41abda6de604eb1f9a08af48b"
+  },
+  {
+    "project": "compose-jb",
+    "sha": "6e2514fd88d678f7cd0ca32f713218548292601a",
+    "name": "Shagen Ogandzhanian",
+    "login": "shabunc",
+    "id": 261189,
+    "source": "https://github.com/JetBrains/compose-multiplatform/commit/6e2514fd88d678f7cd0ca32f713218548292601a"
+  },
+  {
+    "project": "compose-jb",
+    "sha": "047f2e15aa4c78d67c65a35679dc53d30e807a07",
+    "name": "Oleksandr Karpovich",
+    "login": "eymar",
+    "id": 7372778,
+    "source": "https://github.com/JetBrains/compose-multiplatform/commit/047f2e15aa4c78d67c65a35679dc53d30e807a07"
+  },
+  {
+    "project": "compose-jb",
+    "sha": "51d99371b9139383de9d87ed2827f590bdd7f3aa",
+    "name": "Igor Demin",
+    "login": "igordmn",
+    "id": 5963351,
+    "source": "https://github.com/JetBrains/compose-multiplatform/commit/51d99371b9139383de9d87ed2827f590bdd7f3aa"
+  },
+  {
+    "project": "compose-jb",
+    "sha": "3b7ee0558d3ef35f7d4b63c51bca7e23d3e248a9",
+    "name": "Igor Demin",
+    "login": "igordmn",
+    "id": 5963351,
+    "source": "https://github.com/JetBrains/compose-multiplatform/commit/3b7ee0558d3ef35f7d4b63c51bca7e23d3e248a9"
+  },
+  {
+    "project": "compose-jb",
+    "sha": "9adc93f04ba5b3c3cb0938d35d70db12311d042a",
+    "name": "theapache64",
+    "login": "theapache64",
+    "id": 9678279,
+    "source": "https://github.com/JetBrains/compose-multiplatform/commit/9adc93f04ba5b3c3cb0938d35d70db12311d042a"
+  },
+  {
+    "project": "compose-jb",
+    "sha": "ddc300f0fee7b066318092a20b96d1f7a7331b69",
+    "name": "Alexey Tsvetkov",
+    "login": "AlexeyTsvetkov",
+    "id": 654232,
+    "source": "https://github.com/JetBrains/compose-multiplatform/commit/ddc300f0fee7b066318092a20b96d1f7a7331b69"
+  },
+  {
+    "project": "compose-jb",
+    "sha": "4be0706e9a038b4ba3f8f84d3e2adbbbcf0d712e",
+    "name": "dima.avdeev",
+    "login": "dima-avdeev-jb",
+    "id": 99798741,
+    "source": "https://github.com/JetBrains/compose-multiplatform/commit/4be0706e9a038b4ba3f8f84d3e2adbbbcf0d712e"
+  }
+]
