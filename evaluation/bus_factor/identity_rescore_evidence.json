@@ -1,0 +1,559 @@
+{
+  "reference_source": {
+    "url": "https://github.com/aserg-ufmg/datasets/blob/master/2017-icpc/tf-dataset.xlsx",
+    "git_blob": "2198db64adb4d5ae691a2989605e88ad6898179c",
+    "location": "2017 ICPC author-released workbook, Sheet1, Oracle TF Sets (column D)",
+    "paper": "https://homepages.dcc.ufmg.br/~mtov/pub/2017-icpc.pdf#page=10"
+  },
+  "repositories": {
+    "Leaflet-Leaflet": {
+      "strength": "corroborated_handle",
+      "aliases": [
+        {
+          "person_id": "github:25395",
+          "actors": [
+            "email:mourner@mourner-pc",
+            "email:mourner@mournerhome"
+          ],
+          "basis": "Both Git commits self-identify as Mourner in author and committer fields and repeat that distinctive GitHub handle in both addresses. The account identifies itself as Vladimir Agafonkin and his survey reply confirms the reference.",
+          "sources": [
+            "https://github.com/mourner",
+            "https://github.com/Leaflet/Leaflet/commit/709133b732632dccb277f80c9caddb10f4bbb4c1",
+            "https://github.com/Leaflet/Leaflet/commit/a7d362e1e47073e9d61859983aa5c62a3fcfcab8",
+            "https://github.com/Leaflet/Leaflet/issues/3713#issuecomment-128345099",
+            "https://github.com/Leaflet/Leaflet/issues/3713#issuecomment-128362419"
+          ]
+        }
+      ]
+    },
+    "Respect-Validation": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:202642",
+          "actors": [
+            "email:alganet@alganet-workstation.(none)",
+            "email:gaigalas@yahoo-inc.com"
+          ],
+          "basis": "The project's SPDX attribution registry explicitly maps both aliases to Alexandre Gomes Gaigalas. His profile identifies him as alganet. The previous manifest's gaigalas account belongs to Gediminas Gaigalas.",
+          "sources": [
+            "https://github.com/Respect/Validation/blob/10f7787d752576bedc80a654d66d17879a5e73d2/src-dev/Spdx/Contributor.php",
+            "https://github.com/alganet",
+            "https://github.com/gaigalas"
+          ]
+        },
+        {
+          "person_id": "github:188613",
+          "actors": [
+            "email:augusto@phpsp.org.br"
+          ],
+          "basis": "GitHub identifies the merger. The repository's same-number merge commits name the same author and committer, use the alias in both fields, and match the recorded merge time within one second. The API merge SHA differs from the historical Git commit, so the link uses the PR, author and timestamps.",
+          "sources": [
+            "https://github.com/Respect/Validation/pull/191",
+            "https://github.com/Respect/Validation/commit/880f02b6bbc16008befb17d1b4533a24d86e1260",
+            "https://github.com/Respect/Validation/pull/194",
+            "https://github.com/Respect/Validation/commit/b5cc9c7dd645aa97e14ac13f89af2765dd0cafee",
+            "https://github.com/augustohp"
+          ]
+        },
+        {
+          "person_id": "github:188613",
+          "actors": [
+            "email:contato@augustopascutti.com"
+          ],
+          "basis": "The project contributor header and GitHub account agree on the full name of the developer expressly added in the survey.",
+          "sources": [
+            "https://github.com/Respect/Validation/blob/10f7787d752576bedc80a654d66d17879a5e73d2/tests/unit/Validators/NumericValTest.php",
+            "https://github.com/augustohp"
+          ]
+        }
+      ],
+      "expected_reference_reason": "ambiguous_reference_identity",
+      "reference_people": [
+        {
+          "name": "Alexandre Gaigalas",
+          "person_id": "github:202642"
+        },
+        {
+          "name": "Henrique Moody",
+          "person_id": "github:154023"
+        },
+        {
+          "name": "Augusto Pascutti",
+          "person_id": "github:188613"
+        }
+      ],
+      "reference_sources": [
+        "https://github.com/aserg-ufmg/datasets/blob/master/2017-icpc/tf-dataset.xlsx",
+        "https://github.com/Respect/Validation/issues/382#issuecomment-129198652"
+      ]
+    },
+    "androidannotations-androidannotations": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:557033",
+          "actors": [
+            "email:py.ricau gmail"
+          ],
+          "basis": "GitHub identifies the merger. The repository's same-number merge commits name the same author and committer, use the alias in both fields, and match the recorded merge time within one second. The API merge SHA differs from the historical Git commit, so the link uses the PR, author and timestamps.",
+          "sources": [
+            "https://github.com/androidannotations/androidannotations/pull/101",
+            "https://github.com/androidannotations/androidannotations/commit/3c77da220752f1aab0995abfa649d4a479b11efe",
+            "https://github.com/androidannotations/androidannotations/pull/108",
+            "https://github.com/androidannotations/androidannotations/commit/bbe4e8c58fc1ac8a7f22c789307fb49bd4a56b88",
+            "https://github.com/pyricau"
+          ]
+        }
+      ]
+    },
+    "cantino-huginn": {
+      "strength": "corroborated_handle",
+      "expected_reference_reason": "original_source_not_recovered",
+      "reference_people": [
+        {
+          "name": "Akinori Musha",
+          "person_id": "github:10236"
+        },
+        {
+          "name": "Andrew Cantino",
+          "person_id": "github:83835"
+        },
+        {
+          "name": "Dominik Sander",
+          "person_id": "github:20943"
+        }
+      ],
+      "reference_sources": [
+        "https://github.com/aserg-ufmg/datasets/blob/master/2017-icpc/tf-dataset.xlsx",
+        "https://github.com/knu",
+        "https://github.com/cantino",
+        "https://github.com/dsander"
+      ],
+      "aliases": [
+        {
+          "person_id": "github:83835",
+          "actors": [
+            "email:pair+andrew@mavenlink.com"
+          ],
+          "basis": "All seven historical commits using the address give Andrew Cantino as both author and committer. His full name appears on his GitHub profile, the project credits that account as its creator, and contemporary Mavenlink material independently associates him with that employer. The address is a pair-programming alias, so this inference is identified separately from direct address evidence.",
+          "sources": [
+            "https://github.com/huginn/huginn/commit/3efaed7e2a7d62144de123a04126f1e9be7dffa7",
+            "https://github.com/cantino",
+            "https://github.com/huginn/huginn",
+            "https://andrewcantino.com/",
+            "https://www.wired.com/2013/03/hugin/"
+          ]
+        }
+      ]
+    },
+    "celluloid-celluloid": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:21095",
+          "actors": [
+            "email:de@freed.network"
+          ],
+          "basis": "GitHub identifies the merger. The repository's same-number merge commits name the same author and committer, use the alias in both fields, and match the recorded merge time within one second. The API merge SHA differs from the historical Git commit, so the link uses the PR, author and timestamps.",
+          "sources": [
+            "https://github.com/celluloid/celluloid/pull/664",
+            "https://github.com/celluloid/celluloid/commit/995589fc28a2c84c4bb427ce51d957f52e7f018f",
+            "https://github.com/celluloid/celluloid/pull/665",
+            "https://github.com/celluloid/celluloid/commit/d24a373f84a70f9ffa5c6f7054493e20f410a8d2"
+          ]
+        }
+      ],
+      "remaining_evidence": "One additional Donovan Keme address and three Tony Arcieri addresses still need links."
+    },
+    "chef-chef": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:4304",
+          "actors": [
+            "email:adam@latte.(none)",
+            "email:adam@ubuntu-apache1.(none)"
+          ],
+          "basis": "Chef's mailmap explicitly consolidates the aliases for Adam Jacob.",
+          "sources": [
+            "https://github.com/chef/chef/blob/8d8bba0befd389a43d2f07271b83499313f83419/.mailmap",
+            "https://github.com/adamhjk"
+          ]
+        },
+        {
+          "person_id": "github:654882",
+          "actors": [
+            "email:jkeiser@opscode.com",
+            "email:jkeiser@chef.io",
+            "email:johnkeiser@john-keisers-macbook-pro.local"
+          ],
+          "basis": "Chef's mailmap names John Keiser and uses the canonical address.",
+          "sources": [
+            "https://github.com/chef/chef/blob/8d8bba0befd389a43d2f07271b83499313f83419/.mailmap",
+            "https://github.com/jkeiser"
+          ]
+        },
+        {
+          "person_id": "github:454857",
+          "actors": [
+            "email:lamont@getchef.com",
+            "email:lamont@opscode.com"
+          ],
+          "basis": "Chef's mailmap explicitly consolidates the aliases for Lamont Granquist.",
+          "sources": [
+            "https://github.com/chef/chef/blob/8d8bba0befd389a43d2f07271b83499313f83419/.mailmap",
+            "https://github.com/lamont-granquist"
+          ]
+        },
+        {
+          "person_id": "github:1789997",
+          "actors": [
+            "email:jamescott@opscode.com"
+          ],
+          "basis": "GitHub identifies the merger. The repository's same-number merge commits name the same author and committer, use the alias in both fields, and match the recorded merge time within one second. The API merge SHA differs from the historical Git commit, so the link uses the PR, author and timestamps.",
+          "sources": [
+            "https://github.com/chef/chef/pull/714",
+            "https://github.com/chef/chef/commit/e618bb6a63eea08e1b0fec16df68fac9e90b4967"
+          ]
+        }
+      ],
+      "remaining_evidence": "Two workstation aliases for the final selected jamescott unit still lack an explicit link."
+    },
+    "deis-deis": {
+      "remaining_evidence": "The official workbook gives a count of three and leaves the Oracle TF Sets cell blank."
+    },
+    "facebook-osquery": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:981645",
+          "actors": [
+            "email:teddy@prosauce.org"
+          ],
+          "basis": "The account-owned project's AUTHORS file explicitly identifies Teddy Reed by this address and as its maintainer. The linked GitHub profile names the same person.",
+          "sources": [
+            "https://github.com/theopolis/uefi-firmware-parser/blob/master/AUTHORS",
+            "https://github.com/theopolis",
+            "https://github.com/osquery/osquery/issues/1427#issuecomment-128477750"
+          ]
+        }
+      ]
+    },
+    "ipython-ipython": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:151929",
+          "actors": [
+            "email:minrk@mercury.local"
+          ],
+          "basis": "IPython's mailmap gives the exact address under Benjamin Ragan-Kelley's canonical name. The original survey establishes his GitHub account.",
+          "sources": [
+            "https://github.com/ipython/ipython/blob/65fa4887fa7ae76f87c958202f57b01d635aed61/.mailmap",
+            "https://github.com/ipython/ipython/issues/8710#issuecomment-129963706"
+          ]
+        }
+      ],
+      "expected_reference_reason": "unresolved_reference_set",
+      "reference_people": [
+        {
+          "name": "MinRK",
+          "person_id": "github:151929"
+        },
+        {
+          "name": "Thomas Kluyver",
+          "person_id": "github:327925"
+        },
+        {
+          "name": "Brian Granger",
+          "person_id": "github:27600"
+        },
+        {
+          "name": "Jonathan Frederic",
+          "person_id": "github:3292874"
+        },
+        {
+          "name": "Matthias Bussonier",
+          "person_id": "github:335567"
+        }
+      ],
+      "reference_sources": [
+        "https://github.com/aserg-ufmg/datasets/blob/master/2017-icpc/tf-dataset.xlsx",
+        "https://github.com/ipython/ipython/issues/8710",
+        "https://github.com/minrk",
+        "https://github.com/takluyver",
+        "https://github.com/ellisonbg",
+        "https://github.com/jdfreder",
+        "https://github.com/Carreau"
+      ],
+      "native_members": {
+        "truck_factor": [
+          {
+            "name": "Brian E. Granger",
+            "person_id": "github:27600",
+            "basis": "The frozen output explicitly names Brian E. Granger. The project mailmap expands his name and the original survey identifies him as ellisonbg.",
+            "sources": [
+              "https://github.com/ipython/ipython/blob/65fa4887fa7ae76f87c958202f57b01d635aed61/.mailmap",
+              "https://github.com/ipython/ipython/issues/8710#issuecomment-129686242",
+              "https://github.com/ellisonbg"
+            ]
+          }
+        ]
+      }
+    },
+    "junit-team-junit4": {
+      "remaining_evidence": "The 2017 workbook lists four names and a count of nine. The 2019 paper reports a count of four. Predicted legacy aliases still lack complete links."
+    },
+    "less-less.js": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:40774",
+          "actors": [
+            "email:alexis@cloudhead.net"
+          ],
+          "basis": "GitHub identifies the merger. The repository's same-number merge commits name the same author and committer, use the alias in both fields, and match the recorded merge time within one second. The API merge SHA differs from the historical Git commit, so the link uses the PR, author and timestamps.",
+          "sources": [
+            "https://github.com/less/less.js/pull/268",
+            "https://github.com/less/less.js/commit/a2df119732b2b05c7cdfd228a245c4a17e15fcbc"
+          ]
+        }
+      ],
+      "remaining_evidence": "Two selected historical aliases for Alexis Sellier still lack explicit links."
+    },
+    "netty-netty": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:439362",
+          "actors": [
+            "email:nmaurer@redhat.com"
+          ],
+          "basis": "GitHub identifies the merger. The repository's same-number merge commits name the same author and committer, use the alias in both fields, and match the recorded merge time within one second. The API merge SHA differs from the historical Git commit, so the link uses the PR, author and timestamps.",
+          "sources": [
+            "https://github.com/netty/netty/pull/704",
+            "https://github.com/netty/netty/commit/8c659331e38d1cc4a6dbcd30a9add7725f36ffcd",
+            "https://github.com/netty/netty/issues/4069"
+          ]
+        }
+      ],
+      "remaining_evidence": "Two Norman Maurer workstation aliases and one Trustin Lee workstation alias still need independent links."
+    },
+    "nicolasgramlich-AndEngine": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:287060",
+          "actors": [
+            "email:ngramlich@zynga.com"
+          ],
+          "basis": "The repository's author list explicitly gives both addresses for its owner. The original survey response identifies that owner.",
+          "sources": [
+            "https://github.com/nicolasgramlich/AndEngine/blob/720897f99d2c56ba357e8fe361454bd8d88c37ed/AUTHORS.md",
+            "https://github.com/nicolasgramlich/AndEngine/issues/272#issuecomment-136904337"
+          ]
+        }
+      ]
+    },
+    "pallets-flask": {
+      "strength": "corroborated_handle",
+      "aliases": [
+        {
+          "person_id": "github:7396",
+          "actors": [
+            "email:mitsuhiko@nausicaa.local"
+          ],
+          "basis": "The commit gives the same full name in both author and committer fields, and both addresses contain his distinctive public GitHub login. The GitHub profile independently names Armin Ronacher.",
+          "sources": [
+            "https://github.com/mitsuhiko",
+            "https://github.com/pallets/flask/commit/4aa76212d1be9b17a57249549c2a73fb10b6cda8"
+          ]
+        }
+      ]
+    },
+    "powerline-powerline": {
+      "remaining_evidence": "The selected Foo address is a documented test fixture. Its commit metadata does not identify a human author."
+    },
+    "requirejs-requirejs": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:73359",
+          "actors": [
+            "email:jrburke@mozillamessaging.com"
+          ],
+          "basis": "Mozilla's official account-creation ticket explicitly assigns the address to James Burke, who is identified as jrburke in the survey.",
+          "sources": [
+            "https://bugzilla.mozilla.org/show_bug.cgi?id=494612",
+            "https://github.com/requirejs/requirejs/issues/1398#issuecomment-128070988"
+          ]
+        }
+      ],
+      "remaining_evidence": "The generic devnull alias lacks an independent identity link."
+    },
+    "ruby-grape-grape": {
+      "strength": "direct",
+      "expected_reference_reason": "original_source_not_recovered",
+      "reference_people": [
+        {
+          "name": "dm1try",
+          "person_id": "github:486807"
+        },
+        {
+          "name": "Adam Gotterer",
+          "person_id": "github:223498"
+        },
+        {
+          "name": "Vladimir Kochnev",
+          "person_id": "github:3194530"
+        },
+        {
+          "name": "namusyaka",
+          "person_id": "github:309329"
+        }
+      ],
+      "reference_sources": [
+        "https://github.com/aserg-ufmg/datasets/blob/master/2017-icpc/tf-dataset.xlsx",
+        "https://github.com/dm1try",
+        "https://github.com/adamgotterer",
+        "https://github.com/marshall-lee",
+        "https://github.com/namusyaka"
+      ],
+      "aliases": [
+        {
+          "person_id": "person:grape-dieter-spaeth",
+          "actors": [
+            "email:d.spaeth@faber.de"
+          ],
+          "basis": "The grape_session and grape_api_signature package metadata explicitly publish Dieter Späth as author with the exact address. No GitHub account is needed to distinguish him from the four named reference people.",
+          "sources": [
+            "https://my.diffend.io/gems/grape_session/0.0.1",
+            "https://my.diffend.io/gems/grape_api_signature/0.0.1"
+          ]
+        },
+        {
+          "person_id": "github:542335",
+          "actors": [
+            "email:dblock@dblock-magenta.(none)",
+            "email:dblock[at]dblock[dot]org"
+          ],
+          "basis": "On the Ruby tracker, Doubrovkine posted a shell transcript showing his dblock login on dblock-magenta while working on Grape. Grape pull requests 141 and 144 were merged by dblock at the timestamps of the historical merge commits with the obfuscated domain address.",
+          "sources": [
+            "https://bugs.ruby-lang.org/users/2913",
+            "https://github.com/dblock",
+            "https://github.com/ruby-grape/grape/pull/144",
+            "https://github.com/ruby-grape/grape/pull/141"
+          ]
+        },
+        {
+          "person_id": "github:1022",
+          "actors": [
+            "email:michael@intridea.com"
+          ],
+          "basis": "Grape publishes the address in its gemspec and credits Michael Bleigh. The matching old merge records attribute the address to his mbleigh account.",
+          "sources": [
+            "https://github.com/ruby-grape/grape/blob/ceafd583201503678b09012226a96b4b4b33f3ea/grape.gemspec",
+            "https://github.com/mbleigh",
+            "https://github.com/ruby-grape/grape/pull/171"
+          ]
+        }
+      ]
+    },
+    "saltstack-salt": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:328598",
+          "actors": [
+            "email:erik@saltstack.com"
+          ],
+          "basis": "GitHub identifies the merger. The repository's same-number merge commits name the same author and committer, use the alias in both fields, and match the recorded merge time within one second. The API merge SHA differs from the historical Git commit, so the link uses the PR, author and timestamps.",
+          "sources": [
+            "https://github.com/saltstack/salt/pull/26693",
+            "https://github.com/saltstack/salt/commit/57a167fa8c40df2bed2b3c2f8ff4870dfa48b4ac"
+          ]
+        },
+        {
+          "person_id": "github:111616",
+          "actors": [
+            "email:mp@saltstack.com"
+          ],
+          "basis": "GitHub identifies the merger. The repository's same-number merge commits name the same author and committer, use the alias in both fields, and match the recorded merge time within one second. The API merge SHA differs from the historical Git commit, so the link uses the PR, author and timestamps.",
+          "sources": [
+            "https://github.com/saltstack/salt/pull/26690",
+            "https://github.com/saltstack/salt/commit/f0c9dff9bf74c8a988ad1c60c77a8877166b2eb4"
+          ]
+        },
+        {
+          "person_id": "github:6547906",
+          "actors": [
+            "email:nicole@saltstack.com"
+          ],
+          "basis": "GitHub identifies the merger. The repository's same-number merge commits name the same author and committer, use the alias in both fields, and match the recorded merge time within one second. The API merge SHA differs from the historical Git commit, so the link uses the PR, author and timestamps.",
+          "sources": [
+            "https://github.com/saltstack/salt/pull/26744",
+            "https://github.com/saltstack/salt/commit/4b3fc39ef066a19640eeccb2476584840cf8089d"
+          ]
+        }
+      ],
+      "remaining_evidence": "The published names and several merge aliases are confirmed. Multiple other historical aliases and a second account for one named developer remain unresolved."
+    },
+    "thoughtbot-paperclip": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:4632",
+          "actors": [
+            "email:jyurek@7bbfaf0e-4d1d-0410-9690-a8bb5f8ef2aa"
+          ],
+          "basis": "Paperclip's imported 2.1.0 release commit names SVN user jyurek in this repository UUID. The same commit's Rakefile names Jon Yurek and gives his thoughtbot address. Jon announced this exact release and the move to GitHub himself.",
+          "sources": [
+            "https://github.com/thoughtbot/paperclip/commit/22b4c0c29fc6d832e97c597c143dacb60e0dc85e",
+            "https://github.com/thoughtbot/paperclip/blob/22b4c0c29fc6d832e97c597c143dacb60e0dc85e/Rakefile",
+            "https://groups.google.com/g/paperclip-plugin/c/f6KsKBpCAAs",
+            "https://thoughtbot.com/blog/closing-the-trombone"
+          ]
+        },
+        {
+          "person_id": "github:4632",
+          "actors": [
+            "email:jyurek@thoughtbot.com"
+          ],
+          "basis": "The project gemspec and thoughtbot's Squirrel author credit give the address to Jon Yurek. GitHub identifies jyurek as the merger on pull request 1769 at the timestamp of the historical merge commit using the address. Another maintainer confirms the reference in the survey.",
+          "sources": [
+            "https://github.com/thoughtbot/paperclip/blob/c769382c9b7078f3d1620b50ec2a70e91ba62ec4/paperclip.gemspec",
+            "https://github.com/thoughtbot/squirrel",
+            "https://github.com/thoughtbot/paperclip/issues/1957#issuecomment-134237075",
+            "https://github.com/thoughtbot/paperclip/pull/1769",
+            "https://github.com/thoughtbot/paperclip/commit/d1cf577656cb636148e2a9f5657f9751c732f6d5"
+          ]
+        }
+      ]
+    },
+    "tornadoweb-tornado": {
+      "strength": "direct",
+      "aliases": [
+        {
+          "person_id": "github:160562",
+          "actors": [
+            "email:bdarnell@beaker.local"
+          ],
+          "basis": "The historical annotated v1.0.0 tag identifies Ben Darnell with the exact alias. GitHub's bdarnell profile gives the same full name and the oracle names him.",
+          "sources": [
+            "https://github.com/tornadoweb/tornado/releases/tag/v1.0.0",
+            "https://github.com/bdarnell",
+            "https://github.com/aserg-ufmg/datasets/blob/master/2017-icpc/tf-dataset.xlsx"
+          ]
+        }
+      ],
+      "expected_reference_reason": "original_source_not_recovered",
+      "reference_people": [
+        {
+          "name": "Ben Darnell",
+          "person_id": "github:160562"
+        }
+      ]
+    }
+  }
+}
