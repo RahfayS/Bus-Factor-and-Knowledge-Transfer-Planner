@@ -30,7 +30,7 @@ git clone https://github.com/RahfayS/TSE2025SemArc.git TSE2025SemArc
 git clone https://github.com/aserg-ufmg/Truck-Factor.git Truck-Factor
 ```
 
-The SemArc fork supplies the clustering code under `TSE2025SemArc/SemArc/`. Truck-Factor supplies the baseline that the API image builds with Maven. To replay only the frozen evaluations, clone Repo Atlas and obtain the evaluation ZIP.
+The SemArc fork supplies the clustering code under `TSE2025SemArc/SemArc/`. Truck-Factor supplies the baseline that the API image builds with Maven. The frozen evaluation replay runs from a Repo Atlas clone with the replay dependencies installed.
 
 ### Configure credentials
 
@@ -61,35 +61,45 @@ The ablation measures how much each activity signal changes the bus-factor estim
 
 ### LLM-as-a-judge knowledge transfer
 
-The judge rates whether eligible developers are plausible recipients of knowledge about a target component. Gemini sees evidence for each candidate with strategy names and rankings hidden. It cites supporting evidence or abstains when evidence is insufficient. The study compares recipient readiness, contribution gain, relative coverage growth, and semantic similarity plus coverage growth with random and most-active eligible baselines. Repository-level tuning and held-out splits support evaluation on separate projects. The ratings measure plausibility from the available evidence. Actual transfer outcomes would require observing developers after a transfer.
+The judge rates whether eligible developers are plausible recipients of knowledge about a target component. Gemini sees evidence for each candidate with strategy names and rankings hidden. It cites supporting evidence or abstains when evidence is insufficient. The study compares recipient readiness, contribution gain, relative coverage growth, and semantic similarity plus coverage growth with random and most-active eligible baselines. It covers 12 historical Avelino repositories and 492 scored components. The cohort includes RxJava, which informed the choice of the fixed readiness rule. The ratings measure plausibility from the available evidence. Actual transfer outcomes would require observing developers after a transfer.
 
-## Run the evaluation pipeline
+## Run the evaluations
 
-Install [uv](https://docs.astral.sh/uv/) and use Python 3.12 or newer. Obtain the frozen `evaluation-inputs.zip` that matches this checkout. The ZIP is distributed separately and expands to about 3 GB. Place it at `results/evaluation-inputs.zip`, or give `--archive` its local path or HTTP(S) URL.
+### Option 1. Reproduce the published results with the ZIP
 
-From the repository root, install the plotting dependencies and replay all three evaluations.
+With Python 3.12 or newer and [uv](https://docs.astral.sh/uv/), run from the repository root:
 
 ```sh
 uv sync --locked --no-install-project --extra evaluation-plots
-uv run --no-sync python run_pipeline.py reproduce-evaluations --archive results/evaluation-inputs.zip
+uv run --no-sync python run_pipeline.py reproduce-evaluations \
+  --archive results/evaluation-inputs.zip
 ```
 
-The pipeline verifies the ZIP's SHA-256 checksum, restores the inputs to `results/evaluation_inputs/`, and checks regenerated results against archived outputs. Look in `results/reproduced_evaluations/` for:
+Provide the matching evaluation ZIP at the path passed to `--archive`. The command also accepts an HTTP(S) URL. It verifies the ZIP, restores its inputs under `results/evaluation_inputs/`, and writes the verified results to `results/reproduced_evaluations/`. This option uses archived GitHub evidence and Gemini responses and requires neither API credentials nor Docker.
 
 | Output directory | Contents |
 | --- | --- |
-| `knowledge_coverage/` and `reference_comparison/` | Coverage scores, historical comparisons, tables, and figures. |
-| `rq2_signal_ablation/` | Dashboard ablation tables and file-level scores, report, and figures in `coverage/`. |
-| `transfer_readiness/` | Reports from the archived tuning and held-out judgments. |
+| `knowledge_coverage/` | RepoAtlas Coverage versus Truck-Factor, with `repoAtlas_v_truckFactor.csv` at the root and the identity rescore in `identity_rescore/`. |
+| `reference_comparison/` | Historical benchmark tables, report, and figures. |
+| `rq2_signal_ablation/` | File-level and dashboard ablations, with both dashboard cohorts grouped under `dashboard/`. |
+| `transfer_readiness/` | The 12-repository Avelino study and its 492 scored components. |
 
-To replay an individual study, pass `--study coverage`, `--study historical`, `--study rq2`, or `--study transfer`. The `rq2` option runs both ablations. Choose a new `--output` directory for each replay. Verified inputs are reused.
+Use `--study coverage`, `--study historical`, `--study rq2`, or `--study transfer` for an individual study. Use a new `--output` directory to rerun a replay.
+
+### Option 2. Collect and evaluate a fresh cohort
+
+Complete the clone setup above, configure GitHub, Gemini, and Neo4j credentials in `.env`, and have Git, Docker, Java, and Maven available. Start Neo4j with Graph Data Science and build the SemArc image:
 
 ```sh
-uv run --no-sync python run_pipeline.py reproduce-evaluations \
-  --archive results/evaluation-inputs.zip --study rq2 --output results/reproduced-rq2
+docker compose up -d --build --wait neo4j semarc
+uv sync --locked --no-install-project --extra genai
+uv run --no-sync python -m evaluation.fresh_run \
+  --candidates candidates.txt --cutoff 2026-01-01T00:00:00Z
 ```
 
-For a fresh cohort, use `uv run --no-sync python -m repo_selection --help` to see the screening and collection commands. Once you have repository exports and snapshot metadata, follow the [historical dataset pipeline](docs/pipeline-reference.md#run-the-complete-dataset-pipeline) to build and score graphs. Use `uv run --no-sync python -m evaluation.knowledge_transfer.transfer_judge --help` for the live judge's capture, prepare, run, and report commands. Live judging requires the `genai` Python extra and a Gemini key.
+Put one public GitHub software repository (`owner/repository`) per line in `candidates.txt`, or pass `--repo owner/repository` once per candidate. Choose a cutoff in the past. The script uses the existing eligibility screening and GitHub collector, builds fresh components and graphs, runs RepoAtlas and Truck-Factor, scores dashboard and file-level signal ablations, and requests new blinded Gemini judgments. Results go to `results/fresh_evaluation/`. Rerun with the same arguments to reuse completed checkpoints, or choose another `--output` for a separate run.
+
+The fresh run uses a newly selected cohort and current GitHub evidence. Its signal tables describe prediction changes, since fresh candidates have no historical maintainer labels. Use the ZIP replay to reproduce the published historical scores exactly. See the [pipeline reference](docs/pipeline-reference.md) for the underlying collection, graph, and scoring stages.
 
 ## Run the web application
 
