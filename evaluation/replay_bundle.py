@@ -1,4 +1,4 @@
-"""Restore the checksum-pinned evaluation bundle and replay its studies."""
+"""Restore the checksum-pinned evaluation ZIP and replay its published studies."""
 import argparse
 import csv
 from pathlib import Path, PurePosixPath
@@ -14,7 +14,7 @@ from zipfile import BadZipFile, ZipFile
 from evaluation.common import bindings, checksum, compare_csv_projection, compare_exports
 from evaluation.reference_sources import read, save
 
-BUNDLE_SHA256 = "6f2469240a35c5e3d36bbadf36745bd6e5e9e4512f0965d01cd00d13ea79a235"
+BUNDLE_SHA256 = "ec1415807ae05433c3b74d9806a528c0df9eb70dbd8a4112d8758ce1ba1c0c1e"
 
 
 def restore(archive, destination, expected):
@@ -92,13 +92,14 @@ def historical(inputs, output, *, dashboard, appendix):
         raise ValueError("Expected 128 dashboard benchmark snapshots")
     if dashboard:
         summary = signals.summarize_dashboard(rows)
-        destination = output / "rq2_signal_ablation"
-        reference.write_csv(destination / "dashboard/dashboard_per_repository.csv", rows, rows[0])
+        saved = inputs / "rq2_signal_ablation"
+        destination = output / saved.name / "dashboard"
+        reference.write_csv(destination / "dashboard_per_repository.csv", rows, rows[0])
         reference.write_csv(destination / "dashboard_summary.csv", summary, summary[0])
-        saved = inputs / destination.name
-        compare_exports(saved, destination, ("dashboard/dashboard_per_repository.csv", "dashboard_summary.csv"))
-        for name in ("signal_contributions.png", "dashboard/signal_contributions.pdf"):
-            shutil.copyfile(saved / name, destination / name)
+        compare_exports(saved / "dashboard", destination, ("dashboard_per_repository.csv",))
+        compare_exports(saved, destination, ("dashboard_summary.csv",))
+        shutil.copyfile(saved / "signal_contributions.png", destination / "signal_contributions.png")
+        shutil.copyfile(saved / "dashboard/signal_contributions.pdf", destination / "signal_contributions.pdf")
     if appendix:
         manifest = read(benchmark / "reference_manifest.json")
         ledger = read(benchmark / "recovery_ledger.json")
@@ -113,6 +114,8 @@ def historical(inputs, output, *, dashboard, appendix):
         reference.tables(destination, manifest, ordered, ledger)
         compare_exports(benchmark, destination, ("summary.json", "summary.csv", "per_repository.csv",
                                                   "activity_coverage.csv", "eligibility.csv"))
+        shutil.copyfile(benchmark / "report.md", destination / "report.md")
+        shutil.copytree(benchmark / "figures", destination / "figures")
     print(f"Verified {len(rows) // len(signals.SIGNALS)} historical snapshots", flush=True)
 
 
@@ -151,7 +154,7 @@ def coverage(inputs, output):
         pairs = [{**r, "method": LABELS[r["method"]]} for r in csv.DictReader(stream)
                  if r["name"] in names and r["date_label"] == "month_midpoint"
                  and r["method"] in ("knowledge", "truck_factor")]
-    paired = destination / "tables/repoAtlas_v_truckFactor.csv"
+    paired = knowledge.artifact_path(destination, "repoAtlas_v_truckFactor.csv")
     write_csv(paired, pairs, list(pairs[0]))
     compare_csv_projection(saved / "tables" / paired.name, paired)
     summary = []
@@ -168,39 +171,50 @@ def coverage(inputs, output):
     write_csv(destination / "tables/repoAtlas_v_truckFactor_summary.csv", summary, list(summary[0]))
     compare_exports(saved, destination, ("tables/repoAtlas_v_truckFactor_summary.csv",))
     render(chart_data(paired), destination / "figures/repoAtlas_v_truckFactor")
+    report = (saved / "report.md").read_text()
+    (destination / "report.md").write_text(report.replace("(tables/" + paired.name + ")", f"({paired.name})"))
     print(f"Verified {len(records)} Coverage snapshots", flush=True)
 
 
-def transfer(inputs, output):
-    from evaluation.knowledge_transfer import transfer_judge as judge, transfer_readiness as readiness
+def rescore(inputs, output):
+    from evaluation.bus_factor import identity_rescore
 
-    saved = inputs / "transfer_readiness"
-    destination = output / saved.name
-    for stage in ("tune", "heldout"):
-        studies = sorted((saved / stage).glob("*/manifest.json"))
-        if len(studies) != 5:
-            raise ValueError(f"Expected five archived {stage} transfer studies")
-        with tempfile.TemporaryDirectory(dir=output, prefix=".judgments-") as work:
-            work = Path(work)
-            for manifest in studies:
-                study = manifest.parent.name
-                generated = shutil.copytree(manifest.parent, work / study,
-                                            ignore=shutil.ignore_patterns("summary.json", "per_case.csv"))
-                judge.report(generated)
-                compare_exports(manifest.parent, generated, ("summary.json", "per_case.csv"))
-                out = destination / stage / study
-                out.mkdir(parents=True)
-                for name in ("summary.json", "per_case.csv"):
-                    shutil.copyfile(generated / name, out / name)
-            summary = readiness.aggregate(work, allow_pending=stage == "heldout")
-        save(destination / stage / "summary.json", summary)
-        compare_exports(saved / stage, destination / stage, ("summary.json",))
-        if stage == "tune":
-            selection = readiness.select(summary)
-            save(destination / "selection.json", selection)
-            compare_exports(saved, destination, ("selection.json",))
-    readiness.render(destination / "heldout/summary.json", destination / "heldout_comparison.png")
-    print(f"Verified transfer tuning and held-out judgments ({summary['methods']['readiness']['components']} held-out components)", flush=True)
+    coverage = inputs / "knowledge_coverage"
+    destination = output / coverage.name / "identity_rescore"
+    summary = identity_rescore.replay(coverage / "comparisons", destination)
+    compare_exports(coverage / destination.name, destination, ("per_repository.csv", "summary.json"))
+    print(f"Verified midpoint identity rescore on {summary['repository_count']} repositories", flush=True)
+    return destination / "per_repository.csv"
+
+
+def dashboard_cohorts(inputs, output, rescore_csv):
+    from evaluation.signal_abalation import dashboard_cohorts as cohorts
+
+    benchmark = inputs / "reference_comparison"
+    comparisons = inputs / "knowledge_coverage/comparisons"
+    saved = inputs / "rq2_signal_ablation"
+    dashboard = output / saved.name / "dashboard"
+    matched, collected = dashboard / "matched_cohort", dashboard / "collected_cohort"
+    saved_matched = saved / "dashboard_matched_cohort"
+    saved_collected = saved / "dashboard_collected_cohort"
+    matched_summary = cohorts.replay_matched(
+        rescore_csv, comparisons, benchmark, matched, reachability=benchmark / "reachability"
+    )
+    collected_summary = cohorts.replay_collected(read(saved_collected / "activity_counts.json"), collected)
+    for archive, destination in ((saved_matched, matched), (saved_collected, collected)):
+        compare_exports(archive, destination, ("dashboard_per_repository.csv", "dashboard_summary.csv"))
+    cohorts.render_matched(matched_summary, matched / "signal_contributions.png")
+    cohorts.render_collected(collected_summary, collected / "signal_contributions.png")
+    print("Verified matched and collected dashboard ablations (19 and 30 repositories)", flush=True)
+
+
+def transfer(inputs, output):
+    from evaluation.knowledge_transfer import transfer_readiness
+
+    study = "transfer_readiness"
+    saved = inputs / study
+    scored = transfer_readiness.replay(saved, output / study)
+    print(f"Verified historical transfer recommendations and frozen judgments ({scored} components)", flush=True)
 
 
 def run(inputs, output, study):
@@ -218,27 +232,31 @@ def run(inputs, output, study):
             if study in ("all", name):
                 print(f"Replaying {name}", flush=True)
                 replay(inputs, stage)
+        if study in ("all", "coverage", "rq2"):
+            rescore_csv = rescore(inputs, stage)
+        if study in ("all", "rq2"):
+            dashboard_cohorts(inputs, stage, rescore_csv)
         stage.rename(output)
     print(f"Verified evaluation results written to {output}", flush=True)
 
 
 def main(root, command, argv):
     parser = argparse.ArgumentParser(prog=f"run_pipeline.py {command}")
-    parser.add_argument("--inputs", type=Path, default=root / "results/evaluation_inputs")
-    parser.add_argument("--archive", default=str(root / "results/evaluation-inputs.zip"),
+    parser.add_argument("--inputs", type=Path, help="Directory for inputs restored from the evaluation ZIP")
+    parser.add_argument("--archive",
                         help="Path or HTTP(S) URL of the frozen evaluation ZIP")
     if command == "reproduce-evaluations":
         parser.add_argument("--output", type=Path, default=root / "results/reproduced_evaluations")
         parser.add_argument("--study", choices=("all", "historical", "coverage", "rq2", "transfer"),
-                            default="all", help="Study to replay. rq2 includes dashboard and file-level ablations.")
+                            default="all", help="Study to replay. rq2 includes all dashboard cohorts and file-level ablations.")
     args = parser.parse_args(argv)
-    args.inputs = args.inputs.resolve()
     try:
-        fetch(args.archive, args.inputs, BUNDLE_SHA256)
+        inputs = (args.inputs or root / "results/evaluation_inputs").resolve()
+        fetch(args.archive or str(root / "results/evaluation-inputs.zip"), inputs, BUNDLE_SHA256)
         if command == "reproduce-evaluations":
-            run(args.inputs, args.output.resolve(), args.study)
+            run(inputs, args.output.resolve(), args.study)
     except FileNotFoundError as error:
-        parser.exit(1, f"Missing evaluation file {error.filename}. Restore the archive into an empty --inputs directory.\n")
+        parser.exit(1, f"Missing evaluation input: {error.filename or error}\n")
     except (OSError, URLError, BadZipFile, ValueError, RuntimeError) as error:
         parser.exit(1, f"{error}\n")
     return 0
