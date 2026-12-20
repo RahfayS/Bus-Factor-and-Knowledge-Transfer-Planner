@@ -564,7 +564,7 @@ def dated_issue_links(prs,repository,cutoff):
 def build_case(spec,run,raw,side,rich,recovery,sources,history):
     cutoff=date(run['cutoff']);checkout=Path(spec['checkout']);reachable=set(git(checkout,'rev-list',run['snapshot']).decode().splitlines())
     evidence=reconstruct(raw,side,run['snapshot'],reachable,run['cutoff'])
-    if spec['cohort']=='collected_30' and (raw['metadata']['snapshot_sha']!=run['snapshot'] or date(raw['metadata']['cutoff'])!=cutoff):
+    if spec['cohort']!='historical' and (raw['metadata']['snapshot_sha']!=run['snapshot'] or date(raw['metadata']['cutoff'])!=cutoff):
         raise ValueError('Collected export does not match catalog snapshot/cutoff')
     files,baseline,native_sources=native_files(spec,run,evidence);file_set=set(files)
     impl,diagnostics=implementation(evidence,history,file_set)
@@ -852,11 +852,11 @@ def exports(records, *, evidence_dir=None):
         overlap.extend(base|x for x in r['overlap'])
     return {'per_repository_accuracy.csv':accuracy,'prediction_changes.csv':predictions,'signal_availability.csv':availability,'signal_overlap.csv':overlap}
 
-def prediction_summary(rows):
+def prediction_summary(rows, *, cohort="collected_30"):
     result=[]
     for policy in POLICIES:
         for variant in [k for k in CONFIGS if k!='full']+['maximal_estimable_subset']+['add_'+c for c in ADDITIONS]:
-            allrows=[r for r in rows if r['cohort']=='collected_30' and r['policy']==policy and r['variant']==variant]
+            allrows=[r for r in rows if r['cohort']==cohort and r['policy']==policy and r['variant']==variant]
             eligible=[r for r in allrows if r['eligible']];resolved=[r for r in eligible if r['resolved_identity_sets']]
             result.append({'policy':policy,'variant':variant,'eligible_n':len(eligible),'resolved_n':len(resolved),
                 'eligible_repositories':[r['name'] for r in eligible],'changed_n':sum(r['changed'] for r in eligible),
@@ -872,8 +872,8 @@ def tables(records, output=None):
     output = OUTPUT if output is None else output
     return write_tables(output, summaries(records), exports(records, evidence_dir=output/'evidence'))
 
-def write_tables(output, summary, data):
-    pred=prediction_summary(data['prediction_changes.csv'])
+def write_tables(output, summary, data, *, prediction_cohort="collected_30"):
+    pred=prediction_summary(data['prediction_changes.csv'], cohort=prediction_cohort)
     save(output/'accuracy_summary.json',summary);save(output/'prediction_summary.json',pred)
     for name,rows in data.items():csv_file(output/name,rows)
     csv_file(output/'prediction_summary.csv',pred)
@@ -1221,43 +1221,55 @@ def dashboard_score(counts, weights, record):
     return selection_metrics(selection, record["reference"], record["numeric_label"])
 
 
-def replay_dashboard(benchmark, *, reachability=None, check_snapshot=None):
+def dashboard_activity(benchmark, name, reachability, *, midpoint_only):
+    recovery = benchmark / "recovery" / name
+    bundle = read(recovery / "bundle.json")
+    raw_path = recovery / Path(bundle["raw_path"]).name
+    side_path = recovery / Path(bundle["side_path"]).name
+    raw_hash = sha(raw_path)
+    if (raw_hash, sha(side_path)) != tuple(
+        bundle["files"][bundle[key]] for key in ("raw_path", "side_path")
+    ):
+        raise ValueError(f"Input checksum changed for {name}")
+    raw, side = read(raw_path), read(side_path)
+    coverage(raw, side, raw_hash)
+    archived = read(reachability / f"{name}.json") if reachability is not None else None
+    for run in bundle["runs"]:
+        if midpoint_only and run["label"] != "month_midpoint":
+            continue
+        if archived is None:
+            checkout = benchmark / "checkouts" / Path(bundle["checkout"]).name
+            reachable = set(git(checkout, "rev-list", run["snapshot"]).decode().splitlines())
+        else:
+            reachable = set(archived[run["snapshot"]].splitlines())
+            if run["snapshot"] not in reachable:
+                raise ValueError(f"Invalid archived reachability for {name}/{run['label']}")
+        yield run, reconstruct(raw, side, run["snapshot"], reachable, run["cutoff"]).counts()
+
+
+def replay_dashboard(benchmark, *, reachability=None, check_snapshot=None,
+                     midpoint_references=None):
     rows = []
     ledger = read(benchmark / "recovery_ledger.json")
     for name, entry in sorted(ledger.items()):
-        if entry["status"] != "complete":
-            continue
-        recovery = benchmark / "recovery" / name
-        bundle = read(recovery / "bundle.json")
-        raw_path = recovery / Path(bundle["raw_path"]).name
-        side_path = recovery / Path(bundle["side_path"]).name
-        raw_hash = sha(raw_path)
-        if (raw_hash, sha(side_path)) != tuple(
-            bundle["files"][bundle[key]] for key in ("raw_path", "side_path")
+        if entry["status"] != "complete" or (
+            midpoint_references is not None and name not in midpoint_references
         ):
-            raise ValueError(f"Input checksum changed for {name}")
-        raw, side = read(raw_path), read(side_path)
-        coverage(raw, side, raw_hash)
-        archived = read(reachability / f"{name}.json") if reachability is not None else None
-        for run in bundle["runs"]:
+            continue
+        for run, counts in dashboard_activity(benchmark, name, reachability,
+                                              midpoint_only=midpoint_references is not None):
             date = run["label"]
             record = read(benchmark / "comparisons" / name / f"{date}.json")
             if record["status"] != "complete" or record["run"] != run:
                 raise ValueError(f"Benchmark snapshot differs for {name}/{date}")
-            if archived is None:
-                checkout = benchmark / "checkouts" / Path(bundle["checkout"]).name
-                reachable = set(git(checkout, "rev-list", run["snapshot"]).decode().splitlines())
-            else:
-                reachable = set(archived[run["snapshot"]].splitlines())
-                if run["snapshot"] not in reachable:
-                    raise ValueError(f"Invalid archived reachability for {name}/{date}")
-            evidence = reconstruct(raw, side, run["snapshot"], reachable, run["cutoff"])
-            counts = evidence.counts()
             full = dashboard_score(counts, DEFAULT_WEIGHTS, record)
             if full != record["metrics"]["default"]:
                 raise ValueError(f"Dashboard default replay_dashboard differs for {name}/{date}")
             if check_snapshot is not None:
                 check_snapshot(record, counts)
+            if midpoint_references is not None:
+                record = {**record, "reference": midpoint_references[name]}
+                full = dashboard_score(counts, DEFAULT_WEIGHTS, record)
             for weight, signal in SIGNALS.items():
                 ablated = dashboard_score(counts, {**DEFAULT_WEIGHTS, weight: 0.0}, record)
                 rows.append({
@@ -1273,6 +1285,11 @@ def replay_dashboard(benchmark, *, reachability=None, check_snapshot=None):
                     "ablated_identity_exclusion": ablated.get("developer_reason"),
                     "actor_set_changed": full["selected_actor_ids"] != ablated["selected_actor_ids"],
                 })
+                if midpoint_references is not None:
+                    rows[-1].update(
+                        full_unresolved_aliases=full["unresolved_email_identities"],
+                        ablated_unresolved_aliases=ablated["unresolved_email_identities"],
+                    )
     return rows
 
 
@@ -1317,7 +1334,7 @@ def dashboard_main(argv=None):
     rows = replay_dashboard(args.benchmark)
     summary = summarize_dashboard(rows)
     write_csv(args.output / "dashboard" / "dashboard_per_repository.csv", rows, rows[0])
-    write_csv(args.output / "dashboard_summary.csv", summary, summary[0])
+    write_csv(args.output / "dashboard" / "dashboard_summary.csv", summary, summary[0])
     print(f"Verified and scored {len(rows) // len(SIGNALS)} repository snapshots")
 
 
