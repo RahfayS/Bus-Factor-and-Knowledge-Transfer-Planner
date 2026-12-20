@@ -84,9 +84,6 @@ class LegacyFinder(importlib.abc.MetaPathFinder):
             canonical = 'evaluation.bus_factor.reference'
         elif fullname in {'evaluation.reproduce', 'evaluation.bus_factor.replay', 'evaluation.knowledge_transfer.replay'}:
             canonical = 'evaluation.replay_bundle'
-        elif fullname in {'evaluation.transfer_readiness_plot', 'evaluation.knowledge_transfer.transfer_readiness_plot'}:
-            canonical = 'evaluation.knowledge_transfer.transfer_readiness'
-            entry_exports = {'main': 'plot_main', 'render': 'render', 'RESULTS': 'RESULTS'}
         elif signal_package and (
             (len(submodules) == 1 and submodules[0] in SIGNAL_MODULES)
             or entry_exports is not None
