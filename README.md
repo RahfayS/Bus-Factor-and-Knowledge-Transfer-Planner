@@ -65,6 +65,8 @@ The judge rates whether eligible developers are plausible recipients of knowledg
 
 ## Run the evaluations
 
+The [BFSig replay](evaluation/bfsig/README.md) reruns the five-repository comparison, six-signal ablation, and standalone Truck-Factor baseline.
+
 ### Option 1. Reproduce the published results with the ZIP
 
 With Python 3.12 or newer and [uv](https://docs.astral.sh/uv/), run from the repository root:
