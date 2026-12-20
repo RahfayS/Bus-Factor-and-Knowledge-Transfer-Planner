@@ -1,88 +1,68 @@
-"""Run the RepoAtlas readiness experiment on frozen repository captures."""
+"""Run and report the 12-repository knowledge-transfer evaluation."""
 from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-import json
 from pathlib import Path
-import shutil
+from shutil import copyfile
 from statistics import mean
-import sys
+from tempfile import TemporaryDirectory
 import time
 
+from evaluation.common import compare_exports
 from evaluation.knowledge_transfer import transfer_judge as judge
+from evaluation.reference_sources import ROOT
 
 MODEL = "gemini-3.1-flash-lite"
-RESULTS = Path("results/evaluation/transfer_readiness")
 SETTINGS = dict(k=1, threshold=.1, seed=42, similarity_weight=1, coverage_weight=1)
-VARIANTS = {
-    "readiness_target_light": [.15, 0],
-    "readiness_target_strong": [.4, 0],
-    "readiness_target_semantic": [.15, .25],
-    "readiness_local": [1, 0, .5],
-    "readiness_balanced": [.4, .6, .35],
-    "readiness_relevance": [.8, .8, .15],
+READINESS_VARIANTS = {"readiness": [0, 0, 1]}
+
+LABELS = {
+    "readiness": "Recipient readiness",
+    "most_active": "Most-active baseline",
+    "contribution": "Largest contribution gain",
+    "coverage": "Largest relative coverage growth",
+    "combined": "Semantic similarity + coverage growth",
+    "random": "Seeded random",
 }
 
 
-def cached_judgments(directories):
-    records = {}
-    for directory in directories:
-        for path in sorted(directory.glob("*/*/judgment.json")):
-            saved = judge.read(path)
-            if saved["model"] == MODEL:
-                records[saved["request_sha256"]] = path
-    return records
+def evaluate(source, study, rpm):
+    data = judge.read(source)
+    settings = {**SETTINGS, "readiness_variants": READINESS_VARIANTS}
+    if not (study / "manifest.json").exists():
+        judge.prepare(data, study, **settings, use_rating_sentinel=True)
+    protocol = judge.read(study / "protocol.json")
+    if protocol["settings"] != settings or protocol["source_hash"] != judge.digest(data):
+        raise ValueError(f"Study settings or capture changed: {study}")
+    print(f"Scoring {study.name}", flush=True)
+    previous_pending = None
+    retries = 0
+    while True:
+        try:
+            judge.run(study, MODEL, rpm)
+            break
+        except Exception as error:
+            pending = tuple(judge.report(study)["pending_cases"])
+            retries = retries + 1 if pending == previous_pending else 1
+            previous_pending = pending
+            if retries == 3:
+                raise
+            print(f"{study.name}: {type(error).__name__}; retrying at {pending[:1]}", flush=True)
+            time.sleep(5)
+    print(f"{study.name}: {len(judge.report(study)['pending_cases'])} pending", flush=True)
 
 
-def evaluate(sources, output, variants, caches, rpm):
-    if not sources:
-        raise ValueError("No repository captures were supplied")
-    saved = cached_judgments(caches)
-    for source in sorted(sources):
-        data = judge.read(source)
-        study = output / data["repo"]
-        if not (study / "manifest.json").exists():
-            judge.prepare(data, study, **SETTINGS, readiness_variants=variants, use_rating_sentinel=True)
-        protocol = judge.read(study / "protocol.json")
-        if protocol["settings"] != {**SETTINGS, "readiness_variants": variants} or protocol["source_hash"] != judge.digest(data):
-            raise ValueError(f"Study settings or capture changed: {study}")
-        print(f"Scoring {study.name}", flush=True)
-        for case_path in study.glob("case-*"):
-            request = judge.read(case_path / "request.json")
-            cache_path = saved.get(judge.digest(request))
-            destination = case_path / "judgment.json"
-            if cache_path and not destination.exists():
-                judge.checked_judgment(cache_path, judge.read(case_path / "packet.json"), request, MODEL)
-                shutil.copyfile(cache_path, destination)
-        previous_pending = None
-        retries = 0
-        while True:
-            try:
-                judge.run(study, MODEL, rpm)
-                break
-            except Exception as error:
-                pending = tuple(judge.report(study)["pending_cases"])
-                retries = retries + 1 if pending == previous_pending else 1
-                previous_pending = pending
-                if retries == 3:
-                    raise
-                print(f"{study.name}: {type(error).__name__}; retrying at {pending[:1]}", flush=True)
-                time.sleep(5)
-        print(f"{study.name}: {len(judge.report(study)['pending_cases'])} pending", flush=True)
-
-
-def aggregate(directory, *, allow_pending=False):
+def aggregate(directory):
     grouped = defaultdict(list)
     repositories = {}
-    pending_cases = {}
     for path in sorted(directory.glob("*/summary.json")):
         summary = judge.read(path)
         repo = path.parent.name
-        if summary["models"] != [MODEL] or (summary["pending_cases"] and not allow_pending):
+        empty = not summary["models"] and not summary["per_case"] and summary["no_eligible_candidates"]
+        if ((summary["models"] != [MODEL] and not empty)
+                or summary["pending_cases"]):
             raise ValueError(f"Incomplete or incompatible study: {path}")
-        if summary["pending_cases"]:
-            pending_cases[repo] = summary["pending_cases"]
         repositories[repo] = {
             "empty_components": len(summary["no_eligible_candidates"]),
             "methods": summary["methods"],
@@ -100,186 +80,140 @@ def aggregate(directory, *, allow_pending=False):
             "mean_suitability": mean(scores) if scores else None,
             "abstentions": sum(row["abstentions"] for row in rows),
         }
-    result = {"repositories": repositories, "methods": metrics}
-    if pending_cases:
-        result["pending_cases"] = pending_cases
-    return result
+    return {"repositories": repositories, "methods": metrics}
 
 
-def select(tuning):
-    methods = tuning["methods"]
-    baseline = methods["most_active"]
-    for name in VARIANTS:
-        if methods[name]["components"] != baseline["components"]:
-            raise ValueError(f"Tuning cohorts differ: {name}")
-    improved = (name for name in VARIANTS if methods[name]["suitable"] > baseline["suitable"])
-    chosen = max(improved, key=lambda name: (methods[name]["suitable"], methods[name]["mean_suitability"]),
-                 default="most_active")
-    return {"method": chosen, "weights": VARIANTS.get(chosen, [0, 0, 1]),
-            "rule": "Improve suitable first picks over most active, using mean suitability to break ties."}
+def prepare_replay(saved, study):
+    copyfile(saved / "cohort.json", study / "cohort.json")
+    for source in sorted((saved / "judgments").iterdir()):
+        destination = study / "judgments" / source.name
+        protocol = judge.read(source / "protocol.json")
+        settings = protocol["settings"]
+        if settings != {**SETTINGS, "readiness_variants": READINESS_VARIANTS}:
+            raise ValueError(f"Historical transfer rule differs for {source.name}")
+        judge.prepare(judge.read(source / "capture.json"), destination,
+                      targets=protocol["targets"],
+                      use_rating_sentinel=protocol.get("use_rating_sentinel", False),
+                      **settings)
+        manifest = judge.read(source / "manifest.json")
+        if judge.read(destination / "manifest.json") != manifest:
+            raise ValueError(f"Regenerated transfer packets differ for {source.name}")
+        for case in manifest["cases"]:
+            judgment = source / case / "judgment.json"
+            if judgment.is_file():
+                copyfile(judgment, destination / case / judgment.name)
+
+
+def report(study, output):
+    cohort = judge.read(study / "cohort.json")
+    directories = study / "judgments"
+    wanted = {row["name"]: row for row in cohort}
+    if len(wanted) != 12:
+        raise ValueError("Expected the frozen 12-repository cohort")
+    processed = {path.parent.name for path in directories.glob("*/manifest.json")}
+    if processed != set(wanted):
+        raise ValueError(f"Expected all 12 repositories. Missing: {sorted(set(wanted) - processed)}")
+    no_candidate, total_cases = 0, 0
+    for name, row in wanted.items():
+        current = directories / name
+        manifest = judge.checked_study(current)
+        capture = judge.read(current / "capture.json")
+        if capture["provenance"]["snapshot"] != row["snapshot"]:
+            raise ValueError(f"Snapshot differs for {name}")
+        verified = judge.report(current)
+        if verified["pending_cases"] or verified["skipped_methods"]:
+            raise ValueError(f"Pending judgments or skipped strategies for {name}")
+        if verified["models"] not in ([], [MODEL]):
+            raise ValueError(f"Unexpected judge model for {name}")
+        total_cases += len(manifest["cases"])
+        no_candidate += len(verified["no_eligible_candidates"])
+    summary = aggregate(directories)
+    methods = summary["methods"]
+    scored = total_cases - no_candidate
+    if not scored or set(methods) != set(LABELS) or any(value["components"] != scored for value in methods.values()):
+        raise ValueError("The strategies do not share an identical scored cohort")
+    overlap = [row["repository"] for row in cohort if row["used_in_original_tuning"]]
+    eligibility_note = ("One component had no eligible recipient." if no_candidate == 1
+                        else f"{no_candidate} components had no eligible recipient.")
+    lines = [
+        r"\begin{table*}[t]",
+        r"\centering",
+        r"\small",
+        rf"\caption{{Knowledge-transfer recommendation strategies on the reconstructed historical cohort. "
+        rf"We processed {len(cohort)} repositories and scored {scored} components. "
+        rf"{eligibility_note} A suitable first recommendation "
+        r"scored at least 4 out of 5. Abstentions are included in the suitability-rate denominator.}",
+        r"\label{tab:historical-knowledge-transfer}",
+        r"\begin{tabular}{lrrrr}",
+        r"\hline",
+        r"Strategy & Suitable first picks & Suitability rate & Mean score (out of 5) & Abstentions \\",
+        r"\hline",
+    ]
+    best = max(row["suitable"] for row in methods.values())
+    for key, label in LABELS.items():
+        data = methods[key]
+        suitable = data["suitable"]
+        rate = fr"{100 * suitable / scored:.1f}\%"
+        count = f"{suitable}/{scored}"
+        score = f"{data['mean_suitability']:.2f}" if data["mean_suitability"] is not None else "--"
+        if suitable == best:
+            count, rate = fr"\textbf{{{count}}}", fr"\textbf{{{rate}}}"
+        lines.append(f"{label} & {count} & {rate} & {score} & {data['abstentions']}" + r" \\")
+    lines.extend([r"\hline", r"\end{tabular}", r"\end{table*}"])
+    output.mkdir(parents=True, exist_ok=True)
+    path = output / "recommendation_strategies.tex"
+    path.write_text("\n".join(lines) + "\n")
+    judge.write(output / "verified_summary.json", {**summary, "cohort_repositories": len(cohort),
+                "total_components": total_cases, "scored_components": scored,
+                "no_eligible_components": no_candidate, "original_tuning_overlap": overlap})
+    return scored
+
+
+def replay(saved, output):
+    """Rebuild and verify the published transfer results from archived judgments."""
+    if output.exists():
+        raise ValueError(f"Replay output already exists. Choose another --output directory ({output})")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent, prefix=".transfer-replay-") as directory:
+        work = Path(directory)
+        study, destination = work / "study", work / "results"
+        study.mkdir()
+        prepare_replay(saved, study)
+        scored = report(study, destination)
+        for summary in sorted((study / "judgments").glob("*/summary.json")):
+            generated = summary.parent
+            compare_exports(saved / "judgments" / generated.name, generated, ("summary.json", "per_case.csv"))
+            result = destination / "judgments" / generated.name
+            result.mkdir(parents=True)
+            for name in ("summary.json", "per_case.csv"):
+                copyfile(generated / name, result / name)
+        compare_exports(saved, destination, ("verified_summary.json", "recommendation_strategies.tex"))
+        for name in ("cohort.json", "method.md", "final-suitability-492.png"):
+            copyfile(saved / name, destination / name)
+        destination.rename(output)
+    return scored
 
 
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
-    if argv[:1] == ["plot"]:
-        plot_main(argv[1:])
-        return
-    parser = argparse.ArgumentParser(description=__doc__, epilog="Use plot --help to render the held-out figure.")
-    parser.add_argument("stage", choices=["tune", "heldout"])
-    parser.add_argument("--root", type=Path, default=RESULTS)
-    parser.add_argument("--captures", type=Path)
-    parser.add_argument("--cache", type=Path, action="append", default=[])
-    parser.add_argument("--rpm", type=float, default=18)
-    parser.add_argument("--report-only", action="store_true",
-                        help="Validate saved held-out judgments and rebuild the aggregate offline")
+    from evaluation.replay_bundle import BUNDLE_SHA256, fetch
+
+    parser = argparse.ArgumentParser(description="Reproduce the published 12-repository transfer scores offline.")
+    parser.add_argument("--archive", default=str(ROOT / "results/evaluation-inputs.zip"),
+                        help="Path or HTTPS URL of the frozen evaluation ZIP")
+    parser.add_argument("--inputs", type=Path, default=ROOT / "results/evaluation_inputs")
+    parser.add_argument("--output", type=Path, default=ROOT / "results/reproduced_transfer_readiness")
+    parser.add_argument("--root", type=Path, help="Report an already prepared local judgment directory")
     args = parser.parse_args(argv)
-    output = args.root / args.stage
-    selection_path = args.root / "selection.json"
-    if args.report_only:
-        if args.stage != "heldout":
-            parser.error("--report-only requires the heldout stage")
-        for manifest in sorted(output.glob("*/manifest.json")):
-            judge.report(manifest.parent)
-        summary = aggregate(output, allow_pending=True)
-        judge.write(output / "summary.json", summary)
-        print(json.dumps(summary, indent=2))
+    if args.root is not None:
+        print(f"Verified {report(args.root, args.root)} scored components")
         return
-
-    captures = args.captures
-    if args.stage == "tune" and captures is None:
-        parser.error("the tune stage requires --captures")
-    if args.stage == "tune":
-        sources = sorted(captures.glob("*/capture.json"))
-    else:
-        sources = sorted((captures or args.root / "captures").glob("*.json"))
-    if args.stage == "tune":
-        variants = VARIANTS
-    else:
-        selection = judge.read(selection_path)
-        tuning = aggregate(args.root / "tune")
-        if selection != select(tuning):
-            raise ValueError("Frozen selection differs from tuning results")
-        if {judge.read(source)["repo"] for source in sources} & tuning["repositories"].keys():
-            raise ValueError("Held-out repositories overlap with tuning repositories")
-        variants = {"readiness": selection["weights"]}
-    evaluate(sources, output, variants, args.cache, args.rpm)
-    summary = aggregate(output)
-    judge.write(output / "summary.json", summary)
-    if args.stage == "tune":
-        selection = select(summary)
-        if selection_path.exists() and selection != judge.read(selection_path):
-            raise ValueError("Tuning results differ from the frozen selection")
-        judge.write(selection_path, selection)
-    print(json.dumps(summary["methods"], indent=2))
-
-
-# Held-out comparison figure
-
-READINESS_COLOR = "#00786d"
-TEXT_COLOR = "#172638"
-MUTED_COLOR = "#475569"
-METHODS = {
-    "readiness": ("Recipient readiness", READINESS_COLOR),
-    "random": ("Seeded random", "#63758a"),
-    "coverage": ("Relative coverage growth", "#6c4a8b"),
-    "combined": ("Similarity + coverage growth", "#9a601b"),
-}
-REPOSITORY_LABELS = {
-    "eval-20261201-CLIUtils-CLI11": "CLI11",
-    "eval-20261201-TooTallNate-Java-WebSocket": "Java-WebSocket",
-    "eval-20261201-pypa-build": "pypa-build",
-    "eval-20261201-pallets-click": "click",
-    "eval-20261201-python-poetry-poetry-core": "poetry-core",
-}
-
-
-def render(summary_path: Path, output: Path) -> None:
-    from matplotlib.backends.backend_agg import FigureCanvasAgg
-    from matplotlib.figure import Figure
-    from matplotlib.ticker import PercentFormatter
-
-    summary = json.loads(summary_path.read_text(encoding="utf-8"))
-    methods = summary["methods"]
-    repositories = summary["repositories"]
-    total = methods["readiness"]["components"]
-
-    height = 4.8 + .65 * max(0, len(repositories) - 3)
-    figure = Figure(figsize=(12, height), dpi=180, facecolor="white")
-    FigureCanvasAgg(figure)
-    bars = figure.add_axes((.22, .15, .30437, .60))
-    by_repo = figure.add_axes((.69052, .19, .24948, .56))
-
-    # Keep ties in the order defined above.
-    ordered_methods = sorted(
-        METHODS, key=lambda method: methods[method]["suitable"] / methods[method]["components"],
-        reverse=True,
-    )
-    for row, method in enumerate(ordered_methods):
-        label, color = METHODS[method]
-        suitable = methods[method]["suitable"]
-        components = methods[method]["components"]
-        rate = suitable / components
-        bars.barh(row, rate, height=.57, color=color)
-        bars.text(rate + .018, row, f"{suitable}/{components} · {rate:.1%}",
-                  va="center", fontsize=9, color=TEXT_COLOR)
-    bars.set_yticks(range(len(ordered_methods)), [METHODS[m][0] for m in ordered_methods])
-    bars.set_ylim(len(ordered_methods) - .35, -.65)
-    bars.set_xlim(0, .85)
-    bars.tick_params(axis="y", labelsize=9, labelcolor=MUTED_COLOR, pad=4)
-    bars.set_title("All held-out components", loc="left", fontweight="bold", pad=12)
-
-    for index, method in enumerate(ordered_methods):
-        label, color = METHODS[method]
-        offset = (index - (len(ordered_methods) - 1) / 2) * .18
-        results = [repo["methods"][method] for repo in repositories.values()]
-        rates = [result["suitable_fraction_all"] for result in results]
-        positions = [row + offset for row in range(len(repositories))]
-        by_repo.scatter(rates, positions, label=label, color=color, s=38,
-                        edgecolors="white", linewidths=.7, zorder=3)
-        for rate, position, result in zip(rates, positions, results):
-            cases = result["cases"]
-            by_repo.annotate(
-                f"{round(rate * cases)}/{cases}", (rate, position), xytext=(6, 0),
-                textcoords="offset points", va="center", fontsize=8, color=TEXT_COLOR,
-            )
-    by_repo.set_yticks(range(len(repositories)),
-                       [REPOSITORY_LABELS.get(repo, repo) for repo in repositories])
-    by_repo.set_ylim(len(repositories) - .4, -.55)
-    by_repo.set_xlim(-.045, .90)
-    by_repo.tick_params(axis="y", labelsize=9, pad=10)
-    by_repo.set_title("Suitability by repository", loc="left", fontweight="bold", pad=12)
-    by_repo.legend(loc="upper center", bbox_to_anchor=(.5, -.115), ncols=2,
-                   fontsize=8, frameon=False, handletextpad=.3, columnspacing=1)
-
-    for axis in (bars, by_repo):
-        axis.set_xticks([0, .25, .5, .75])
-        axis.xaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=0))
-        axis.tick_params(axis="both", length=0)
-        axis.tick_params(axis="x", labelsize=10, labelcolor=MUTED_COLOR, pad=7)
-        axis.set_axisbelow(True)
-        axis.grid(axis="x", color="#e2e8f0", linewidth=.8)
-        for spine in axis.spines.values():
-            spine.set_visible(False)
-
-    figure.text(.055, .91, "Knowledge transfer first-pick suitability",
-                fontsize=20, fontweight="bold", color=TEXT_COLOR)
-    figure.text(.055, .84, (f"Blinded top-1 evaluation  •  {len(repositories)} held-out repositories"
-                           f"  •  {total} components"), fontsize=11, color=MUTED_COLOR)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(output)
-
-
-def plot_main(argv=None) -> None:
-    parser = argparse.ArgumentParser(description="Recreate the held-out readiness figure from its saved summary.")
-    parser.add_argument("--summary", type=Path, default=RESULTS / "heldout" / "summary.json")
-    parser.add_argument("--output", type=Path, default=RESULTS / "heldout_comparison.png")
-    args = parser.parse_args(argv)
-    render(args.summary, args.output)
+    try:
+        fetch(args.archive, args.inputs, BUNDLE_SHA256)
+        scored = replay(args.inputs / "transfer_readiness", args.output)
+    except (OSError, ValueError, RuntimeError) as error:
+        parser.exit(1, f"{error}\n")
+    print(f"Verified {scored} scored components. Results written to {args.output}")
 
 
 if __name__ == "__main__":
-    module_name = __spec__.name.rsplit(".", 1)[-1] if __spec__ else ""
-    if module_name == "transfer_readiness_plot":
-        plot_main()
-    else:
-        main()
+    main()
