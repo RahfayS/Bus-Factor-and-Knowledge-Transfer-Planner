@@ -1,0 +1,8003 @@
+{
+ "weights": {
+  "commits": 5.0,
+  "prs_opened": 4.0,
+  "merges": 4.0,
+  "reviews": 3.0,
+  "pr_comments": 2.0,
+  "issue_comments": 1.0,
+  "review_comments": 0.0
+ },
+ "repositories": [
+  {
+   "repo": "astropy/astropy",
+   "since": "2025-06-18T04:16:17.847201+00:00",
+   "split": "2026-06-18T04:16:17.847201+00:00",
+   "until": "2026-12-18T04:16:17.847201+00:00",
+   "train_events": 14217,
+   "test_events": 8510,
+   "events_by_signal": {
+    "commits": 1845,
+    "pr_comments": 6963,
+    "issue_comments": 2207,
+    "reviews": 4341,
+    "review_comments": 3540,
+    "merges": 1676,
+    "prs_opened": 2155
+   },
+   "people": 461
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "since": "2025-06-21T01:05:09.344153+00:00",
+   "split": "2026-06-21T01:05:09.344153+00:00",
+   "until": "2026-12-21T01:05:09.344153+00:00",
+   "train_events": 2390,
+   "test_events": 1045,
+   "events_by_signal": {
+    "commits": 392,
+    "pr_comments": 677,
+    "reviews": 817,
+    "review_comments": 793,
+    "issue_comments": 351,
+    "merges": 197,
+    "prs_opened": 208
+   },
+   "people": 123
+  },
+  {
+   "repo": "pallets/click",
+   "since": "2025-06-18T03:50:28.799481+00:00",
+   "split": "2026-06-18T03:50:28.799481+00:00",
+   "until": "2026-12-18T03:50:28.799481+00:00",
+   "train_events": 3302,
+   "test_events": 1344,
+   "events_by_signal": {
+    "commits": 406,
+    "pr_comments": 998,
+    "issue_comments": 1714,
+    "merges": 272,
+    "reviews": 266,
+    "review_comments": 291,
+    "prs_opened": 699
+   },
+   "people": 524
+  },
+  {
+   "repo": "psf/black",
+   "since": "2025-06-21T00:59:57.173250+00:00",
+   "split": "2026-06-21T00:59:57.173250+00:00",
+   "until": "2026-12-21T00:59:57.173250+00:00",
+   "train_events": 1851,
+   "test_events": 2796,
+   "events_by_signal": {
+    "commits": 505,
+    "issue_comments": 690,
+    "pr_comments": 1107,
+    "merges": 609,
+    "reviews": 548,
+    "review_comments": 396,
+    "prs_opened": 792
+   },
+   "people": 531
+  },
+  {
+   "repo": "pypa/build",
+   "since": "2025-06-21T01:04:25.619846+00:00",
+   "split": "2026-06-21T01:04:25.619846+00:00",
+   "until": "2026-12-21T01:04:25.619846+00:00",
+   "train_events": 1058,
+   "test_events": 1162,
+   "events_by_signal": {
+    "commits": 212,
+    "pr_comments": 451,
+    "merges": 299,
+    "reviews": 552,
+    "prs_opened": 283,
+    "review_comments": 237,
+    "issue_comments": 186
+   },
+   "people": 104
+  },
+  {
+   "repo": "pypa/pip",
+   "since": "2025-06-21T01:02:00.874475+00:00",
+   "split": "2026-06-21T01:02:00.874475+00:00",
+   "until": "2026-12-21T01:02:00.874475+00:00",
+   "train_events": 4463,
+   "test_events": 2330,
+   "events_by_signal": {
+    "commits": 811,
+    "pr_comments": 2111,
+    "merges": 423,
+    "reviews": 926,
+    "review_comments": 779,
+    "issue_comments": 1026,
+    "prs_opened": 717
+   },
+   "people": 444
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "since": "2025-06-21T00:56:15.879150+00:00",
+   "split": "2026-06-21T00:56:15.879150+00:00",
+   "until": "2026-12-21T00:56:15.879150+00:00",
+   "train_events": 5572,
+   "test_events": 4453,
+   "events_by_signal": {
+    "commits": 792,
+    "pr_comments": 1930,
+    "issue_comments": 2152,
+    "reviews": 1817,
+    "review_comments": 1176,
+    "merges": 840,
+    "prs_opened": 1318
+   },
+   "people": 981
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "since": "2025-06-21T01:05:56.074004+00:00",
+   "split": "2026-06-21T01:05:56.074004+00:00",
+   "until": "2026-12-21T01:05:56.074004+00:00",
+   "train_events": 573,
+   "test_events": 392,
+   "events_by_signal": {
+    "commits": 205,
+    "pr_comments": 229,
+    "merges": 99,
+    "reviews": 114,
+    "prs_opened": 159,
+    "review_comments": 64,
+    "issue_comments": 95
+   },
+   "people": 126
+  },
+  {
+   "repo": "scipy/scipy",
+   "since": "2025-06-21T01:07:22.745355+00:00",
+   "split": "2026-06-21T01:07:22.745355+00:00",
+   "until": "2026-12-21T01:07:22.745355+00:00",
+   "train_events": 19650,
+   "test_events": 12980,
+   "events_by_signal": {
+    "commits": 2934,
+    "pr_comments": 8970,
+    "reviews": 5684,
+    "review_comments": 5864,
+    "issue_comments": 3978,
+    "merges": 2166,
+    "prs_opened": 3034
+   },
+   "people": 1124
+  },
+  {
+   "repo": "tox-dev/tox",
+   "since": "2025-06-18T04:10:13.408519+00:00",
+   "split": "2026-06-18T04:10:13.408519+00:00",
+   "until": "2026-12-18T04:10:13.408519+00:00",
+   "train_events": 1486,
+   "test_events": 2247,
+   "events_by_signal": {
+    "commits": 878,
+    "reviews": 275,
+    "merges": 893,
+    "review_comments": 49,
+    "pr_comments": 202,
+    "issue_comments": 588,
+    "prs_opened": 848
+   },
+   "people": 233
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "since": "2025-06-18T04:06:53.226265+00:00",
+   "split": "2026-06-18T04:06:53.226265+00:00",
+   "until": "2026-12-18T04:06:53.226265+00:00",
+   "train_events": 1486,
+   "test_events": 1301,
+   "events_by_signal": {
+    "commits": 178,
+    "pr_comments": 453,
+    "reviews": 472,
+    "review_comments": 205,
+    "issue_comments": 774,
+    "merges": 221,
+    "prs_opened": 484
+   },
+   "people": 396
+  }
+ ],
+ "summary": [
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 606,
+   "top1_hit_pct": 26.4,
+   "precision_pct": 24.8,
+   "recall_pct": 17.5,
+   "f1_pct": 19.3,
+   "coverage_pct": 75.9
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 606,
+   "top1_hit_pct": 25.9,
+   "precision_pct": 26.6,
+   "recall_pct": 19.5,
+   "f1_pct": 21.0,
+   "coverage_pct": 75.9
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 606,
+   "top1_hit_pct": 34.8,
+   "precision_pct": 34.4,
+   "recall_pct": 32.1,
+   "f1_pct": 30.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 460,
+   "top1_hit_pct": 34.8,
+   "precision_pct": 32.6,
+   "recall_pct": 23.1,
+   "f1_pct": 25.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 460,
+   "top1_hit_pct": 34.1,
+   "precision_pct": 35.0,
+   "recall_pct": 25.7,
+   "f1_pct": 27.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 460,
+   "top1_hit_pct": 34.3,
+   "precision_pct": 33.0,
+   "recall_pct": 29.1,
+   "f1_pct": 28.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -4.1,
+    3.3
+   ],
+   "f1_pct": [
+    0.2,
+    5.6
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    4.8,
+    11.9
+   ],
+   "f1_pct": [
+    8.2,
+    14.2
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    5.1,
+    12.4
+   ],
+   "f1_pct": [
+    6.6,
+    12.6
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 752,
+   "top1_hit_pct": 23.9,
+   "precision_pct": 21.3,
+   "recall_pct": 7.9,
+   "f1_pct": 10.1,
+   "coverage_pct": 74.6
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 752,
+   "top1_hit_pct": 23.4,
+   "precision_pct": 24.6,
+   "recall_pct": 10.0,
+   "f1_pct": 12.2,
+   "coverage_pct": 74.6
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 752,
+   "top1_hit_pct": 40.2,
+   "precision_pct": 40.2,
+   "recall_pct": 21.0,
+   "f1_pct": 24.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 561,
+   "top1_hit_pct": 32.1,
+   "precision_pct": 28.6,
+   "recall_pct": 10.6,
+   "f1_pct": 13.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 561,
+   "top1_hit_pct": 31.4,
+   "precision_pct": 32.9,
+   "recall_pct": 13.4,
+   "f1_pct": 16.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 561,
+   "top1_hit_pct": 45.3,
+   "precision_pct": 45.5,
+   "recall_pct": 22.9,
+   "f1_pct": 27.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    9.4,
+    17.1
+   ],
+   "f1_pct": [
+    11.0,
+    16.1
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    13.2,
+    19.7
+   ],
+   "f1_pct": [
+    12.2,
+    15.9
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    13.7,
+    20.1
+   ],
+   "f1_pct": [
+    10.2,
+    13.6
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 759,
+   "top1_hit_pct": 34.3,
+   "precision_pct": 30.9,
+   "recall_pct": 9.2,
+   "f1_pct": 13.0,
+   "coverage_pct": 74.7
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 759,
+   "top1_hit_pct": 33.3,
+   "precision_pct": 34.6,
+   "recall_pct": 11.0,
+   "f1_pct": 15.0,
+   "coverage_pct": 74.7
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 759,
+   "top1_hit_pct": 55.1,
+   "precision_pct": 55.2,
+   "recall_pct": 21.8,
+   "f1_pct": 27.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 567,
+   "top1_hit_pct": 45.9,
+   "precision_pct": 41.4,
+   "recall_pct": 12.3,
+   "f1_pct": 17.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 567,
+   "top1_hit_pct": 44.6,
+   "precision_pct": 46.4,
+   "recall_pct": 14.7,
+   "f1_pct": 20.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 567,
+   "top1_hit_pct": 57.7,
+   "precision_pct": 57.3,
+   "recall_pct": 22.0,
+   "f1_pct": 28.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    8.1,
+    15.9
+   ],
+   "f1_pct": [
+    9.3,
+    13.3
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    17.4,
+    24.2
+   ],
+   "f1_pct": [
+    13.0,
+    16.6
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    18.4,
+    25.0
+   ],
+   "f1_pct": [
+    11.1,
+    14.5
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "method": "Baseline (DOA)",
+   "files": 438,
+   "top1_hit_pct": 13.9,
+   "precision_pct": 14.0,
+   "recall_pct": 11.5,
+   "f1_pct": 12.2,
+   "coverage_pct": 71.2
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "method": "Commits only",
+   "files": 438,
+   "top1_hit_pct": 13.5,
+   "precision_pct": 14.2,
+   "recall_pct": 12.6,
+   "f1_pct": 12.7,
+   "coverage_pct": 71.2
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "method": "Multi-signal",
+   "files": 438,
+   "top1_hit_pct": 20.1,
+   "precision_pct": 19.5,
+   "recall_pct": 23.7,
+   "f1_pct": 19.8,
+   "coverage_pct": 98.9
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 312,
+   "top1_hit_pct": 19.6,
+   "precision_pct": 19.7,
+   "recall_pct": 16.1,
+   "f1_pct": 17.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners (shared files)",
+   "method": "Commits only",
+   "files": 312,
+   "top1_hit_pct": 18.9,
+   "precision_pct": 19.9,
+   "recall_pct": 17.7,
+   "f1_pct": 17.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners (shared files)",
+   "method": "Multi-signal",
+   "files": 312,
+   "top1_hit_pct": 24.0,
+   "precision_pct": 24.1,
+   "recall_pct": 29.5,
+   "f1_pct": 24.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    0.0,
+    8.7
+   ],
+   "f1_pct": [
+    3.6,
+    10.9
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    3.0,
+    9.6
+   ],
+   "f1_pct": [
+    4.7,
+    10.5
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    3.0,
+    10.0
+   ],
+   "f1_pct": [
+    4.4,
+    10.1
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 83,
+   "top1_hit_pct": 67.5,
+   "precision_pct": 66.3,
+   "recall_pct": 66.1,
+   "f1_pct": 64.9,
+   "coverage_pct": 94.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 83,
+   "top1_hit_pct": 71.1,
+   "precision_pct": 71.6,
+   "recall_pct": 72.1,
+   "f1_pct": 70.2,
+   "coverage_pct": 94.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 83,
+   "top1_hit_pct": 22.9,
+   "precision_pct": 22.9,
+   "recall_pct": 27.9,
+   "f1_pct": 24.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 78,
+   "top1_hit_pct": 71.8,
+   "precision_pct": 70.5,
+   "recall_pct": 70.3,
+   "f1_pct": 69.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 78,
+   "top1_hit_pct": 75.6,
+   "precision_pct": 76.2,
+   "recall_pct": 76.7,
+   "f1_pct": 74.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 78,
+   "top1_hit_pct": 20.5,
+   "precision_pct": 20.5,
+   "recall_pct": 25.9,
+   "f1_pct": 22.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -65.4,
+    -37.2
+   ],
+   "f1_pct": [
+    -59.9,
+    -33.4
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -59.0,
+    -30.1
+   ],
+   "f1_pct": [
+    -54.3,
+    -26.1
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    -62.7,
+    -33.7
+   ],
+   "f1_pct": [
+    -59.1,
+    -32.5
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 98,
+   "top1_hit_pct": 28.6,
+   "precision_pct": 26.5,
+   "recall_pct": 14.1,
+   "f1_pct": 17.6,
+   "coverage_pct": 90.8
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 98,
+   "top1_hit_pct": 28.6,
+   "precision_pct": 30.7,
+   "recall_pct": 17.5,
+   "f1_pct": 20.5,
+   "coverage_pct": 90.8
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 98,
+   "top1_hit_pct": 73.5,
+   "precision_pct": 73.0,
+   "recall_pct": 58.3,
+   "f1_pct": 61.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 89,
+   "top1_hit_pct": 31.5,
+   "precision_pct": 29.2,
+   "recall_pct": 15.5,
+   "f1_pct": 19.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 89,
+   "top1_hit_pct": 31.5,
+   "precision_pct": 33.8,
+   "recall_pct": 19.3,
+   "f1_pct": 22.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 89,
+   "top1_hit_pct": 79.8,
+   "precision_pct": 78.7,
+   "recall_pct": 62.5,
+   "f1_pct": 65.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    38.2,
+    58.4
+   ],
+   "f1_pct": [
+    36.7,
+    56.0
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    35.7,
+    54.1
+   ],
+   "f1_pct": [
+    34.4,
+    52.6
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    35.7,
+    54.1
+   ],
+   "f1_pct": [
+    31.6,
+    49.8
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 98,
+   "top1_hit_pct": 71.4,
+   "precision_pct": 70.9,
+   "recall_pct": 33.5,
+   "f1_pct": 44.5,
+   "coverage_pct": 90.8
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 98,
+   "top1_hit_pct": 74.5,
+   "precision_pct": 77.4,
+   "recall_pct": 37.2,
+   "f1_pct": 48.7,
+   "coverage_pct": 90.8
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 98,
+   "top1_hit_pct": 89.8,
+   "precision_pct": 89.8,
+   "recall_pct": 46.2,
+   "f1_pct": 58.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 89,
+   "top1_hit_pct": 78.7,
+   "precision_pct": 78.1,
+   "recall_pct": 36.8,
+   "f1_pct": 49.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 89,
+   "top1_hit_pct": 82.0,
+   "precision_pct": 85.2,
+   "recall_pct": 41.0,
+   "f1_pct": 53.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 89,
+   "top1_hit_pct": 94.4,
+   "precision_pct": 93.8,
+   "recall_pct": 48.2,
+   "f1_pct": 61.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    9.0,
+    24.7
+   ],
+   "f1_pct": [
+    6.7,
+    17.8
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    11.2,
+    26.5
+   ],
+   "f1_pct": [
+    9.1,
+    20.3
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    9.2,
+    22.4
+   ],
+   "f1_pct": [
+    5.3,
+    14.9
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 84,
+   "top1_hit_pct": 33.3,
+   "precision_pct": 32.1,
+   "recall_pct": 22.2,
+   "f1_pct": 25.2,
+   "coverage_pct": 73.8
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 84,
+   "top1_hit_pct": 40.5,
+   "precision_pct": 40.7,
+   "recall_pct": 25.2,
+   "f1_pct": 29.7,
+   "coverage_pct": 73.8
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 84,
+   "top1_hit_pct": 54.8,
+   "precision_pct": 59.1,
+   "recall_pct": 50.0,
+   "f1_pct": 49.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 62,
+   "top1_hit_pct": 45.2,
+   "precision_pct": 43.5,
+   "recall_pct": 30.1,
+   "f1_pct": 34.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 62,
+   "top1_hit_pct": 54.8,
+   "precision_pct": 55.1,
+   "recall_pct": 34.2,
+   "f1_pct": 40.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 62,
+   "top1_hit_pct": 69.4,
+   "precision_pct": 72.3,
+   "recall_pct": 58.9,
+   "f1_pct": 59.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    12.9,
+    35.5
+   ],
+   "f1_pct": [
+    16.4,
+    34.7
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    13.1,
+    31.0
+   ],
+   "f1_pct": [
+    16.9,
+    32.4
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    4.8,
+    22.6
+   ],
+   "f1_pct": [
+    13.0,
+    27.6
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 82,
+   "top1_hit_pct": 31.7,
+   "precision_pct": 28.7,
+   "recall_pct": 10.0,
+   "f1_pct": 14.2,
+   "coverage_pct": 73.2
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 82,
+   "top1_hit_pct": 35.4,
+   "precision_pct": 34.8,
+   "recall_pct": 11.5,
+   "f1_pct": 16.6,
+   "coverage_pct": 73.2
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 82,
+   "top1_hit_pct": 51.2,
+   "precision_pct": 51.7,
+   "recall_pct": 29.6,
+   "f1_pct": 33.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 60,
+   "top1_hit_pct": 43.3,
+   "precision_pct": 39.2,
+   "recall_pct": 13.7,
+   "f1_pct": 19.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 60,
+   "top1_hit_pct": 48.3,
+   "precision_pct": 47.5,
+   "recall_pct": 15.7,
+   "f1_pct": 22.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 60,
+   "top1_hit_pct": 66.7,
+   "precision_pct": 66.4,
+   "recall_pct": 35.4,
+   "f1_pct": 41.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    13.3,
+    35.0
+   ],
+   "f1_pct": [
+    14.1,
+    30.4
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    11.0,
+    28.0
+   ],
+   "f1_pct": [
+    12.3,
+    25.8
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    8.5,
+    24.4
+   ],
+   "f1_pct": [
+    10.8,
+    23.0
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 86,
+   "top1_hit_pct": 44.2,
+   "precision_pct": 40.7,
+   "recall_pct": 13.0,
+   "f1_pct": 18.9,
+   "coverage_pct": 74.4
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 86,
+   "top1_hit_pct": 50.0,
+   "precision_pct": 49.0,
+   "recall_pct": 15.6,
+   "f1_pct": 22.6,
+   "coverage_pct": 74.4
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 86,
+   "top1_hit_pct": 72.1,
+   "precision_pct": 75.7,
+   "recall_pct": 36.8,
+   "f1_pct": 45.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 64,
+   "top1_hit_pct": 59.4,
+   "precision_pct": 54.7,
+   "recall_pct": 17.5,
+   "f1_pct": 25.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 64,
+   "top1_hit_pct": 67.2,
+   "precision_pct": 65.9,
+   "recall_pct": 21.0,
+   "f1_pct": 30.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 64,
+   "top1_hit_pct": 90.6,
+   "precision_pct": 91.7,
+   "recall_pct": 42.3,
+   "f1_pct": 52.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    20.3,
+    42.2
+   ],
+   "f1_pct": [
+    19.7,
+    34.5
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    18.6,
+    38.4
+   ],
+   "f1_pct": [
+    19.6,
+    33.2
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    12.8,
+    31.4
+   ],
+   "f1_pct": [
+    16.6,
+    28.6
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 128,
+   "top1_hit_pct": 30.5,
+   "precision_pct": 16.8,
+   "recall_pct": 9.0,
+   "f1_pct": 10.9,
+   "coverage_pct": 82.8
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 128,
+   "top1_hit_pct": 32.0,
+   "precision_pct": 29.9,
+   "recall_pct": 18.0,
+   "f1_pct": 18.8,
+   "coverage_pct": 82.8
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 128,
+   "top1_hit_pct": 46.9,
+   "precision_pct": 45.7,
+   "recall_pct": 24.8,
+   "f1_pct": 27.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 106,
+   "top1_hit_pct": 36.8,
+   "precision_pct": 20.3,
+   "recall_pct": 10.9,
+   "f1_pct": 13.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 106,
+   "top1_hit_pct": 38.7,
+   "precision_pct": 36.1,
+   "recall_pct": 21.8,
+   "f1_pct": 22.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 106,
+   "top1_hit_pct": 52.8,
+   "precision_pct": 51.5,
+   "recall_pct": 25.9,
+   "f1_pct": 30.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    8.5,
+    23.6
+   ],
+   "f1_pct": [
+    11.6,
+    23.2
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    9.4,
+    23.4
+   ],
+   "f1_pct": [
+    11.8,
+    22.4
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    8.6,
+    21.1
+   ],
+   "f1_pct": [
+    5.1,
+    12.9
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 130,
+   "top1_hit_pct": 35.4,
+   "precision_pct": 22.3,
+   "recall_pct": 12.4,
+   "f1_pct": 14.3,
+   "coverage_pct": 83.1
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 130,
+   "top1_hit_pct": 38.5,
+   "precision_pct": 36.3,
+   "recall_pct": 21.2,
+   "f1_pct": 23.3,
+   "coverage_pct": 83.1
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 130,
+   "top1_hit_pct": 64.6,
+   "precision_pct": 58.3,
+   "recall_pct": 31.5,
+   "f1_pct": 35.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 108,
+   "top1_hit_pct": 42.6,
+   "precision_pct": 26.9,
+   "recall_pct": 14.9,
+   "f1_pct": 17.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 108,
+   "top1_hit_pct": 46.3,
+   "precision_pct": 43.7,
+   "recall_pct": 25.5,
+   "f1_pct": 28.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 108,
+   "top1_hit_pct": 68.5,
+   "precision_pct": 63.8,
+   "recall_pct": 30.8,
+   "f1_pct": 36.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    17.6,
+    34.3
+   ],
+   "f1_pct": [
+    14.5,
+    24.1
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    21.5,
+    37.7
+   ],
+   "f1_pct": [
+    16.4,
+    26.5
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    18.5,
+    33.8
+   ],
+   "f1_pct": [
+    8.4,
+    16.5
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 138,
+   "top1_hit_pct": 40.6,
+   "precision_pct": 24.6,
+   "recall_pct": 8.6,
+   "f1_pct": 11.8,
+   "coverage_pct": 80.4
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 138,
+   "top1_hit_pct": 44.2,
+   "precision_pct": 41.3,
+   "recall_pct": 15.3,
+   "f1_pct": 19.7,
+   "coverage_pct": 80.4
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 138,
+   "top1_hit_pct": 71.0,
+   "precision_pct": 66.1,
+   "recall_pct": 21.7,
+   "f1_pct": 29.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 111,
+   "top1_hit_pct": 50.5,
+   "precision_pct": 30.6,
+   "recall_pct": 10.7,
+   "f1_pct": 14.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 111,
+   "top1_hit_pct": 55.0,
+   "precision_pct": 51.3,
+   "recall_pct": 19.0,
+   "f1_pct": 24.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 111,
+   "top1_hit_pct": 78.4,
+   "precision_pct": 74.0,
+   "recall_pct": 22.2,
+   "f1_pct": 31.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    18.9,
+    37.8
+   ],
+   "f1_pct": [
+    12.7,
+    20.4
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    22.5,
+    39.1
+   ],
+   "f1_pct": [
+    13.5,
+    21.7
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    19.6,
+    35.5
+   ],
+   "f1_pct": [
+    6.5,
+    13.5
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 77,
+   "top1_hit_pct": 77.9,
+   "precision_pct": 72.7,
+   "recall_pct": 46.4,
+   "f1_pct": 53.6,
+   "coverage_pct": 97.4
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 77,
+   "top1_hit_pct": 79.2,
+   "precision_pct": 68.8,
+   "recall_pct": 50.6,
+   "f1_pct": 51.8,
+   "coverage_pct": 97.4
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 77,
+   "top1_hit_pct": 83.1,
+   "precision_pct": 74.7,
+   "recall_pct": 61.5,
+   "f1_pct": 62.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 75,
+   "top1_hit_pct": 80.0,
+   "precision_pct": 74.7,
+   "recall_pct": 47.6,
+   "f1_pct": 55.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 75,
+   "top1_hit_pct": 81.3,
+   "precision_pct": 70.7,
+   "recall_pct": 52.0,
+   "f1_pct": 53.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 75,
+   "top1_hit_pct": 84.0,
+   "precision_pct": 75.3,
+   "recall_pct": 62.4,
+   "f1_pct": 63.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -1.3,
+    10.7
+   ],
+   "f1_pct": [
+    1.0,
+    15.9
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    0.0,
+    11.7
+   ],
+   "f1_pct": [
+    1.4,
+    16.5
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    -2.6,
+    10.4
+   ],
+   "f1_pct": [
+    5.6,
+    16.4
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 75,
+   "top1_hit_pct": 65.3,
+   "precision_pct": 59.3,
+   "recall_pct": 24.5,
+   "f1_pct": 33.8,
+   "coverage_pct": 97.3
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 75,
+   "top1_hit_pct": 68.0,
+   "precision_pct": 74.7,
+   "recall_pct": 36.2,
+   "f1_pct": 46.4,
+   "coverage_pct": 97.3
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 75,
+   "top1_hit_pct": 64.0,
+   "precision_pct": 68.0,
+   "recall_pct": 37.5,
+   "f1_pct": 46.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 73,
+   "top1_hit_pct": 67.1,
+   "precision_pct": 61.0,
+   "recall_pct": 25.1,
+   "f1_pct": 34.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 73,
+   "top1_hit_pct": 69.9,
+   "precision_pct": 76.7,
+   "recall_pct": 37.2,
+   "f1_pct": 47.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 73,
+   "top1_hit_pct": 65.8,
+   "precision_pct": 69.9,
+   "recall_pct": 38.5,
+   "f1_pct": 47.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -6.8,
+    4.1
+   ],
+   "f1_pct": [
+    5.1,
+    20.2
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -6.7,
+    4.0
+   ],
+   "f1_pct": [
+    6.1,
+    19.7
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    -9.3,
+    1.3
+   ],
+   "f1_pct": [
+    -5.9,
+    5.5
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 77,
+   "top1_hit_pct": 93.5,
+   "precision_pct": 87.0,
+   "recall_pct": 30.5,
+   "f1_pct": 43.8,
+   "coverage_pct": 97.4
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 77,
+   "top1_hit_pct": 96.1,
+   "precision_pct": 92.9,
+   "recall_pct": 39.3,
+   "f1_pct": 52.1,
+   "coverage_pct": 97.4
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 77,
+   "top1_hit_pct": 96.1,
+   "precision_pct": 93.5,
+   "recall_pct": 43.4,
+   "f1_pct": 56.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 75,
+   "top1_hit_pct": 96.0,
+   "precision_pct": 89.3,
+   "recall_pct": 31.4,
+   "f1_pct": 45.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 75,
+   "top1_hit_pct": 98.7,
+   "precision_pct": 95.3,
+   "recall_pct": 40.4,
+   "f1_pct": 53.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 75,
+   "top1_hit_pct": 97.3,
+   "precision_pct": 94.7,
+   "recall_pct": 44.2,
+   "f1_pct": 57.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -2.7,
+    5.3
+   ],
+   "f1_pct": [
+    6.1,
+    18.5
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -2.6,
+    9.1
+   ],
+   "f1_pct": [
+    6.5,
+    18.1
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    -3.9,
+    3.9
+   ],
+   "f1_pct": [
+    -0.2,
+    8.0
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 395,
+   "top1_hit_pct": 30.6,
+   "precision_pct": 26.7,
+   "recall_pct": 16.3,
+   "f1_pct": 19.1,
+   "coverage_pct": 73.2
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 395,
+   "top1_hit_pct": 30.4,
+   "precision_pct": 31.7,
+   "recall_pct": 22.7,
+   "f1_pct": 24.0,
+   "coverage_pct": 73.2
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 395,
+   "top1_hit_pct": 46.1,
+   "precision_pct": 46.1,
+   "recall_pct": 38.9,
+   "f1_pct": 38.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 289,
+   "top1_hit_pct": 41.9,
+   "precision_pct": 36.5,
+   "recall_pct": 22.3,
+   "f1_pct": 26.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 289,
+   "top1_hit_pct": 41.5,
+   "precision_pct": 43.3,
+   "recall_pct": 31.0,
+   "f1_pct": 32.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 289,
+   "top1_hit_pct": 50.2,
+   "precision_pct": 49.3,
+   "recall_pct": 41.5,
+   "f1_pct": 40.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    3.8,
+    12.5
+   ],
+   "f1_pct": [
+    11.0,
+    18.0
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    11.1,
+    19.7
+   ],
+   "f1_pct": [
+    15.9,
+    23.2
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    11.4,
+    20.0
+   ],
+   "f1_pct": [
+    11.5,
+    17.8
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 384,
+   "top1_hit_pct": 35.9,
+   "precision_pct": 30.2,
+   "recall_pct": 17.3,
+   "f1_pct": 20.6,
+   "coverage_pct": 74.2
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 384,
+   "top1_hit_pct": 36.5,
+   "precision_pct": 36.3,
+   "recall_pct": 22.2,
+   "f1_pct": 25.1,
+   "coverage_pct": 74.2
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 384,
+   "top1_hit_pct": 52.1,
+   "precision_pct": 52.6,
+   "recall_pct": 36.5,
+   "f1_pct": 39.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 285,
+   "top1_hit_pct": 48.4,
+   "precision_pct": 40.7,
+   "recall_pct": 23.3,
+   "f1_pct": 27.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 285,
+   "top1_hit_pct": 49.1,
+   "precision_pct": 48.9,
+   "recall_pct": 29.9,
+   "f1_pct": 33.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 285,
+   "top1_hit_pct": 57.9,
+   "precision_pct": 58.2,
+   "recall_pct": 38.9,
+   "f1_pct": 42.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    5.6,
+    13.3
+   ],
+   "f1_pct": [
+    11.8,
+    18.0
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    12.2,
+    20.3
+   ],
+   "f1_pct": [
+    15.7,
+    22.1
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    11.7,
+    19.5
+   ],
+   "f1_pct": [
+    11.5,
+    17.1
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 456,
+   "top1_hit_pct": 40.8,
+   "precision_pct": 34.9,
+   "recall_pct": 13.8,
+   "f1_pct": 18.9,
+   "coverage_pct": 68.9
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 456,
+   "top1_hit_pct": 40.4,
+   "precision_pct": 41.7,
+   "recall_pct": 19.3,
+   "f1_pct": 23.9,
+   "coverage_pct": 68.9
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 456,
+   "top1_hit_pct": 64.0,
+   "precision_pct": 63.7,
+   "recall_pct": 34.7,
+   "f1_pct": 40.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 314,
+   "top1_hit_pct": 59.2,
+   "precision_pct": 50.6,
+   "recall_pct": 20.1,
+   "f1_pct": 27.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 314,
+   "top1_hit_pct": 58.6,
+   "precision_pct": 60.5,
+   "recall_pct": 28.0,
+   "f1_pct": 34.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 314,
+   "top1_hit_pct": 72.6,
+   "precision_pct": 71.5,
+   "recall_pct": 37.0,
+   "f1_pct": 44.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    9.2,
+    17.5
+   ],
+   "f1_pct": [
+    14.0,
+    19.6
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    19.1,
+    27.4
+   ],
+   "f1_pct": [
+    19.2,
+    24.7
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    19.5,
+    27.6
+   ],
+   "f1_pct": [
+    14.5,
+    19.7
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 194,
+   "top1_hit_pct": 24.7,
+   "precision_pct": 20.9,
+   "recall_pct": 9.5,
+   "f1_pct": 12.0,
+   "coverage_pct": 76.8
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 194,
+   "top1_hit_pct": 21.6,
+   "precision_pct": 22.9,
+   "recall_pct": 11.7,
+   "f1_pct": 13.9,
+   "coverage_pct": 76.8
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 194,
+   "top1_hit_pct": 29.4,
+   "precision_pct": 29.6,
+   "recall_pct": 20.5,
+   "f1_pct": 21.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 149,
+   "top1_hit_pct": 32.2,
+   "precision_pct": 27.2,
+   "recall_pct": 12.4,
+   "f1_pct": 15.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 149,
+   "top1_hit_pct": 28.2,
+   "precision_pct": 29.8,
+   "recall_pct": 15.2,
+   "f1_pct": 18.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 149,
+   "top1_hit_pct": 24.8,
+   "precision_pct": 26.8,
+   "recall_pct": 14.9,
+   "f1_pct": 17.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -12.8,
+    -2.7
+   ],
+   "f1_pct": [
+    -1.7,
+    4.6
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -1.5,
+    11.3
+   ],
+   "f1_pct": [
+    5.6,
+    14.3
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    2.1,
+    13.4
+   ],
+   "f1_pct": [
+    3.6,
+    12.0
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 240,
+   "top1_hit_pct": 40.8,
+   "precision_pct": 32.1,
+   "recall_pct": 7.8,
+   "f1_pct": 11.8,
+   "coverage_pct": 70.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 240,
+   "top1_hit_pct": 40.8,
+   "precision_pct": 38.6,
+   "recall_pct": 10.6,
+   "f1_pct": 15.0,
+   "coverage_pct": 70.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 240,
+   "top1_hit_pct": 48.3,
+   "precision_pct": 49.8,
+   "recall_pct": 17.2,
+   "f1_pct": 22.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 168,
+   "top1_hit_pct": 58.3,
+   "precision_pct": 45.8,
+   "recall_pct": 11.1,
+   "f1_pct": 16.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 168,
+   "top1_hit_pct": 58.3,
+   "precision_pct": 55.1,
+   "recall_pct": 15.2,
+   "f1_pct": 21.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 168,
+   "top1_hit_pct": 63.1,
+   "precision_pct": 62.7,
+   "recall_pct": 17.6,
+   "f1_pct": 25.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -1.2,
+    11.3
+   ],
+   "f1_pct": [
+    5.5,
+    12.3
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    2.1,
+    12.5
+   ],
+   "f1_pct": [
+    7.7,
+    13.9
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    2.1,
+    12.5
+   ],
+   "f1_pct": [
+    5.1,
+    10.4
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 243,
+   "top1_hit_pct": 45.3,
+   "precision_pct": 36.0,
+   "recall_pct": 7.3,
+   "f1_pct": 11.3,
+   "coverage_pct": 70.4
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 243,
+   "top1_hit_pct": 44.9,
+   "precision_pct": 43.0,
+   "recall_pct": 9.9,
+   "f1_pct": 14.6,
+   "coverage_pct": 70.4
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 243,
+   "top1_hit_pct": 59.3,
+   "precision_pct": 59.8,
+   "recall_pct": 18.2,
+   "f1_pct": 24.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 171,
+   "top1_hit_pct": 64.3,
+   "precision_pct": 51.2,
+   "recall_pct": 10.3,
+   "f1_pct": 16.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 171,
+   "top1_hit_pct": 63.7,
+   "precision_pct": 61.2,
+   "recall_pct": 14.1,
+   "f1_pct": 20.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 171,
+   "top1_hit_pct": 67.3,
+   "precision_pct": 67.3,
+   "recall_pct": 16.3,
+   "f1_pct": 23.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -2.9,
+    8.8
+   ],
+   "f1_pct": [
+    5.1,
+    10.6
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    8.2,
+    19.3
+   ],
+   "f1_pct": [
+    10.5,
+    16.3
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    8.6,
+    19.8
+   ],
+   "f1_pct": [
+    7.5,
+    13.1
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 60,
+   "top1_hit_pct": 60.0,
+   "precision_pct": 60.0,
+   "recall_pct": 50.9,
+   "f1_pct": 53.6,
+   "coverage_pct": 85.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 60,
+   "top1_hit_pct": 55.0,
+   "precision_pct": 58.1,
+   "recall_pct": 53.4,
+   "f1_pct": 54.2,
+   "coverage_pct": 85.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 60,
+   "top1_hit_pct": 80.0,
+   "precision_pct": 78.3,
+   "recall_pct": 72.8,
+   "f1_pct": 72.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 51,
+   "top1_hit_pct": 70.6,
+   "precision_pct": 70.6,
+   "recall_pct": 59.9,
+   "f1_pct": 63.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 51,
+   "top1_hit_pct": 64.7,
+   "precision_pct": 68.3,
+   "recall_pct": 62.8,
+   "f1_pct": 63.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 51,
+   "top1_hit_pct": 86.3,
+   "precision_pct": 82.4,
+   "recall_pct": 73.9,
+   "f1_pct": 75.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    5.9,
+    25.5
+   ],
+   "f1_pct": [
+    5.2,
+    19.5
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    10.0,
+    30.0
+   ],
+   "f1_pct": [
+    10.8,
+    28.2
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    13.3,
+    36.7
+   ],
+   "f1_pct": [
+    11.2,
+    26.8
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 46,
+   "top1_hit_pct": 45.7,
+   "precision_pct": 43.5,
+   "recall_pct": 17.3,
+   "f1_pct": 24.0,
+   "coverage_pct": 76.1
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 46,
+   "top1_hit_pct": 39.1,
+   "precision_pct": 43.1,
+   "recall_pct": 20.2,
+   "f1_pct": 26.4,
+   "coverage_pct": 76.1
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 46,
+   "top1_hit_pct": 63.0,
+   "precision_pct": 57.6,
+   "recall_pct": 28.2,
+   "f1_pct": 34.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 35,
+   "top1_hit_pct": 60.0,
+   "precision_pct": 57.1,
+   "recall_pct": 22.8,
+   "f1_pct": 31.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 35,
+   "top1_hit_pct": 51.4,
+   "precision_pct": 56.7,
+   "recall_pct": 26.6,
+   "f1_pct": 34.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 35,
+   "top1_hit_pct": 71.4,
+   "precision_pct": 68.6,
+   "recall_pct": 29.3,
+   "f1_pct": 39.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    2.9,
+    22.9
+   ],
+   "f1_pct": [
+    2.2,
+    15.8
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    8.7,
+    30.4
+   ],
+   "f1_pct": [
+    4.6,
+    18.0
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    13.0,
+    37.0
+   ],
+   "f1_pct": [
+    4.0,
+    14.1
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 66,
+   "top1_hit_pct": 62.1,
+   "precision_pct": 60.6,
+   "recall_pct": 34.7,
+   "f1_pct": 40.8,
+   "coverage_pct": 80.3
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 66,
+   "top1_hit_pct": 57.6,
+   "precision_pct": 60.4,
+   "recall_pct": 37.3,
+   "f1_pct": 42.7,
+   "coverage_pct": 80.3
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 66,
+   "top1_hit_pct": 84.8,
+   "precision_pct": 81.8,
+   "recall_pct": 51.1,
+   "f1_pct": 57.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 53,
+   "top1_hit_pct": 77.4,
+   "precision_pct": 75.5,
+   "recall_pct": 43.2,
+   "f1_pct": 50.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 53,
+   "top1_hit_pct": 71.7,
+   "precision_pct": 75.2,
+   "recall_pct": 46.5,
+   "f1_pct": 53.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 53,
+   "top1_hit_pct": 92.5,
+   "precision_pct": 88.7,
+   "recall_pct": 54.5,
+   "f1_pct": 61.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    5.7,
+    24.5
+   ],
+   "f1_pct": [
+    5.3,
+    17.5
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    12.1,
+    33.3
+   ],
+   "f1_pct": [
+    9.8,
+    24.5
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    16.7,
+    37.9
+   ],
+   "f1_pct": [
+    8.3,
+    21.8
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 1107,
+   "top1_hit_pct": 25.3,
+   "precision_pct": 20.0,
+   "recall_pct": 10.3,
+   "f1_pct": 12.4,
+   "coverage_pct": 83.4
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 1107,
+   "top1_hit_pct": 25.0,
+   "precision_pct": 24.5,
+   "recall_pct": 14.0,
+   "f1_pct": 15.9,
+   "coverage_pct": 83.4
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 1107,
+   "top1_hit_pct": 28.6,
+   "precision_pct": 28.7,
+   "recall_pct": 19.1,
+   "f1_pct": 20.5,
+   "coverage_pct": 99.8
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 923,
+   "top1_hit_pct": 30.3,
+   "precision_pct": 23.9,
+   "recall_pct": 12.3,
+   "f1_pct": 14.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 923,
+   "top1_hit_pct": 30.0,
+   "precision_pct": 29.4,
+   "recall_pct": 16.8,
+   "f1_pct": 19.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 923,
+   "top1_hit_pct": 29.7,
+   "precision_pct": 29.8,
+   "recall_pct": 19.2,
+   "f1_pct": 20.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -3.1,
+    2.0
+   ],
+   "f1_pct": [
+    4.4,
+    7.3
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    0.9,
+    5.8
+   ],
+   "f1_pct": [
+    6.5,
+    9.8
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    1.2,
+    6.1
+   ],
+   "f1_pct": [
+    3.1,
+    6.2
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 1032,
+   "top1_hit_pct": 36.7,
+   "precision_pct": 27.4,
+   "recall_pct": 11.8,
+   "f1_pct": 14.6,
+   "coverage_pct": 78.7
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 1032,
+   "top1_hit_pct": 36.8,
+   "precision_pct": 36.1,
+   "recall_pct": 17.1,
+   "f1_pct": 20.2,
+   "coverage_pct": 78.7
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 1032,
+   "top1_hit_pct": 44.0,
+   "precision_pct": 45.0,
+   "recall_pct": 22.3,
+   "f1_pct": 26.3,
+   "coverage_pct": 99.7
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 812,
+   "top1_hit_pct": 46.7,
+   "precision_pct": 34.8,
+   "recall_pct": 15.0,
+   "f1_pct": 18.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 812,
+   "top1_hit_pct": 46.8,
+   "precision_pct": 45.9,
+   "recall_pct": 21.7,
+   "f1_pct": 25.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 812,
+   "top1_hit_pct": 51.5,
+   "precision_pct": 50.4,
+   "recall_pct": 25.1,
+   "f1_pct": 29.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    1.5,
+    8.1
+   ],
+   "f1_pct": [
+    8.9,
+    12.7
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    4.5,
+    10.1
+   ],
+   "f1_pct": [
+    10.1,
+    13.3
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    4.5,
+    10.0
+   ],
+   "f1_pct": [
+    4.5,
+    7.7
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 1193,
+   "top1_hit_pct": 43.7,
+   "precision_pct": 32.9,
+   "recall_pct": 9.4,
+   "f1_pct": 13.5,
+   "coverage_pct": 81.2
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 1193,
+   "top1_hit_pct": 43.2,
+   "precision_pct": 42.1,
+   "recall_pct": 13.1,
+   "f1_pct": 18.3,
+   "coverage_pct": 81.2
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 1193,
+   "top1_hit_pct": 51.2,
+   "precision_pct": 52.1,
+   "recall_pct": 17.8,
+   "f1_pct": 24.2,
+   "coverage_pct": 99.7
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 969,
+   "top1_hit_pct": 53.8,
+   "precision_pct": 40.6,
+   "recall_pct": 11.6,
+   "f1_pct": 16.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 969,
+   "top1_hit_pct": 53.1,
+   "precision_pct": 51.8,
+   "recall_pct": 16.2,
+   "f1_pct": 22.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 969,
+   "top1_hit_pct": 55.7,
+   "precision_pct": 55.1,
+   "recall_pct": 18.9,
+   "f1_pct": 25.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    -0.8,
+    4.6
+   ],
+   "f1_pct": [
+    7.3,
+    10.0
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    5.1,
+    10.2
+   ],
+   "f1_pct": [
+    9.4,
+    11.9
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    5.6,
+    10.7
+   ],
+   "f1_pct": [
+    4.7,
+    7.2
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "method": "Baseline (DOA)",
+   "files": 1301,
+   "top1_hit_pct": 11.0,
+   "precision_pct": 8.6,
+   "recall_pct": 6.8,
+   "f1_pct": 7.4,
+   "coverage_pct": 83.9
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "method": "Commits only",
+   "files": 1301,
+   "top1_hit_pct": 9.8,
+   "precision_pct": 9.8,
+   "recall_pct": 9.7,
+   "f1_pct": 9.0,
+   "coverage_pct": 83.9
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "method": "Multi-signal",
+   "files": 1301,
+   "top1_hit_pct": 17.2,
+   "precision_pct": 17.2,
+   "recall_pct": 20.5,
+   "f1_pct": 17.6,
+   "coverage_pct": 99.1
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 1091,
+   "top1_hit_pct": 13.1,
+   "precision_pct": 10.3,
+   "recall_pct": 8.2,
+   "f1_pct": 8.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners (shared files)",
+   "method": "Commits only",
+   "files": 1091,
+   "top1_hit_pct": 11.7,
+   "precision_pct": 11.7,
+   "recall_pct": 11.5,
+   "f1_pct": 10.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners (shared files)",
+   "method": "Multi-signal",
+   "files": 1091,
+   "top1_hit_pct": 17.3,
+   "precision_pct": 17.2,
+   "recall_pct": 20.8,
+   "f1_pct": 17.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    2.3,
+    6.2
+   ],
+   "f1_pct": [
+    7.3,
+    10.6
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    4.4,
+    8.1
+   ],
+   "f1_pct": [
+    8.7,
+    11.8
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    5.5,
+    9.2
+   ],
+   "f1_pct": [
+    7.1,
+    10.0
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 213,
+   "top1_hit_pct": 93.4,
+   "precision_pct": 93.7,
+   "recall_pct": 44.3,
+   "f1_pct": 53.0,
+   "coverage_pct": 98.1
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 213,
+   "top1_hit_pct": 93.0,
+   "precision_pct": 91.3,
+   "recall_pct": 44.0,
+   "f1_pct": 52.2,
+   "coverage_pct": 98.1
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 213,
+   "top1_hit_pct": 97.2,
+   "precision_pct": 96.9,
+   "recall_pct": 47.2,
+   "f1_pct": 55.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 209,
+   "top1_hit_pct": 95.2,
+   "precision_pct": 95.5,
+   "recall_pct": 45.1,
+   "f1_pct": 54.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 209,
+   "top1_hit_pct": 94.7,
+   "precision_pct": 93.1,
+   "recall_pct": 44.9,
+   "f1_pct": 53.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 209,
+   "top1_hit_pct": 97.6,
+   "precision_pct": 97.4,
+   "recall_pct": 47.3,
+   "f1_pct": 55.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    0.5,
+    4.8
+   ],
+   "f1_pct": [
+    0.7,
+    3.4
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    1.4,
+    6.6
+   ],
+   "f1_pct": [
+    1.2,
+    4.6
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    1.9,
+    7.0
+   ],
+   "f1_pct": [
+    1.7,
+    5.5
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 182,
+   "top1_hit_pct": 94.5,
+   "precision_pct": 94.8,
+   "recall_pct": 81.1,
+   "f1_pct": 85.2,
+   "coverage_pct": 98.4
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 182,
+   "top1_hit_pct": 94.0,
+   "precision_pct": 92.0,
+   "recall_pct": 80.1,
+   "f1_pct": 83.5,
+   "coverage_pct": 98.4
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 182,
+   "top1_hit_pct": 98.4,
+   "precision_pct": 97.3,
+   "recall_pct": 84.1,
+   "f1_pct": 87.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 179,
+   "top1_hit_pct": 96.1,
+   "precision_pct": 96.4,
+   "recall_pct": 82.4,
+   "f1_pct": 86.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 179,
+   "top1_hit_pct": 95.5,
+   "precision_pct": 93.6,
+   "recall_pct": 81.4,
+   "f1_pct": 84.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 179,
+   "top1_hit_pct": 98.9,
+   "precision_pct": 97.8,
+   "recall_pct": 84.4,
+   "f1_pct": 88.2,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    0.6,
+    5.6
+   ],
+   "f1_pct": [
+    0.4,
+    3.2
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    1.1,
+    7.1
+   ],
+   "f1_pct": [
+    0.7,
+    4.9
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    1.6,
+    7.7
+   ],
+   "f1_pct": [
+    2.2,
+    7.1
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 213,
+   "top1_hit_pct": 93.4,
+   "precision_pct": 93.7,
+   "recall_pct": 43.2,
+   "f1_pct": 51.6,
+   "coverage_pct": 98.1
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 213,
+   "top1_hit_pct": 93.0,
+   "precision_pct": 91.3,
+   "recall_pct": 43.0,
+   "f1_pct": 51.0,
+   "coverage_pct": 98.1
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 213,
+   "top1_hit_pct": 97.2,
+   "precision_pct": 96.9,
+   "recall_pct": 46.0,
+   "f1_pct": 54.4,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 209,
+   "top1_hit_pct": 95.2,
+   "precision_pct": 95.5,
+   "recall_pct": 44.0,
+   "f1_pct": 52.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 209,
+   "top1_hit_pct": 94.7,
+   "precision_pct": 93.1,
+   "recall_pct": 43.8,
+   "f1_pct": 51.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 209,
+   "top1_hit_pct": 97.6,
+   "precision_pct": 97.4,
+   "recall_pct": 46.1,
+   "f1_pct": 54.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    0.5,
+    4.8
+   ],
+   "f1_pct": [
+    0.7,
+    3.4
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    1.4,
+    6.6
+   ],
+   "f1_pct": [
+    1.2,
+    4.6
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    1.9,
+    7.0
+   ],
+   "f1_pct": [
+    1.6,
+    5.3
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "method": "Baseline (DOA)",
+   "files": 72,
+   "top1_hit_pct": 45.8,
+   "precision_pct": 36.8,
+   "recall_pct": 22.9,
+   "f1_pct": 25.8,
+   "coverage_pct": 86.1
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "method": "Commits only",
+   "files": 72,
+   "top1_hit_pct": 48.6,
+   "precision_pct": 45.6,
+   "recall_pct": 32.6,
+   "f1_pct": 34.2,
+   "coverage_pct": 86.1
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "method": "Multi-signal",
+   "files": 72,
+   "top1_hit_pct": 70.8,
+   "precision_pct": 67.2,
+   "recall_pct": 49.0,
+   "f1_pct": 49.7,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 62,
+   "top1_hit_pct": 53.2,
+   "precision_pct": 42.7,
+   "recall_pct": 26.6,
+   "f1_pct": 30.0,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors (shared files)",
+   "method": "Commits only",
+   "files": 62,
+   "top1_hit_pct": 56.5,
+   "precision_pct": 52.9,
+   "recall_pct": 37.9,
+   "f1_pct": 39.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal",
+   "files": 62,
+   "top1_hit_pct": 74.2,
+   "precision_pct": 71.6,
+   "recall_pct": 51.3,
+   "f1_pct": 52.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    11.3,
+    32.3
+   ],
+   "f1_pct": [
+    14.0,
+    30.7
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    13.9,
+    36.1
+   ],
+   "f1_pct": [
+    15.5,
+    32.7
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    12.5,
+    33.3
+   ],
+   "f1_pct": [
+    8.7,
+    23.5
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "method": "Baseline (DOA)",
+   "files": 94,
+   "top1_hit_pct": 42.6,
+   "precision_pct": 31.4,
+   "recall_pct": 15.5,
+   "f1_pct": 18.9,
+   "coverage_pct": 74.5
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "method": "Commits only",
+   "files": 94,
+   "top1_hit_pct": 43.6,
+   "precision_pct": 40.2,
+   "recall_pct": 23.4,
+   "f1_pct": 26.0,
+   "coverage_pct": 74.5
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal",
+   "files": 94,
+   "top1_hit_pct": 59.6,
+   "precision_pct": 58.8,
+   "recall_pct": 31.1,
+   "f1_pct": 35.8,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 70,
+   "top1_hit_pct": 57.1,
+   "precision_pct": 42.1,
+   "recall_pct": 20.9,
+   "f1_pct": 25.3,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Commits only",
+   "files": 70,
+   "top1_hit_pct": 58.6,
+   "precision_pct": 54.0,
+   "recall_pct": 31.4,
+   "f1_pct": 34.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal",
+   "files": 70,
+   "top1_hit_pct": 74.3,
+   "precision_pct": 73.9,
+   "recall_pct": 38.0,
+   "f1_pct": 43.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    8.6,
+    27.1
+   ],
+   "f1_pct": [
+    11.9,
+    25.7
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    9.6,
+    24.5
+   ],
+   "f1_pct": [
+    11.4,
+    23.2
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    8.5,
+    23.4
+   ],
+   "f1_pct": [
+    5.4,
+    14.5
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "method": "Baseline (DOA)",
+   "files": 96,
+   "top1_hit_pct": 51.0,
+   "precision_pct": 38.5,
+   "recall_pct": 16.5,
+   "f1_pct": 20.7,
+   "coverage_pct": 75.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "method": "Commits only",
+   "files": 96,
+   "top1_hit_pct": 52.1,
+   "precision_pct": 48.3,
+   "recall_pct": 23.6,
+   "f1_pct": 27.8,
+   "coverage_pct": 75.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "method": "Multi-signal",
+   "files": 96,
+   "top1_hit_pct": 72.9,
+   "precision_pct": 72.0,
+   "recall_pct": 33.1,
+   "f1_pct": 39.9,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either (shared files)",
+   "method": "Baseline (DOA)",
+   "files": 72,
+   "top1_hit_pct": 68.1,
+   "precision_pct": 51.4,
+   "recall_pct": 22.0,
+   "f1_pct": 27.6,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either (shared files)",
+   "method": "Commits only",
+   "files": 72,
+   "top1_hit_pct": 69.4,
+   "precision_pct": 64.4,
+   "recall_pct": 31.5,
+   "f1_pct": 37.1,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal",
+   "files": 72,
+   "top1_hit_pct": 86.1,
+   "precision_pct": 86.3,
+   "recall_pct": 38.5,
+   "f1_pct": 46.5,
+   "coverage_pct": 100.0
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either (shared files)",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    8.3,
+    27.8
+   ],
+   "f1_pct": [
+    12.3,
+    25.4
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Baseline (DOA): 95% CI",
+   "top1_hit_pct": [
+    13.5,
+    30.2
+   ],
+   "f1_pct": [
+    13.7,
+    24.5
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "method": "Multi-signal minus Commits only: 95% CI",
+   "top1_hit_pct": [
+    12.5,
+    29.2
+   ],
+   "f1_pct": [
+    7.3,
+    17.2
+   ]
+  }
+ ],
+ "ablation": [
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 1217,
+   "top1_hit_pct": 30.2,
+   "top1_change": -4.6,
+   "top1_change_95ci": [
+    -6.8,
+    -2.5
+   ],
+   "f1_pct": 33.7,
+   "f1_change": 3.1,
+   "f1_change_95ci": [
+    1.3,
+    5.0
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 1249,
+   "top1_hit_pct": 29.4,
+   "top1_change": -5.4,
+   "top1_change_95ci": [
+    -7.8,
+    -3.5
+   ],
+   "f1_pct": 24.2,
+   "f1_change": -6.4,
+   "f1_change_95ci": [
+    -8.2,
+    -4.8
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 2729,
+   "top1_hit_pct": 37.3,
+   "top1_change": 2.5,
+   "top1_change_95ci": [
+    -0.2,
+    5.3
+   ],
+   "f1_pct": 31.4,
+   "f1_change": 0.8,
+   "f1_change_95ci": [
+    -0.9,
+    2.5
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 1003,
+   "top1_hit_pct": 35.5,
+   "top1_change": 0.7,
+   "top1_change_95ci": [
+    -1.0,
+    2.3
+   ],
+   "f1_pct": 30.8,
+   "f1_change": 0.2,
+   "f1_change_95ci": [
+    -0.7,
+    1.1
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 4176,
+   "top1_hit_pct": 33.2,
+   "top1_change": -1.6,
+   "top1_change_95ci": [
+    -3.6,
+    0.3
+   ],
+   "f1_pct": 27.9,
+   "f1_change": -2.7,
+   "f1_change_95ci": [
+    -4.1,
+    -1.3
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 1479,
+   "top1_hit_pct": 31.7,
+   "top1_change": -3.1,
+   "top1_change_95ci": [
+    -4.8,
+    -1.5
+   ],
+   "f1_pct": 27.8,
+   "f1_change": -2.8,
+   "f1_change_95ci": [
+    -4.1,
+    -1.7
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 1217,
+   "top1_hit_pct": 43.5,
+   "top1_change": 3.3,
+   "top1_change_95ci": [
+    1.6,
+    5.1
+   ],
+   "f1_pct": 25.2,
+   "f1_change": 1.1,
+   "f1_change_95ci": [
+    0.2,
+    1.8
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 1249,
+   "top1_hit_pct": 47.5,
+   "top1_change": 7.3,
+   "top1_change_95ci": [
+    5.5,
+    9.4
+   ],
+   "f1_pct": 27.6,
+   "f1_change": 3.5,
+   "f1_change_95ci": [
+    2.5,
+    4.5
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 2729,
+   "top1_hit_pct": 34.7,
+   "top1_change": -5.5,
+   "top1_change_95ci": [
+    -7.8,
+    -3.2
+   ],
+   "f1_pct": 18.2,
+   "f1_change": -5.9,
+   "f1_change_95ci": [
+    -7.3,
+    -4.7
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 1003,
+   "top1_hit_pct": 37.8,
+   "top1_change": -2.4,
+   "top1_change_95ci": [
+    -4.0,
+    -0.7
+   ],
+   "f1_pct": 21.8,
+   "f1_change": -2.3,
+   "f1_change_95ci": [
+    -3.3,
+    -1.3
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 4176,
+   "top1_hit_pct": 41.1,
+   "top1_change": 0.9,
+   "top1_change_95ci": [
+    -1.2,
+    2.9
+   ],
+   "f1_pct": 22.9,
+   "f1_change": -1.2,
+   "f1_change_95ci": [
+    -2.4,
+    -0.2
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 1479,
+   "top1_hit_pct": 38.4,
+   "top1_change": -1.8,
+   "top1_change_95ci": [
+    -2.9,
+    -0.5
+   ],
+   "f1_pct": 23.2,
+   "f1_change": -0.9,
+   "f1_change_95ci": [
+    -1.5,
+    -0.5
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 1217,
+   "top1_hit_pct": 56.4,
+   "top1_change": 1.3,
+   "top1_change_95ci": [
+    -0.3,
+    2.9
+   ],
+   "f1_pct": 31.5,
+   "f1_change": 3.6,
+   "f1_change_95ci": [
+    2.5,
+    4.9
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 1249,
+   "top1_hit_pct": 58.9,
+   "top1_change": 3.8,
+   "top1_change_95ci": [
+    2.4,
+    5.4
+   ],
+   "f1_pct": 28.7,
+   "f1_change": 0.8,
+   "f1_change_95ci": [
+    0.1,
+    1.6
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 2729,
+   "top1_hit_pct": 50.3,
+   "top1_change": -4.8,
+   "top1_change_95ci": [
+    -7.2,
+    -2.4
+   ],
+   "f1_pct": 22.9,
+   "f1_change": -5.0,
+   "f1_change_95ci": [
+    -6.2,
+    -3.6
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 1003,
+   "top1_hit_pct": 52.6,
+   "top1_change": -2.5,
+   "top1_change_95ci": [
+    -4.1,
+    -0.9
+   ],
+   "f1_pct": 26.1,
+   "f1_change": -1.8,
+   "f1_change_95ci": [
+    -2.5,
+    -0.9
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 4176,
+   "top1_hit_pct": 55.3,
+   "top1_change": 0.2,
+   "top1_change_95ci": [
+    -1.7,
+    2.1
+   ],
+   "f1_pct": 26.6,
+   "f1_change": -1.3,
+   "f1_change_95ci": [
+    -2.3,
+    -0.3
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 1479,
+   "top1_hit_pct": 51.5,
+   "top1_change": -3.6,
+   "top1_change_95ci": [
+    -4.9,
+    -2.2
+   ],
+   "f1_pct": 26.0,
+   "f1_change": -1.9,
+   "f1_change_95ci": [
+    -2.5,
+    -1.2
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "removed_signal": "Commits",
+   "train_events": 1217,
+   "top1_hit_pct": 23.7,
+   "top1_change": 3.6,
+   "top1_change_95ci": [
+    0.9,
+    6.4
+   ],
+   "f1_pct": 22.2,
+   "f1_change": 2.4,
+   "f1_change_95ci": [
+    0.7,
+    4.1
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "removed_signal": "PRs opened",
+   "train_events": 1249,
+   "top1_hit_pct": 23.7,
+   "top1_change": 3.6,
+   "top1_change_95ci": [
+    1.6,
+    5.7
+   ],
+   "f1_pct": 23.3,
+   "f1_change": 3.5,
+   "f1_change_95ci": [
+    2.0,
+    5.0
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "removed_signal": "Reviews",
+   "train_events": 2729,
+   "top1_hit_pct": 15.3,
+   "top1_change": -4.8,
+   "top1_change_95ci": [
+    -7.5,
+    -1.8
+   ],
+   "f1_pct": 16.0,
+   "f1_change": -3.8,
+   "f1_change_95ci": [
+    -6.0,
+    -1.8
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "removed_signal": "Merges",
+   "train_events": 1003,
+   "top1_hit_pct": 18.0,
+   "top1_change": -2.1,
+   "top1_change_95ci": [
+    -4.1,
+    -0.2
+   ],
+   "f1_pct": 18.0,
+   "f1_change": -1.8,
+   "f1_change_95ci": [
+    -3.1,
+    -0.6
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "removed_signal": "PR comments",
+   "train_events": 4176,
+   "top1_hit_pct": 24.0,
+   "top1_change": 3.9,
+   "top1_change_95ci": [
+    1.1,
+    6.6
+   ],
+   "f1_pct": 24.3,
+   "f1_change": 4.5,
+   "f1_change_95ci": [
+    2.8,
+    6.2
+   ]
+  },
+  {
+   "repo": "astropy/astropy",
+   "answer_key": "codeowners",
+   "removed_signal": "Linked issue comments",
+   "train_events": 1479,
+   "top1_hit_pct": 18.9,
+   "top1_change": -1.2,
+   "top1_change_95ci": [
+    -2.3,
+    0.0
+   ],
+   "f1_pct": 20.0,
+   "f1_change": 0.2,
+   "f1_change_95ci": [
+    -0.5,
+    0.9
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 269,
+   "top1_hit_pct": 19.3,
+   "top1_change": -3.6,
+   "top1_change_95ci": [
+    -10.8,
+    3.6
+   ],
+   "f1_pct": 19.9,
+   "f1_change": -4.4,
+   "f1_change_95ci": [
+    -8.0,
+    -1.1
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 128,
+   "top1_hit_pct": 20.5,
+   "top1_change": -2.4,
+   "top1_change_95ci": [
+    -8.4,
+    3.6
+   ],
+   "f1_pct": 21.5,
+   "f1_change": -2.8,
+   "f1_change_95ci": [
+    -6.0,
+    0.4
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 553,
+   "top1_hit_pct": 67.5,
+   "top1_change": 44.6,
+   "top1_change_95ci": [
+    33.7,
+    56.6
+   ],
+   "f1_pct": 70.3,
+   "f1_change": 46.0,
+   "f1_change_95ci": [
+    36.4,
+    55.8
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 132,
+   "top1_hit_pct": 19.3,
+   "top1_change": -3.6,
+   "top1_change_95ci": [
+    -8.4,
+    0.0
+   ],
+   "f1_pct": 20.3,
+   "f1_change": -4.0,
+   "f1_change_95ci": [
+    -8.4,
+    0.0
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 489,
+   "top1_hit_pct": 20.5,
+   "top1_change": -2.4,
+   "top1_change_95ci": [
+    -6.0,
+    0.0
+   ],
+   "f1_pct": 24.3,
+   "f1_change": 0.0,
+   "f1_change_95ci": [
+    -4.7,
+    4.5
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 257,
+   "top1_hit_pct": 22.9,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 23.5,
+   "f1_change": -0.8,
+   "f1_change_95ci": [
+    -2.4,
+    0.0
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 269,
+   "top1_hit_pct": 78.6,
+   "top1_change": 5.1,
+   "top1_change_95ci": [
+    0.0,
+    10.2
+   ],
+   "f1_pct": 64.8,
+   "f1_change": 3.8,
+   "f1_change_95ci": [
+    1.2,
+    6.8
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 128,
+   "top1_hit_pct": 78.6,
+   "top1_change": 5.1,
+   "top1_change_95ci": [
+    1.0,
+    10.2
+   ],
+   "f1_pct": 62.9,
+   "f1_change": 1.9,
+   "f1_change_95ci": [
+    0.3,
+    3.6
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 553,
+   "top1_hit_pct": 42.9,
+   "top1_change": -30.6,
+   "top1_change_95ci": [
+    -39.8,
+    -21.4
+   ],
+   "f1_pct": 32.1,
+   "f1_change": -28.9,
+   "f1_change_95ci": [
+    -37.2,
+    -20.1
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 132,
+   "top1_hit_pct": 73.5,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    -4.1,
+    4.1
+   ],
+   "f1_pct": 61.5,
+   "f1_change": 0.5,
+   "f1_change_95ci": [
+    -2.6,
+    3.7
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 489,
+   "top1_hit_pct": 72.4,
+   "top1_change": -1.1,
+   "top1_change_95ci": [
+    -5.1,
+    2.0
+   ],
+   "f1_pct": 59.5,
+   "f1_change": -1.5,
+   "f1_change_95ci": [
+    -4.4,
+    0.4
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 257,
+   "top1_hit_pct": 73.5,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 60.8,
+   "f1_change": -0.2,
+   "f1_change_95ci": [
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 269,
+   "top1_hit_pct": 91.8,
+   "top1_change": 2.0,
+   "top1_change_95ci": [
+    -2.0,
+    6.1
+   ],
+   "f1_pct": 59.1,
+   "f1_change": 0.4,
+   "f1_change_95ci": [
+    -2.1,
+    3.2
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 128,
+   "top1_hit_pct": 92.9,
+   "top1_change": 3.1,
+   "top1_change_95ci": [
+    0.0,
+    7.1
+   ],
+   "f1_pct": 58.5,
+   "f1_change": -0.2,
+   "f1_change_95ci": [
+    -2.0,
+    1.5
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 553,
+   "top1_hit_pct": 85.7,
+   "top1_change": -4.1,
+   "top1_change_95ci": [
+    -8.2,
+    -1.0
+   ],
+   "f1_pct": 59.1,
+   "f1_change": 0.4,
+   "f1_change_95ci": [
+    -4.6,
+    4.9
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 132,
+   "top1_hit_pct": 87.8,
+   "top1_change": -2.0,
+   "top1_change_95ci": [
+    -5.1,
+    0.0
+   ],
+   "f1_pct": 57.1,
+   "f1_change": -1.6,
+   "f1_change_95ci": [
+    -4.3,
+    1.2
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 489,
+   "top1_hit_pct": 86.7,
+   "top1_change": -3.1,
+   "top1_change_95ci": [
+    -7.1,
+    0.0
+   ],
+   "f1_pct": 58.0,
+   "f1_change": -0.7,
+   "f1_change_95ci": [
+    -2.6,
+    1.1
+   ]
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 257,
+   "top1_hit_pct": 89.8,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 58.0,
+   "f1_change": -0.7,
+   "f1_change_95ci": [
+    -1.9,
+    0.0
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 306,
+   "top1_hit_pct": 56.0,
+   "top1_change": 1.2,
+   "top1_change_95ci": [
+    -3.6,
+    6.0
+   ],
+   "f1_pct": 47.8,
+   "f1_change": -1.8,
+   "f1_change_95ci": [
+    -6.0,
+    1.9
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 454,
+   "top1_hit_pct": 60.7,
+   "top1_change": 5.9,
+   "top1_change_95ci": [
+    1.2,
+    10.7
+   ],
+   "f1_pct": 51.9,
+   "f1_change": 2.3,
+   "f1_change_95ci": [
+    -0.2,
+    4.7
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 169,
+   "top1_hit_pct": 53.6,
+   "top1_change": -1.2,
+   "top1_change_95ci": [
+    -3.6,
+    0.0
+   ],
+   "f1_pct": 48.4,
+   "f1_change": -1.2,
+   "f1_change_95ci": [
+    -3.2,
+    0.4
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 192,
+   "top1_hit_pct": 56.0,
+   "top1_change": 1.2,
+   "top1_change_95ci": [
+    0.0,
+    3.6
+   ],
+   "f1_pct": 46.7,
+   "f1_change": -2.9,
+   "f1_change_95ci": [
+    -7.2,
+    1.0
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 724,
+   "top1_hit_pct": 54.8,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    -6.0,
+    6.0
+   ],
+   "f1_pct": 44.8,
+   "f1_change": -4.8,
+   "f1_change_95ci": [
+    -9.3,
+    -0.6
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 1235,
+   "top1_hit_pct": 48.8,
+   "top1_change": -6.0,
+   "top1_change_95ci": [
+    -11.9,
+    0.0
+   ],
+   "f1_pct": 41.7,
+   "f1_change": -7.9,
+   "f1_change_95ci": [
+    -12.9,
+    -3.7
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 306,
+   "top1_hit_pct": 57.3,
+   "top1_change": 6.1,
+   "top1_change_95ci": [
+    1.2,
+    12.2
+   ],
+   "f1_pct": 37.8,
+   "f1_change": 4.5,
+   "f1_change_95ci": [
+    2.0,
+    7.2
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 454,
+   "top1_hit_pct": 51.2,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    -4.9,
+    4.9
+   ],
+   "f1_pct": 33.9,
+   "f1_change": 0.6,
+   "f1_change_95ci": [
+    -1.8,
+    2.9
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 169,
+   "top1_hit_pct": 48.8,
+   "top1_change": -2.4,
+   "top1_change_95ci": [
+    -6.1,
+    0.0
+   ],
+   "f1_pct": 31.8,
+   "f1_change": -1.5,
+   "f1_change_95ci": [
+    -3.7,
+    0.1
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 192,
+   "top1_hit_pct": 46.3,
+   "top1_change": -4.9,
+   "top1_change_95ci": [
+    -9.8,
+    -1.2
+   ],
+   "f1_pct": 30.1,
+   "f1_change": -3.2,
+   "f1_change_95ci": [
+    -7.8,
+    1.3
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 724,
+   "top1_hit_pct": 56.1,
+   "top1_change": 4.9,
+   "top1_change_95ci": [
+    1.2,
+    9.8
+   ],
+   "f1_pct": 38.7,
+   "f1_change": 5.4,
+   "f1_change_95ci": [
+    2.4,
+    9.0
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 1235,
+   "top1_hit_pct": 45.1,
+   "top1_change": -6.1,
+   "top1_change_95ci": [
+    -12.2,
+    0.0
+   ],
+   "f1_pct": 29.1,
+   "f1_change": -4.2,
+   "f1_change_95ci": [
+    -8.6,
+    -0.3
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 306,
+   "top1_hit_pct": 75.6,
+   "top1_change": 3.5,
+   "top1_change_95ci": [
+    -1.2,
+    8.1
+   ],
+   "f1_pct": 45.6,
+   "f1_change": 0.4,
+   "f1_change_95ci": [
+    -2.1,
+    2.7
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 454,
+   "top1_hit_pct": 77.9,
+   "top1_change": 5.8,
+   "top1_change_95ci": [
+    1.2,
+    10.5
+   ],
+   "f1_pct": 46.1,
+   "f1_change": 0.9,
+   "f1_change_95ci": [
+    -1.7,
+    3.2
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 169,
+   "top1_hit_pct": 69.8,
+   "top1_change": -2.3,
+   "top1_change_95ci": [
+    -5.8,
+    0.0
+   ],
+   "f1_pct": 43.7,
+   "f1_change": -1.5,
+   "f1_change_95ci": [
+    -3.4,
+    0.0
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 192,
+   "top1_hit_pct": 69.8,
+   "top1_change": -2.3,
+   "top1_change_95ci": [
+    -5.8,
+    0.0
+   ],
+   "f1_pct": 40.9,
+   "f1_change": -4.3,
+   "f1_change_95ci": [
+    -8.4,
+    -0.8
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 724,
+   "top1_hit_pct": 74.4,
+   "top1_change": 2.3,
+   "top1_change_95ci": [
+    0.0,
+    5.8
+   ],
+   "f1_pct": 45.0,
+   "f1_change": -0.2,
+   "f1_change_95ci": [
+    -3.2,
+    2.6
+   ]
+  },
+  {
+   "repo": "pallets/click",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 1235,
+   "top1_hit_pct": 62.8,
+   "top1_change": -9.3,
+   "top1_change_95ci": [
+    -16.3,
+    -2.3
+   ],
+   "f1_pct": 37.9,
+   "f1_change": -7.3,
+   "f1_change_95ci": [
+    -11.8,
+    -3.3
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 193,
+   "top1_hit_pct": 48.4,
+   "top1_change": 1.5,
+   "top1_change_95ci": [
+    0.0,
+    3.9
+   ],
+   "f1_pct": 29.3,
+   "f1_change": 1.5,
+   "f1_change_95ci": [
+    -0.4,
+    3.9
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 273,
+   "top1_hit_pct": 47.7,
+   "top1_change": 0.8,
+   "top1_change_95ci": [
+    -2.3,
+    3.9
+   ],
+   "f1_pct": 28.0,
+   "f1_change": 0.2,
+   "f1_change_95ci": [
+    -2.6,
+    3.2
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 228,
+   "top1_hit_pct": 45.3,
+   "top1_change": -1.6,
+   "top1_change_95ci": [
+    -4.7,
+    1.6
+   ],
+   "f1_pct": 26.7,
+   "f1_change": -1.1,
+   "f1_change_95ci": [
+    -2.6,
+    -0.1
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 250,
+   "top1_hit_pct": 43.8,
+   "top1_change": -3.1,
+   "top1_change_95ci": [
+    -7.0,
+    0.8
+   ],
+   "f1_pct": 25.6,
+   "f1_change": -2.2,
+   "f1_change_95ci": [
+    -4.5,
+    -0.2
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 427,
+   "top1_hit_pct": 46.1,
+   "top1_change": -0.8,
+   "top1_change_95ci": [
+    -3.9,
+    2.3
+   ],
+   "f1_pct": 26.7,
+   "f1_change": -1.1,
+   "f1_change_95ci": [
+    -3.5,
+    0.6
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 315,
+   "top1_hit_pct": 47.7,
+   "top1_change": 0.8,
+   "top1_change_95ci": [
+    0.0,
+    2.3
+   ],
+   "f1_pct": 27.2,
+   "f1_change": -0.6,
+   "f1_change_95ci": [
+    -1.6,
+    0.1
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 193,
+   "top1_hit_pct": 67.7,
+   "top1_change": 3.1,
+   "top1_change_95ci": [
+    0.8,
+    6.2
+   ],
+   "f1_pct": 39.6,
+   "f1_change": 3.9,
+   "f1_change_95ci": [
+    1.7,
+    6.5
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 273,
+   "top1_hit_pct": 66.9,
+   "top1_change": 2.3,
+   "top1_change_95ci": [
+    -0.8,
+    6.2
+   ],
+   "f1_pct": 40.5,
+   "f1_change": 4.8,
+   "f1_change_95ci": [
+    2.5,
+    7.6
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 228,
+   "top1_hit_pct": 60.0,
+   "top1_change": -4.6,
+   "top1_change_95ci": [
+    -8.5,
+    -1.5
+   ],
+   "f1_pct": 34.4,
+   "f1_change": -1.3,
+   "f1_change_95ci": [
+    -3.2,
+    0.6
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 250,
+   "top1_hit_pct": 56.9,
+   "top1_change": -7.7,
+   "top1_change_95ci": [
+    -12.3,
+    -3.8
+   ],
+   "f1_pct": 33.5,
+   "f1_change": -2.2,
+   "f1_change_95ci": [
+    -4.1,
+    -0.2
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 427,
+   "top1_hit_pct": 57.7,
+   "top1_change": -6.9,
+   "top1_change_95ci": [
+    -12.3,
+    -2.3
+   ],
+   "f1_pct": 33.4,
+   "f1_change": -2.3,
+   "f1_change_95ci": [
+    -4.8,
+    -0.2
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 315,
+   "top1_hit_pct": 60.0,
+   "top1_change": -4.6,
+   "top1_change_95ci": [
+    -8.5,
+    -1.5
+   ],
+   "f1_pct": 32.7,
+   "f1_change": -3.0,
+   "f1_change_95ci": [
+    -5.9,
+    -0.4
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 193,
+   "top1_hit_pct": 74.6,
+   "top1_change": 3.6,
+   "top1_change_95ci": [
+    0.7,
+    7.2
+   ],
+   "f1_pct": 32.1,
+   "f1_change": 2.6,
+   "f1_change_95ci": [
+    0.8,
+    4.6
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 273,
+   "top1_hit_pct": 74.6,
+   "top1_change": 3.6,
+   "top1_change_95ci": [
+    -0.7,
+    8.0
+   ],
+   "f1_pct": 32.0,
+   "f1_change": 2.5,
+   "f1_change_95ci": [
+    0.3,
+    4.7
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 228,
+   "top1_hit_pct": 65.9,
+   "top1_change": -5.1,
+   "top1_change_95ci": [
+    -9.4,
+    -1.4
+   ],
+   "f1_pct": 28.2,
+   "f1_change": -1.3,
+   "f1_change_95ci": [
+    -2.7,
+    -0.1
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 250,
+   "top1_hit_pct": 64.5,
+   "top1_change": -6.5,
+   "top1_change_95ci": [
+    -11.6,
+    -2.2
+   ],
+   "f1_pct": 27.7,
+   "f1_change": -1.8,
+   "f1_change_95ci": [
+    -3.5,
+    -0.2
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 427,
+   "top1_hit_pct": 66.7,
+   "top1_change": -4.3,
+   "top1_change_95ci": [
+    -8.0,
+    -0.7
+   ],
+   "f1_pct": 27.9,
+   "f1_change": -1.6,
+   "f1_change_95ci": [
+    -3.3,
+    -0.1
+   ]
+  },
+  {
+   "repo": "psf/black",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 315,
+   "top1_hit_pct": 66.7,
+   "top1_change": -4.3,
+   "top1_change_95ci": [
+    -8.0,
+    -1.4
+   ],
+   "f1_pct": 27.3,
+   "f1_change": -2.2,
+   "f1_change_95ci": [
+    -4.1,
+    -0.6
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 107,
+   "top1_hit_pct": 77.9,
+   "top1_change": -5.2,
+   "top1_change_95ci": [
+    -11.7,
+    0.0
+   ],
+   "f1_pct": 63.3,
+   "f1_change": 1.0,
+   "f1_change_95ci": [
+    -3.8,
+    6.3
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 114,
+   "top1_hit_pct": 77.9,
+   "top1_change": -5.2,
+   "top1_change_95ci": [
+    -11.7,
+    0.0
+   ],
+   "f1_pct": 59.2,
+   "f1_change": -3.1,
+   "f1_change_95ci": [
+    -7.3,
+    1.4
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 277,
+   "top1_hit_pct": 80.5,
+   "top1_change": -2.6,
+   "top1_change_95ci": [
+    -9.1,
+    2.6
+   ],
+   "f1_pct": 59.6,
+   "f1_change": -2.7,
+   "f1_change_95ci": [
+    -7.8,
+    2.2
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 157,
+   "top1_hit_pct": 68.8,
+   "top1_change": -14.3,
+   "top1_change_95ci": [
+    -23.4,
+    -7.8
+   ],
+   "f1_pct": 53.1,
+   "f1_change": -9.2,
+   "f1_change_95ci": [
+    -14.8,
+    -4.2
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 215,
+   "top1_hit_pct": 79.2,
+   "top1_change": -3.9,
+   "top1_change_95ci": [
+    -7.8,
+    0.0
+   ],
+   "f1_pct": 61.8,
+   "f1_change": -0.5,
+   "f1_change_95ci": [
+    -3.7,
+    2.8
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 68,
+   "top1_hit_pct": 83.1,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 63.0,
+   "f1_change": 0.7,
+   "f1_change_95ci": [
+    0.0,
+    1.9
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 107,
+   "top1_hit_pct": 64.0,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    -4.0,
+    4.0
+   ],
+   "f1_pct": 48.4,
+   "f1_change": 2.1,
+   "f1_change_95ci": [
+    -1.9,
+    6.1
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 114,
+   "top1_hit_pct": 65.3,
+   "top1_change": 1.3,
+   "top1_change_95ci": [
+    -2.7,
+    5.3
+   ],
+   "f1_pct": 49.9,
+   "f1_change": 3.6,
+   "f1_change_95ci": [
+    -0.9,
+    8.1
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 277,
+   "top1_hit_pct": 66.7,
+   "top1_change": 2.7,
+   "top1_change_95ci": [
+    -2.7,
+    8.0
+   ],
+   "f1_pct": 39.9,
+   "f1_change": -6.4,
+   "f1_change_95ci": [
+    -11.0,
+    -2.1
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 157,
+   "top1_hit_pct": 70.7,
+   "top1_change": 6.7,
+   "top1_change_95ci": [
+    0.0,
+    14.7
+   ],
+   "f1_pct": 53.1,
+   "f1_change": 6.8,
+   "f1_change_95ci": [
+    2.5,
+    11.6
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 215,
+   "top1_hit_pct": 65.3,
+   "top1_change": 1.3,
+   "top1_change_95ci": [
+    0.0,
+    4.0
+   ],
+   "f1_pct": 44.1,
+   "f1_change": -2.2,
+   "f1_change_95ci": [
+    -6.1,
+    1.7
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 68,
+   "top1_hit_pct": 64.0,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 47.0,
+   "f1_change": 0.7,
+   "f1_change_95ci": [
+    0.0,
+    1.8
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 107,
+   "top1_hit_pct": 96.1,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 59.1,
+   "f1_change": 2.9,
+   "f1_change_95ci": [
+    -0.6,
+    6.7
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 114,
+   "top1_hit_pct": 96.1,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    -3.9,
+    3.9
+   ],
+   "f1_pct": 57.6,
+   "f1_change": 1.4,
+   "f1_change_95ci": [
+    -2.2,
+    5.2
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 277,
+   "top1_hit_pct": 96.1,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 50.4,
+   "f1_change": -5.8,
+   "f1_change_95ci": [
+    -9.2,
+    -2.1
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 157,
+   "top1_hit_pct": 92.2,
+   "top1_change": -3.9,
+   "top1_change_95ci": [
+    -9.1,
+    0.0
+   ],
+   "f1_pct": 56.9,
+   "f1_change": 0.7,
+   "f1_change_95ci": [
+    -3.6,
+    5.4
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 215,
+   "top1_hit_pct": 96.1,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 54.6,
+   "f1_change": -1.6,
+   "f1_change_95ci": [
+    -4.5,
+    1.5
+   ]
+  },
+  {
+   "repo": "pypa/build",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 68,
+   "top1_hit_pct": 96.1,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 56.7,
+   "f1_change": 0.5,
+   "f1_change_95ci": [
+    0.0,
+    1.4
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 570,
+   "top1_hit_pct": 49.1,
+   "top1_change": 3.0,
+   "top1_change_95ci": [
+    0.5,
+    5.8
+   ],
+   "f1_pct": 40.8,
+   "f1_change": 2.3,
+   "f1_change_95ci": [
+    1.0,
+    3.9
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 396,
+   "top1_hit_pct": 47.3,
+   "top1_change": 1.2,
+   "top1_change_95ci": [
+    -1.3,
+    3.8
+   ],
+   "f1_pct": 38.4,
+   "f1_change": -0.1,
+   "f1_change_95ci": [
+    -1.7,
+    1.6
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 631,
+   "top1_hit_pct": 48.1,
+   "top1_change": 2.0,
+   "top1_change_95ci": [
+    -0.3,
+    4.3
+   ],
+   "f1_pct": 38.2,
+   "f1_change": -0.3,
+   "f1_change_95ci": [
+    -2.5,
+    1.7
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 262,
+   "top1_hit_pct": 43.5,
+   "top1_change": -2.6,
+   "top1_change_95ci": [
+    -4.3,
+    -0.8
+   ],
+   "f1_pct": 37.7,
+   "f1_change": -0.8,
+   "f1_change_95ci": [
+    -2.2,
+    0.5
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 1426,
+   "top1_hit_pct": 46.1,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    -2.0,
+    2.0
+   ],
+   "f1_pct": 37.2,
+   "f1_change": -1.3,
+   "f1_change_95ci": [
+    -3.1,
+    0.3
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 651,
+   "top1_hit_pct": 40.5,
+   "top1_change": -5.6,
+   "top1_change_95ci": [
+    -7.8,
+    -3.3
+   ],
+   "f1_pct": 32.9,
+   "f1_change": -5.6,
+   "f1_change_95ci": [
+    -7.7,
+    -3.4
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 570,
+   "top1_hit_pct": 56.2,
+   "top1_change": 4.1,
+   "top1_change_95ci": [
+    1.6,
+    7.0
+   ],
+   "f1_pct": 42.0,
+   "f1_change": 2.6,
+   "f1_change_95ci": [
+    1.0,
+    4.2
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 396,
+   "top1_hit_pct": 55.5,
+   "top1_change": 3.4,
+   "top1_change_95ci": [
+    0.5,
+    6.2
+   ],
+   "f1_pct": 41.9,
+   "f1_change": 2.5,
+   "f1_change_95ci": [
+    0.6,
+    4.3
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 631,
+   "top1_hit_pct": 47.9,
+   "top1_change": -4.2,
+   "top1_change_95ci": [
+    -6.5,
+    -1.8
+   ],
+   "f1_pct": 34.9,
+   "f1_change": -4.5,
+   "f1_change_95ci": [
+    -6.2,
+    -2.8
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 262,
+   "top1_hit_pct": 51.6,
+   "top1_change": -0.5,
+   "top1_change_95ci": [
+    -2.1,
+    0.8
+   ],
+   "f1_pct": 39.3,
+   "f1_change": -0.1,
+   "f1_change_95ci": [
+    -1.4,
+    0.9
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 1426,
+   "top1_hit_pct": 51.6,
+   "top1_change": -0.5,
+   "top1_change_95ci": [
+    -3.1,
+    1.8
+   ],
+   "f1_pct": 38.6,
+   "f1_change": -0.8,
+   "f1_change_95ci": [
+    -2.5,
+    0.9
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 651,
+   "top1_hit_pct": 49.7,
+   "top1_change": -2.4,
+   "top1_change_95ci": [
+    -4.4,
+    -0.5
+   ],
+   "f1_pct": 36.2,
+   "f1_change": -3.2,
+   "f1_change_95ci": [
+    -5.1,
+    -1.5
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 570,
+   "top1_hit_pct": 69.1,
+   "top1_change": 5.1,
+   "top1_change_95ci": [
+    2.9,
+    7.5
+   ],
+   "f1_pct": 43.6,
+   "f1_change": 2.7,
+   "f1_change_95ci": [
+    1.4,
+    3.8
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 396,
+   "top1_hit_pct": 66.4,
+   "top1_change": 2.4,
+   "top1_change_95ci": [
+    0.2,
+    4.6
+   ],
+   "f1_pct": 42.3,
+   "f1_change": 1.4,
+   "f1_change_95ci": [
+    0.1,
+    2.9
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 631,
+   "top1_hit_pct": 62.7,
+   "top1_change": -1.3,
+   "top1_change_95ci": [
+    -2.9,
+    0.2
+   ],
+   "f1_pct": 37.7,
+   "f1_change": -3.2,
+   "f1_change_95ci": [
+    -4.6,
+    -2.0
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 262,
+   "top1_hit_pct": 62.3,
+   "top1_change": -1.7,
+   "top1_change_95ci": [
+    -3.3,
+    -0.4
+   ],
+   "f1_pct": 40.3,
+   "f1_change": -0.6,
+   "f1_change_95ci": [
+    -1.6,
+    0.3
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 1426,
+   "top1_hit_pct": 62.9,
+   "top1_change": -1.1,
+   "top1_change_95ci": [
+    -3.3,
+    0.9
+   ],
+   "f1_pct": 39.8,
+   "f1_change": -1.1,
+   "f1_change_95ci": [
+    -2.6,
+    0.4
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 651,
+   "top1_hit_pct": 57.7,
+   "top1_change": -6.3,
+   "top1_change_95ci": [
+    -8.8,
+    -3.9
+   ],
+   "f1_pct": 34.6,
+   "f1_change": -6.3,
+   "f1_change_95ci": [
+    -8.2,
+    -4.3
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 466,
+   "top1_hit_pct": 28.9,
+   "top1_change": -0.5,
+   "top1_change_95ci": [
+    -3.1,
+    1.5
+   ],
+   "f1_pct": 21.7,
+   "f1_change": 0.1,
+   "f1_change_95ci": [
+    -1.5,
+    1.6
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 561,
+   "top1_hit_pct": 23.2,
+   "top1_change": -6.2,
+   "top1_change_95ci": [
+    -9.8,
+    -2.1
+   ],
+   "f1_pct": 17.4,
+   "f1_change": -4.2,
+   "f1_change_95ci": [
+    -6.9,
+    -1.6
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 1097,
+   "top1_hit_pct": 32.0,
+   "top1_change": 2.6,
+   "top1_change_95ci": [
+    0.0,
+    5.7
+   ],
+   "f1_pct": 21.9,
+   "f1_change": 0.3,
+   "f1_change_95ci": [
+    -1.3,
+    1.9
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 539,
+   "top1_hit_pct": 30.4,
+   "top1_change": 1.0,
+   "top1_change_95ci": [
+    -1.5,
+    3.6
+   ],
+   "f1_pct": 21.0,
+   "f1_change": -0.6,
+   "f1_change_95ci": [
+    -2.1,
+    0.9
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 1023,
+   "top1_hit_pct": 29.4,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    -2.1,
+    2.1
+   ],
+   "f1_pct": 20.8,
+   "f1_change": -0.8,
+   "f1_change_95ci": [
+    -2.2,
+    0.5
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 1095,
+   "top1_hit_pct": 26.3,
+   "top1_change": -3.1,
+   "top1_change_95ci": [
+    -5.7,
+    -1.0
+   ],
+   "f1_pct": 18.9,
+   "f1_change": -2.7,
+   "f1_change_95ci": [
+    -5.0,
+    -0.7
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 466,
+   "top1_hit_pct": 49.2,
+   "top1_change": 0.9,
+   "top1_change_95ci": [
+    0.0,
+    2.1
+   ],
+   "f1_pct": 23.3,
+   "f1_change": 0.6,
+   "f1_change_95ci": [
+    -0.7,
+    1.9
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 561,
+   "top1_hit_pct": 53.3,
+   "top1_change": 5.0,
+   "top1_change_95ci": [
+    2.1,
+    7.9
+   ],
+   "f1_pct": 23.8,
+   "f1_change": 1.1,
+   "f1_change_95ci": [
+    -0.6,
+    2.4
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 1097,
+   "top1_hit_pct": 48.3,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    -3.3,
+    3.3
+   ],
+   "f1_pct": 19.8,
+   "f1_change": -2.9,
+   "f1_change_95ci": [
+    -4.8,
+    -0.9
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 539,
+   "top1_hit_pct": 46.7,
+   "top1_change": -1.6,
+   "top1_change_95ci": [
+    -4.2,
+    0.4
+   ],
+   "f1_pct": 21.5,
+   "f1_change": -1.2,
+   "f1_change_95ci": [
+    -2.3,
+    -0.2
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 1023,
+   "top1_hit_pct": 49.6,
+   "top1_change": 1.3,
+   "top1_change_95ci": [
+    -1.2,
+    3.8
+   ],
+   "f1_pct": 21.3,
+   "f1_change": -1.4,
+   "f1_change_95ci": [
+    -3.3,
+    0.3
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 1095,
+   "top1_hit_pct": 47.1,
+   "top1_change": -1.2,
+   "top1_change_95ci": [
+    -2.9,
+    0.4
+   ],
+   "f1_pct": 21.4,
+   "f1_change": -1.3,
+   "f1_change_95ci": [
+    -2.4,
+    -0.3
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 466,
+   "top1_hit_pct": 59.7,
+   "top1_change": 0.4,
+   "top1_change_95ci": [
+    -0.8,
+    2.1
+   ],
+   "f1_pct": 25.0,
+   "f1_change": 0.2,
+   "f1_change_95ci": [
+    -1.1,
+    1.4
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 561,
+   "top1_hit_pct": 58.4,
+   "top1_change": -0.9,
+   "top1_change_95ci": [
+    -4.1,
+    2.5
+   ],
+   "f1_pct": 23.3,
+   "f1_change": -1.5,
+   "f1_change_95ci": [
+    -3.6,
+    0.3
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 1097,
+   "top1_hit_pct": 60.5,
+   "top1_change": 1.2,
+   "top1_change_95ci": [
+    -2.1,
+    4.5
+   ],
+   "f1_pct": 22.7,
+   "f1_change": -2.1,
+   "f1_change_95ci": [
+    -3.8,
+    -0.5
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 539,
+   "top1_hit_pct": 57.2,
+   "top1_change": -2.1,
+   "top1_change_95ci": [
+    -4.1,
+    0.4
+   ],
+   "f1_pct": 23.7,
+   "f1_change": -1.1,
+   "f1_change_95ci": [
+    -2.2,
+    -0.2
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 1023,
+   "top1_hit_pct": 60.5,
+   "top1_change": 1.2,
+   "top1_change_95ci": [
+    -1.2,
+    3.7
+   ],
+   "f1_pct": 23.4,
+   "f1_change": -1.4,
+   "f1_change_95ci": [
+    -3.0,
+    0.0
+   ]
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 1095,
+   "top1_hit_pct": 55.6,
+   "top1_change": -3.7,
+   "top1_change_95ci": [
+    -6.2,
+    -1.6
+   ],
+   "f1_pct": 22.7,
+   "f1_change": -2.1,
+   "f1_change_95ci": [
+    -3.3,
+    -0.9
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 119,
+   "top1_hit_pct": 70.0,
+   "top1_change": -10.0,
+   "top1_change_95ci": [
+    -20.0,
+    0.0
+   ],
+   "f1_pct": 61.4,
+   "f1_change": -11.2,
+   "f1_change_95ci": [
+    -21.2,
+    -2.7
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 80,
+   "top1_hit_pct": 81.7,
+   "top1_change": 1.7,
+   "top1_change_95ci": [
+    -3.3,
+    8.3
+   ],
+   "f1_pct": 69.2,
+   "f1_change": -3.4,
+   "f1_change_95ci": [
+    -8.7,
+    0.8
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 63,
+   "top1_hit_pct": 71.7,
+   "top1_change": -8.3,
+   "top1_change_95ci": [
+    -18.3,
+    1.7
+   ],
+   "f1_pct": 66.2,
+   "f1_change": -6.4,
+   "f1_change_95ci": [
+    -11.8,
+    -1.5
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 63,
+   "top1_hit_pct": 70.0,
+   "top1_change": -10.0,
+   "top1_change_95ci": [
+    -18.3,
+    -3.3
+   ],
+   "f1_pct": 68.2,
+   "f1_change": -4.4,
+   "f1_change_95ci": [
+    -8.3,
+    -1.3
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 126,
+   "top1_hit_pct": 80.0,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    -6.7,
+    6.7
+   ],
+   "f1_pct": 68.0,
+   "f1_change": -4.6,
+   "f1_change_95ci": [
+    -9.1,
+    -0.8
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 69,
+   "top1_hit_pct": 76.7,
+   "top1_change": -3.3,
+   "top1_change_95ci": [
+    -11.7,
+    5.0
+   ],
+   "f1_pct": 70.9,
+   "f1_change": -1.7,
+   "f1_change_95ci": [
+    -5.0,
+    0.0
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 119,
+   "top1_hit_pct": 65.2,
+   "top1_change": 2.2,
+   "top1_change_95ci": [
+    0.0,
+    6.5
+   ],
+   "f1_pct": 34.8,
+   "f1_change": -0.1,
+   "f1_change_95ci": [
+    -1.0,
+    0.6
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 80,
+   "top1_hit_pct": 65.2,
+   "top1_change": 2.2,
+   "top1_change_95ci": [
+    0.0,
+    6.5
+   ],
+   "f1_pct": 36.7,
+   "f1_change": 1.8,
+   "f1_change_95ci": [
+    -0.1,
+    4.3
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 63,
+   "top1_hit_pct": 47.8,
+   "top1_change": -15.2,
+   "top1_change_95ci": [
+    -26.1,
+    -6.5
+   ],
+   "f1_pct": 28.8,
+   "f1_change": -6.1,
+   "f1_change_95ci": [
+    -11.2,
+    -1.9
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 63,
+   "top1_hit_pct": 56.5,
+   "top1_change": -6.5,
+   "top1_change_95ci": [
+    -15.2,
+    0.0
+   ],
+   "f1_pct": 32.4,
+   "f1_change": -2.5,
+   "f1_change_95ci": [
+    -4.6,
+    -0.4
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 126,
+   "top1_hit_pct": 52.2,
+   "top1_change": -10.8,
+   "top1_change_95ci": [
+    -19.6,
+    -2.2
+   ],
+   "f1_pct": 32.8,
+   "f1_change": -2.1,
+   "f1_change_95ci": [
+    -4.5,
+    -0.4
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 69,
+   "top1_hit_pct": 65.2,
+   "top1_change": 2.2,
+   "top1_change_95ci": [
+    0.0,
+    6.5
+   ],
+   "f1_pct": 34.9,
+   "f1_change": 0.0,
+   "f1_change_95ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 119,
+   "top1_hit_pct": 75.8,
+   "top1_change": -9.0,
+   "top1_change_95ci": [
+    -19.7,
+    0.0
+   ],
+   "f1_pct": 46.7,
+   "f1_change": -10.9,
+   "f1_change_95ci": [
+    -20.0,
+    -3.2
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 80,
+   "top1_hit_pct": 86.4,
+   "top1_change": 1.6,
+   "top1_change_95ci": [
+    -3.0,
+    7.6
+   ],
+   "f1_pct": 55.6,
+   "f1_change": -2.0,
+   "f1_change_95ci": [
+    -4.7,
+    0.6
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 63,
+   "top1_hit_pct": 74.2,
+   "top1_change": -10.6,
+   "top1_change_95ci": [
+    -18.2,
+    -3.0
+   ],
+   "f1_pct": 51.1,
+   "f1_change": -6.5,
+   "f1_change_95ci": [
+    -10.8,
+    -2.8
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 63,
+   "top1_hit_pct": 75.8,
+   "top1_change": -9.0,
+   "top1_change_95ci": [
+    -16.7,
+    -3.0
+   ],
+   "f1_pct": 54.7,
+   "f1_change": -2.9,
+   "f1_change_95ci": [
+    -5.7,
+    -0.9
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 126,
+   "top1_hit_pct": 80.3,
+   "top1_change": -4.5,
+   "top1_change_95ci": [
+    -10.6,
+    0.0
+   ],
+   "f1_pct": 54.2,
+   "f1_change": -3.4,
+   "f1_change_95ci": [
+    -6.8,
+    -1.0
+   ]
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 69,
+   "top1_hit_pct": 81.8,
+   "top1_change": -3.0,
+   "top1_change_95ci": [
+    -10.6,
+    4.5
+   ],
+   "f1_pct": 56.0,
+   "f1_change": -1.6,
+   "f1_change_95ci": [
+    -4.5,
+    0.0
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 1852,
+   "top1_hit_pct": 31.4,
+   "top1_change": 2.8,
+   "top1_change_95ci": [
+    0.8,
+    4.6
+   ],
+   "f1_pct": 23.3,
+   "f1_change": 2.8,
+   "f1_change_95ci": [
+    1.4,
+    4.1
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 1614,
+   "top1_hit_pct": 31.4,
+   "top1_change": 2.8,
+   "top1_change_95ci": [
+    0.9,
+    4.5
+   ],
+   "f1_pct": 22.5,
+   "f1_change": 2.0,
+   "f1_change_95ci": [
+    0.8,
+    3.2
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 3396,
+   "top1_hit_pct": 30.7,
+   "top1_change": 2.1,
+   "top1_change_95ci": [
+    0.3,
+    4.1
+   ],
+   "f1_pct": 21.4,
+   "f1_change": 0.9,
+   "f1_change_95ci": [
+    -0.1,
+    2.0
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 1256,
+   "top1_hit_pct": 29.1,
+   "top1_change": 0.5,
+   "top1_change_95ci": [
+    -0.7,
+    1.7
+   ],
+   "f1_pct": 20.5,
+   "f1_change": 0.0,
+   "f1_change_95ci": [
+    -0.6,
+    0.6
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 5373,
+   "top1_hit_pct": 28.9,
+   "top1_change": 0.3,
+   "top1_change_95ci": [
+    -1.3,
+    1.8
+   ],
+   "f1_pct": 23.0,
+   "f1_change": 2.5,
+   "f1_change_95ci": [
+    1.1,
+    3.7
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 2518,
+   "top1_hit_pct": 27.9,
+   "top1_change": -0.7,
+   "top1_change_95ci": [
+    -1.3,
+    -0.2
+   ],
+   "f1_pct": 19.9,
+   "f1_change": -0.6,
+   "f1_change_95ci": [
+    -1.1,
+    -0.3
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 1852,
+   "top1_hit_pct": 42.3,
+   "top1_change": -1.7,
+   "top1_change_95ci": [
+    -3.3,
+    0.0
+   ],
+   "f1_pct": 25.0,
+   "f1_change": -1.3,
+   "f1_change_95ci": [
+    -2.4,
+    -0.4
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 1614,
+   "top1_hit_pct": 44.2,
+   "top1_change": 0.2,
+   "top1_change_95ci": [
+    -1.3,
+    1.7
+   ],
+   "f1_pct": 25.9,
+   "f1_change": -0.4,
+   "f1_change_95ci": [
+    -1.2,
+    0.3
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 3396,
+   "top1_hit_pct": 40.8,
+   "top1_change": -3.2,
+   "top1_change_95ci": [
+    -5.4,
+    -1.0
+   ],
+   "f1_pct": 24.0,
+   "f1_change": -2.3,
+   "f1_change_95ci": [
+    -3.4,
+    -1.2
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 1256,
+   "top1_hit_pct": 41.8,
+   "top1_change": -2.2,
+   "top1_change_95ci": [
+    -3.5,
+    -1.1
+   ],
+   "f1_pct": 25.4,
+   "f1_change": -0.9,
+   "f1_change_95ci": [
+    -1.5,
+    -0.3
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 5373,
+   "top1_hit_pct": 43.4,
+   "top1_change": -0.6,
+   "top1_change_95ci": [
+    -2.1,
+    1.1
+   ],
+   "f1_pct": 25.3,
+   "f1_change": -1.0,
+   "f1_change_95ci": [
+    -2.0,
+    -0.1
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 2518,
+   "top1_hit_pct": 43.2,
+   "top1_change": -0.8,
+   "top1_change_95ci": [
+    -1.5,
+    -0.2
+   ],
+   "f1_pct": 25.1,
+   "f1_change": -1.2,
+   "f1_change_95ci": [
+    -1.8,
+    -0.7
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 1852,
+   "top1_hit_pct": 53.4,
+   "top1_change": 2.2,
+   "top1_change_95ci": [
+    0.3,
+    4.2
+   ],
+   "f1_pct": 26.5,
+   "f1_change": 2.3,
+   "f1_change_95ci": [
+    1.2,
+    3.5
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 1614,
+   "top1_hit_pct": 55.1,
+   "top1_change": 3.9,
+   "top1_change_95ci": [
+    2.2,
+    5.8
+   ],
+   "f1_pct": 26.9,
+   "f1_change": 2.7,
+   "f1_change_95ci": [
+    1.7,
+    3.7
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 3396,
+   "top1_hit_pct": 50.2,
+   "top1_change": -1.0,
+   "top1_change_95ci": [
+    -3.0,
+    0.9
+   ],
+   "f1_pct": 22.9,
+   "f1_change": -1.3,
+   "f1_change_95ci": [
+    -2.2,
+    -0.4
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 1256,
+   "top1_hit_pct": 49.8,
+   "top1_change": -1.4,
+   "top1_change_95ci": [
+    -2.5,
+    -0.4
+   ],
+   "f1_pct": 23.5,
+   "f1_change": -0.7,
+   "f1_change_95ci": [
+    -1.2,
+    -0.1
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 5373,
+   "top1_hit_pct": 51.0,
+   "top1_change": -0.2,
+   "top1_change_95ci": [
+    -1.8,
+    1.2
+   ],
+   "f1_pct": 26.9,
+   "f1_change": 2.7,
+   "f1_change_95ci": [
+    1.7,
+    3.8
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 2518,
+   "top1_hit_pct": 50.0,
+   "top1_change": -1.2,
+   "top1_change_95ci": [
+    -1.9,
+    -0.4
+   ],
+   "f1_pct": 23.2,
+   "f1_change": -1.0,
+   "f1_change_95ci": [
+    -1.4,
+    -0.6
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "removed_signal": "Commits",
+   "train_events": 1852,
+   "top1_hit_pct": 24.3,
+   "top1_change": 7.1,
+   "top1_change_95ci": [
+    5.4,
+    8.9
+   ],
+   "f1_pct": 21.8,
+   "f1_change": 4.2,
+   "f1_change_95ci": [
+    3.2,
+    5.3
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "removed_signal": "PRs opened",
+   "train_events": 1614,
+   "top1_hit_pct": 21.9,
+   "top1_change": 4.7,
+   "top1_change_95ci": [
+    3.2,
+    6.4
+   ],
+   "f1_pct": 20.8,
+   "f1_change": 3.2,
+   "f1_change_95ci": [
+    2.2,
+    4.3
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "removed_signal": "Reviews",
+   "train_events": 3396,
+   "top1_hit_pct": 14.1,
+   "top1_change": -3.1,
+   "top1_change_95ci": [
+    -4.5,
+    -1.9
+   ],
+   "f1_pct": 13.3,
+   "f1_change": -4.3,
+   "f1_change_95ci": [
+    -5.5,
+    -3.1
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "removed_signal": "Merges",
+   "train_events": 1256,
+   "top1_hit_pct": 14.9,
+   "top1_change": -2.3,
+   "top1_change_95ci": [
+    -3.3,
+    -1.4
+   ],
+   "f1_pct": 15.6,
+   "f1_change": -2.0,
+   "f1_change_95ci": [
+    -2.6,
+    -1.2
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "removed_signal": "PR comments",
+   "train_events": 5373,
+   "top1_hit_pct": 17.0,
+   "top1_change": -0.2,
+   "top1_change_95ci": [
+    -1.5,
+    1.0
+   ],
+   "f1_pct": 20.4,
+   "f1_change": 2.8,
+   "f1_change_95ci": [
+    1.6,
+    4.0
+   ]
+  },
+  {
+   "repo": "scipy/scipy",
+   "answer_key": "codeowners",
+   "removed_signal": "Linked issue comments",
+   "train_events": 2518,
+   "top1_hit_pct": 17.1,
+   "top1_change": -0.1,
+   "top1_change_95ci": [
+    -0.5,
+    0.3
+   ],
+   "f1_pct": 17.4,
+   "f1_change": -0.2,
+   "f1_change_95ci": [
+    -0.4,
+    0.1
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 276,
+   "top1_hit_pct": 99.5,
+   "top1_change": 2.3,
+   "top1_change_95ci": [
+    0.5,
+    4.7
+   ],
+   "f1_pct": 56.5,
+   "f1_change": 0.7,
+   "f1_change_95ci": [
+    0.2,
+    1.4
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 239,
+   "top1_hit_pct": 99.1,
+   "top1_change": 1.9,
+   "top1_change_95ci": [
+    -0.5,
+    4.2
+   ],
+   "f1_pct": 56.3,
+   "f1_change": 0.5,
+   "f1_change_95ci": [
+    -0.2,
+    1.2
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 144,
+   "top1_hit_pct": 95.3,
+   "top1_change": -1.9,
+   "top1_change_95ci": [
+    -3.8,
+    -0.5
+   ],
+   "f1_pct": 53.9,
+   "f1_change": -1.9,
+   "f1_change_95ci": [
+    -3.4,
+    -0.6
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 280,
+   "top1_hit_pct": 93.9,
+   "top1_change": -3.3,
+   "top1_change_95ci": [
+    -5.6,
+    -0.9
+   ],
+   "f1_pct": 52.6,
+   "f1_change": -3.2,
+   "f1_change_95ci": [
+    -5.0,
+    -1.6
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 131,
+   "top1_hit_pct": 97.7,
+   "top1_change": 0.5,
+   "top1_change_95ci": [
+    0.0,
+    1.4
+   ],
+   "f1_pct": 55.9,
+   "f1_change": 0.1,
+   "f1_change_95ci": [
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 379,
+   "top1_hit_pct": 97.2,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 55.6,
+   "f1_change": -0.2,
+   "f1_change_95ci": [
+    -0.7,
+    0.0
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 276,
+   "top1_hit_pct": 99.5,
+   "top1_change": 1.1,
+   "top1_change_95ci": [
+    0.0,
+    2.7
+   ],
+   "f1_pct": 88.9,
+   "f1_change": 1.0,
+   "f1_change_95ci": [
+    0.2,
+    2.0
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 239,
+   "top1_hit_pct": 98.9,
+   "top1_change": 0.5,
+   "top1_change_95ci": [
+    -1.1,
+    2.2
+   ],
+   "f1_pct": 88.1,
+   "f1_change": 0.2,
+   "f1_change_95ci": [
+    -1.1,
+    1.6
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 144,
+   "top1_hit_pct": 96.2,
+   "top1_change": -2.2,
+   "top1_change_95ci": [
+    -4.4,
+    -0.5
+   ],
+   "f1_pct": 85.4,
+   "f1_change": -2.5,
+   "f1_change_95ci": [
+    -4.1,
+    -0.9
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 280,
+   "top1_hit_pct": 95.1,
+   "top1_change": -3.3,
+   "top1_change_95ci": [
+    -6.0,
+    -1.1
+   ],
+   "f1_pct": 85.0,
+   "f1_change": -2.9,
+   "f1_change_95ci": [
+    -5.0,
+    -1.1
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 131,
+   "top1_hit_pct": 98.9,
+   "top1_change": 0.5,
+   "top1_change_95ci": [
+    0.0,
+    1.6
+   ],
+   "f1_pct": 88.1,
+   "f1_change": 0.2,
+   "f1_change_95ci": [
+    0.0,
+    0.7
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 379,
+   "top1_hit_pct": 98.4,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 87.5,
+   "f1_change": -0.4,
+   "f1_change_95ci": [
+    -1.1,
+    0.0
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 276,
+   "top1_hit_pct": 99.5,
+   "top1_change": 2.3,
+   "top1_change_95ci": [
+    0.5,
+    4.7
+   ],
+   "f1_pct": 55.1,
+   "f1_change": 0.7,
+   "f1_change_95ci": [
+    0.2,
+    1.4
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 239,
+   "top1_hit_pct": 99.1,
+   "top1_change": 1.9,
+   "top1_change_95ci": [
+    -0.5,
+    4.2
+   ],
+   "f1_pct": 54.9,
+   "f1_change": 0.5,
+   "f1_change_95ci": [
+    -0.2,
+    1.2
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 144,
+   "top1_hit_pct": 95.3,
+   "top1_change": -1.9,
+   "top1_change_95ci": [
+    -3.8,
+    -0.5
+   ],
+   "f1_pct": 52.6,
+   "f1_change": -1.8,
+   "f1_change_95ci": [
+    -3.4,
+    -0.5
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 280,
+   "top1_hit_pct": 93.9,
+   "top1_change": -3.3,
+   "top1_change_95ci": [
+    -5.6,
+    -0.9
+   ],
+   "f1_pct": 51.3,
+   "f1_change": -3.1,
+   "f1_change_95ci": [
+    -5.0,
+    -1.5
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 131,
+   "top1_hit_pct": 97.7,
+   "top1_change": 0.5,
+   "top1_change_95ci": [
+    0.0,
+    1.4
+   ],
+   "f1_pct": 54.5,
+   "f1_change": 0.1,
+   "f1_change_95ci": [
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "repo": "tox-dev/tox",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 379,
+   "top1_hit_pct": 97.2,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    0.0,
+    0.0
+   ],
+   "f1_pct": 54.2,
+   "f1_change": -0.2,
+   "f1_change_95ci": [
+    -0.7,
+    0.0
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "removed_signal": "Commits",
+   "train_events": 92,
+   "top1_hit_pct": 65.3,
+   "top1_change": -5.5,
+   "top1_change_95ci": [
+    -12.5,
+    0.0
+   ],
+   "f1_pct": 44.7,
+   "f1_change": -5.0,
+   "f1_change_95ci": [
+    -9.7,
+    -0.6
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "removed_signal": "PRs opened",
+   "train_events": 207,
+   "top1_hit_pct": 66.7,
+   "top1_change": -4.1,
+   "top1_change_95ci": [
+    -12.5,
+    2.8
+   ],
+   "f1_pct": 46.8,
+   "f1_change": -2.9,
+   "f1_change_95ci": [
+    -8.2,
+    2.2
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "removed_signal": "Reviews",
+   "train_events": 251,
+   "top1_hit_pct": 63.9,
+   "top1_change": -6.9,
+   "top1_change_95ci": [
+    -12.5,
+    -1.4
+   ],
+   "f1_pct": 42.5,
+   "f1_change": -7.2,
+   "f1_change_95ci": [
+    -12.3,
+    -2.9
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "removed_signal": "Merges",
+   "train_events": 123,
+   "top1_hit_pct": 68.1,
+   "top1_change": -2.7,
+   "top1_change_95ci": [
+    -6.9,
+    0.0
+   ],
+   "f1_pct": 44.6,
+   "f1_change": -5.1,
+   "f1_change_95ci": [
+    -9.2,
+    -1.5
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "removed_signal": "PR comments",
+   "train_events": 214,
+   "top1_hit_pct": 68.1,
+   "top1_change": -2.7,
+   "top1_change_95ci": [
+    -11.1,
+    2.8
+   ],
+   "f1_pct": 49.7,
+   "f1_change": 0.0,
+   "f1_change_95ci": [
+    -2.9,
+    2.3
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_authors",
+   "removed_signal": "Linked issue comments",
+   "train_events": 475,
+   "top1_hit_pct": 69.4,
+   "top1_change": -1.4,
+   "top1_change_95ci": [
+    -4.2,
+    0.0
+   ],
+   "f1_pct": 48.2,
+   "f1_change": -1.5,
+   "f1_change_95ci": [
+    -3.7,
+    0.2
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Commits",
+   "train_events": 92,
+   "top1_hit_pct": 59.6,
+   "top1_change": 0.0,
+   "top1_change_95ci": [
+    -5.3,
+    5.3
+   ],
+   "f1_pct": 34.3,
+   "f1_change": -1.5,
+   "f1_change_95ci": [
+    -5.3,
+    2.0
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PRs opened",
+   "train_events": 207,
+   "top1_hit_pct": 66.0,
+   "top1_change": 6.4,
+   "top1_change_95ci": [
+    1.1,
+    12.8
+   ],
+   "f1_pct": 40.2,
+   "f1_change": 4.4,
+   "f1_change_95ci": [
+    0.8,
+    8.5
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Reviews",
+   "train_events": 251,
+   "top1_hit_pct": 51.1,
+   "top1_change": -8.5,
+   "top1_change_95ci": [
+    -14.9,
+    -3.2
+   ],
+   "f1_pct": 32.0,
+   "f1_change": -3.8,
+   "f1_change_95ci": [
+    -7.8,
+    -0.1
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Merges",
+   "train_events": 123,
+   "top1_hit_pct": 58.5,
+   "top1_change": -1.1,
+   "top1_change_95ci": [
+    -5.3,
+    3.2
+   ],
+   "f1_pct": 35.0,
+   "f1_change": -0.8,
+   "f1_change_95ci": [
+    -4.1,
+    2.2
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "removed_signal": "PR comments",
+   "train_events": 214,
+   "top1_hit_pct": 58.5,
+   "top1_change": -1.1,
+   "top1_change_95ci": [
+    -5.3,
+    2.1
+   ],
+   "f1_pct": 35.2,
+   "f1_change": -0.6,
+   "f1_change_95ci": [
+    -1.7,
+    0.2
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_reviewers",
+   "removed_signal": "Linked issue comments",
+   "train_events": 475,
+   "top1_hit_pct": 60.6,
+   "top1_change": 1.0,
+   "top1_change_95ci": [
+    -2.1,
+    4.3
+   ],
+   "f1_pct": 36.8,
+   "f1_change": 1.0,
+   "f1_change_95ci": [
+    -0.7,
+    3.4
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "removed_signal": "Commits",
+   "train_events": 92,
+   "top1_hit_pct": 71.9,
+   "top1_change": -1.0,
+   "top1_change_95ci": [
+    -6.2,
+    4.2
+   ],
+   "f1_pct": 38.1,
+   "f1_change": -1.8,
+   "f1_change_95ci": [
+    -5.2,
+    1.3
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "removed_signal": "PRs opened",
+   "train_events": 207,
+   "top1_hit_pct": 76.0,
+   "top1_change": 3.1,
+   "top1_change_95ci": [
+    -4.2,
+    10.4
+   ],
+   "f1_pct": 41.5,
+   "f1_change": 1.6,
+   "f1_change_95ci": [
+    -2.3,
+    6.4
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "removed_signal": "Reviews",
+   "train_events": 251,
+   "top1_hit_pct": 63.5,
+   "top1_change": -9.4,
+   "top1_change_95ci": [
+    -15.6,
+    -4.2
+   ],
+   "f1_pct": 34.8,
+   "f1_change": -5.1,
+   "f1_change_95ci": [
+    -9.5,
+    -1.1
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "removed_signal": "Merges",
+   "train_events": 123,
+   "top1_hit_pct": 71.9,
+   "top1_change": -1.0,
+   "top1_change_95ci": [
+    -6.2,
+    3.1
+   ],
+   "f1_pct": 38.2,
+   "f1_change": -1.7,
+   "f1_change_95ci": [
+    -5.1,
+    1.2
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "removed_signal": "PR comments",
+   "train_events": 214,
+   "top1_hit_pct": 69.8,
+   "top1_change": -3.1,
+   "top1_change_95ci": [
+    -9.4,
+    1.0
+   ],
+   "f1_pct": 39.0,
+   "f1_change": -0.9,
+   "f1_change_95ci": [
+    -2.6,
+    0.5
+   ]
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "answer_key": "future_either",
+   "removed_signal": "Linked issue comments",
+   "train_events": 475,
+   "top1_hit_pct": 74.0,
+   "top1_change": 1.1,
+   "top1_change_95ci": [
+    -2.1,
+    5.2
+   ],
+   "f1_pct": 40.9,
+   "f1_change": 1.0,
+   "f1_change_95ci": [
+    -0.8,
+    3.4
+   ]
+  }
+ ],
+ "truck_factor": [
+  {
+   "repo": "astropy/astropy",
+   "method": "Baseline (DOA)",
+   "truck_factor": 4,
+   "key_people": [
+    "astrofrog",
+    "pllim",
+    "neutrinoceros",
+    "eerovaher"
+   ],
+   "key_people_active_in_test": 4
+  },
+  {
+   "repo": "astropy/astropy",
+   "method": "Commits only",
+   "truck_factor": 4,
+   "key_people": [
+    "astrofrog",
+    "pllim",
+    "neutrinoceros",
+    "eerovaher"
+   ],
+   "key_people_active_in_test": 4
+  },
+  {
+   "repo": "astropy/astropy",
+   "method": "Multi-signal",
+   "truck_factor": 3,
+   "key_people": [
+    "pllim",
+    "neutrinoceros",
+    "astrofrog"
+   ],
+   "key_people_active_in_test": 3
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "method": "Baseline (DOA)",
+   "truck_factor": 1,
+   "key_people": [
+    "sirosen"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "method": "Commits only",
+   "truck_factor": 1,
+   "key_people": [
+    "sirosen"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "method": "Multi-signal",
+   "truck_factor": 1,
+   "key_people": [
+    "webknjaz"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "pallets/click",
+   "method": "Baseline (DOA)",
+   "truck_factor": 2,
+   "key_people": [
+    "denuoweb",
+    "kdeldycke"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "pallets/click",
+   "method": "Commits only",
+   "truck_factor": 2,
+   "key_people": [
+    "kdeldycke",
+    "denuoweb"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "pallets/click",
+   "method": "Multi-signal",
+   "truck_factor": 2,
+   "key_people": [
+    "rowlando13",
+    "kdeldycke"
+   ],
+   "key_people_active_in_test": 2
+  },
+  {
+   "repo": "psf/black",
+   "method": "Baseline (DOA)",
+   "truck_factor": 1,
+   "key_people": [
+    "cobaltt7"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "psf/black",
+   "method": "Commits only",
+   "truck_factor": 5,
+   "key_people": [
+    "cobaltt7",
+    "hugovk",
+    "jellezijlstra",
+    "megagigagon",
+    "woodruffw"
+   ],
+   "key_people_active_in_test": 5
+  },
+  {
+   "repo": "psf/black",
+   "method": "Multi-signal",
+   "truck_factor": 1,
+   "key_people": [
+    "cobaltt7"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "pypa/build",
+   "method": "Baseline (DOA)",
+   "truck_factor": 1,
+   "key_people": [
+    "gaborbernat"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "pypa/build",
+   "method": "Commits only",
+   "truck_factor": 2,
+   "key_people": [
+    "gaborbernat",
+    "henryiii"
+   ],
+   "key_people_active_in_test": 2
+  },
+  {
+   "repo": "pypa/build",
+   "method": "Multi-signal",
+   "truck_factor": 2,
+   "key_people": [
+    "gaborbernat",
+    "henryiii"
+   ],
+   "key_people_active_in_test": 2
+  },
+  {
+   "repo": "pypa/pip",
+   "method": "Baseline (DOA)",
+   "truck_factor": 2,
+   "key_people": [
+    "notatallshaw",
+    "ichard26"
+   ],
+   "key_people_active_in_test": 2
+  },
+  {
+   "repo": "pypa/pip",
+   "method": "Commits only",
+   "truck_factor": 2,
+   "key_people": [
+    "notatallshaw",
+    "ichard26"
+   ],
+   "key_people_active_in_test": 2
+  },
+  {
+   "repo": "pypa/pip",
+   "method": "Multi-signal",
+   "truck_factor": 2,
+   "key_people": [
+    "notatallshaw",
+    "ichard26"
+   ],
+   "key_people_active_in_test": 2
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "method": "Baseline (DOA)",
+   "truck_factor": 2,
+   "key_people": [
+    "bluetech",
+    "the-compiler"
+   ],
+   "key_people_active_in_test": 2
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "method": "Commits only",
+   "truck_factor": 3,
+   "key_people": [
+    "bluetech",
+    "the-compiler",
+    "nicoddemus"
+   ],
+   "key_people_active_in_test": 3
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "method": "Multi-signal",
+   "truck_factor": 2,
+   "key_people": [
+    "bluetech",
+    "webknjaz"
+   ],
+   "key_people_active_in_test": 2
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "method": "Baseline (DOA)",
+   "truck_factor": 1,
+   "key_people": [
+    "hynek"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "method": "Commits only",
+   "truck_factor": 1,
+   "key_people": [
+    "hynek"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "method": "Multi-signal",
+   "truck_factor": 1,
+   "key_people": [
+    "hynek"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "scipy/scipy",
+   "method": "Baseline (DOA)",
+   "truck_factor": 3,
+   "key_people": [
+    "ilayn",
+    "rgommers",
+    "lucascolley"
+   ],
+   "key_people_active_in_test": 3
+  },
+  {
+   "repo": "scipy/scipy",
+   "method": "Commits only",
+   "truck_factor": 5,
+   "key_people": [
+    "ilayn",
+    "j-bowhay",
+    "lucascolley",
+    "rgommers",
+    "ev-br"
+   ],
+   "key_people_active_in_test": 5
+  },
+  {
+   "repo": "scipy/scipy",
+   "method": "Multi-signal",
+   "truck_factor": 4,
+   "key_people": [
+    "lucascolley",
+    "ilayn",
+    "rgommers",
+    "j-bowhay"
+   ],
+   "key_people_active_in_test": 4
+  },
+  {
+   "repo": "tox-dev/tox",
+   "method": "Baseline (DOA)",
+   "truck_factor": 1,
+   "key_people": [
+    "gaborbernat"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "tox-dev/tox",
+   "method": "Commits only",
+   "truck_factor": 1,
+   "key_people": [
+    "gaborbernat"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "tox-dev/tox",
+   "method": "Multi-signal",
+   "truck_factor": 1,
+   "key_people": [
+    "gaborbernat"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "method": "Baseline (DOA)",
+   "truck_factor": 1,
+   "key_people": [
+    "illia-v"
+   ],
+   "key_people_active_in_test": 1
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "method": "Commits only",
+   "truck_factor": 2,
+   "key_people": [
+    "illia-v",
+    "pquentin"
+   ],
+   "key_people_active_in_test": 2
+  },
+  {
+   "repo": "urllib3/urllib3",
+   "method": "Multi-signal",
+   "truck_factor": 1,
+   "key_people": [
+    "illia-v"
+   ],
+   "key_people_active_in_test": 1
+  }
+ ]
+}
