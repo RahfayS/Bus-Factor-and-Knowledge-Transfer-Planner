@@ -1,0 +1,34 @@
+repo,method,truck_factor,key_people,key_people_active_in_test
+astropy/astropy,Baseline (DOA),4,"[""astrofrog"", ""pllim"", ""neutrinoceros"", ""eerovaher""]",4
+astropy/astropy,Commits only,4,"[""astrofrog"", ""pllim"", ""neutrinoceros"", ""eerovaher""]",4
+astropy/astropy,Multi-signal,3,"[""pllim"", ""neutrinoceros"", ""astrofrog""]",3
+jazzband/pip-tools,Baseline (DOA),1,"[""sirosen""]",1
+jazzband/pip-tools,Commits only,1,"[""sirosen""]",1
+jazzband/pip-tools,Multi-signal,1,"[""webknjaz""]",1
+pallets/click,Baseline (DOA),2,"[""denuoweb"", ""kdeldycke""]",1
+pallets/click,Commits only,2,"[""kdeldycke"", ""denuoweb""]",1
+pallets/click,Multi-signal,2,"[""rowlando13"", ""kdeldycke""]",2
+psf/black,Baseline (DOA),1,"[""cobaltt7""]",1
+psf/black,Commits only,5,"[""cobaltt7"", ""hugovk"", ""jellezijlstra"", ""megagigagon"", ""woodruffw""]",5
+psf/black,Multi-signal,1,"[""cobaltt7""]",1
+pypa/build,Baseline (DOA),1,"[""gaborbernat""]",1
+pypa/build,Commits only,2,"[""gaborbernat"", ""henryiii""]",2
+pypa/build,Multi-signal,2,"[""gaborbernat"", ""henryiii""]",2
+pypa/pip,Baseline (DOA),2,"[""notatallshaw"", ""ichard26""]",2
+pypa/pip,Commits only,2,"[""notatallshaw"", ""ichard26""]",2
+pypa/pip,Multi-signal,2,"[""notatallshaw"", ""ichard26""]",2
+pytest-dev/pytest,Baseline (DOA),2,"[""bluetech"", ""the-compiler""]",2
+pytest-dev/pytest,Commits only,3,"[""bluetech"", ""the-compiler"", ""nicoddemus""]",3
+pytest-dev/pytest,Multi-signal,2,"[""bluetech"", ""webknjaz""]",2
+python-attrs/attrs,Baseline (DOA),1,"[""hynek""]",1
+python-attrs/attrs,Commits only,1,"[""hynek""]",1
+python-attrs/attrs,Multi-signal,1,"[""hynek""]",1
+scipy/scipy,Baseline (DOA),3,"[""ilayn"", ""rgommers"", ""lucascolley""]",3
+scipy/scipy,Commits only,5,"[""ilayn"", ""j-bowhay"", ""lucascolley"", ""rgommers"", ""ev-br""]",5
+scipy/scipy,Multi-signal,4,"[""lucascolley"", ""ilayn"", ""rgommers"", ""j-bowhay""]",4
+tox-dev/tox,Baseline (DOA),1,"[""gaborbernat""]",1
+tox-dev/tox,Commits only,1,"[""gaborbernat""]",1
+tox-dev/tox,Multi-signal,1,"[""gaborbernat""]",1
+urllib3/urllib3,Baseline (DOA),1,"[""illia-v""]",1
+urllib3/urllib3,Commits only,2,"[""illia-v"", ""pquentin""]",2
+urllib3/urllib3,Multi-signal,1,"[""illia-v""]",1

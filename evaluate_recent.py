@@ -59,6 +59,13 @@ WEIGHTS = {
     "pr_comments": 0.5,      # conversation comment on a PR that changed the file
     "issue_comments": 0.25,  # comment on an issue that such a PR closed
 }
+# The weights RepoAtlas uses in the final report (Table: Developer Activity
+# Signals and Assigned Weights). Merges stand in for "PR closures"; RepoAtlas
+# has no inline-review-comment signal, so it is switched off (weight 0).
+REPOATLAS_WEIGHTS = {
+    "commits": 5.0, "prs_opened": 4.0, "merges": 4.0, "reviews": 3.0,
+    "pr_comments": 2.0, "issue_comments": 1.0, "review_comments": 0.0,
+}
 SIGNAL_NAMES = {
     "commits": "Commits", "prs_opened": "PRs opened", "reviews": "Reviews",
     "merges": "Merges", "review_comments": "Inline review comments",
@@ -355,7 +362,8 @@ def evaluate(path, args, weights):
     for file_path, info in data["file_creators"].items():
         creators[file_path] = info.get("login") or commit_identity(info)
 
-    all_signals = list(WEIGHTS)
+    # Signals with weight 0 are switched off entirely (not part of the method).
+    all_signals = [signal for signal in WEIGHTS if weights.get(signal, 0) > 0]
     methods = {
         "Baseline (DOA)": doa_knowers(train, creators),
         "Commits only": signal_knowers(train, ["commits"], weights),
@@ -462,10 +470,19 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("results_recent"))
     parser.add_argument("--split-months", type=float, default=6,
                         help="Length of the test period at the end (default 6)")
+    parser.add_argument("--repoatlas-weights", action="store_true",
+                        help="Use the RepoAtlas weights from the report: commits 5, "
+                             "PR openings 4, PR closures/merges 4, reviews 3, "
+                             "PR comments 2, issue comments 1 (no inline comments)")
     parser.add_argument("--equal-weights", action="store_true",
                         help="Give every signal weight 1 (robustness check)")
     args = parser.parse_args()
-    weights = {k: 1.0 for k in WEIGHTS} if args.equal_weights else dict(WEIGHTS)
+    if args.repoatlas_weights:
+        weights = dict(REPOATLAS_WEIGHTS)
+    elif args.equal_weights:
+        weights = {k: 1.0 for k in WEIGHTS}
+    else:
+        weights = dict(WEIGHTS)
 
     files = sorted(p for p in args.input.glob("*.json")
                    if not p.name.endswith(".partial.json"))
